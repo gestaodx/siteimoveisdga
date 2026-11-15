@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dgaimoveis.com/sitemap.xml

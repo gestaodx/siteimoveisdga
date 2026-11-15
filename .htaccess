@@ -1,0 +1,47 @@
+# DGA Imóveis — Apache / LiteSpeed (Hostinger)
+Options -MultiViews -Indexes
+AddDefaultCharset UTF-8
+RewriteEngine On
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Endereços do site antigo -> novas páginas (mantém o posicionamento no Google)
+Redirect 301 /imoveis.php /imoveis.html
+Redirect 301 /quem-somos.php /quem-somos.html
+Redirect 301 /servicos.php /servicos.html
+Redirect 301 /equipe.php /equipe.html
+Redirect 301 /equipe/dga-imveis-bh /equipe.html
+Redirect 301 /trabalhe.php /trabalhe-conosco.html
+Redirect 301 /dicionario.php /dicionario.html
+Redirect 301 /links-uteis.php /links-uteis.html
+Redirect 301 /noticia.php /noticias.html
+Redirect 301 /contato.php /contato.html
+Redirect 301 /financiamento.php /financiamento.html
+Redirect 301 /privacy.php /privacidade.html
+Redirect 301 /client-area/login /favoritos.html
+Redirect 301 /client-area/register /favoritos.html
+
+# Páginas dos imóveis sem a extensão .html (mesmo endereço do site antigo)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+</IfModule>
