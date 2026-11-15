@@ -15,8 +15,14 @@
     if (n >= 1000) return 'R$ ' + (n / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil';
     return fmt(n);
   }
+  // Os ícones são desenhados direto em cada página (sem <use> apontando para um sprite):
+  // assim aparecem inteiros e do tamanho certo em qualquer navegador, inclusive Safari/iPhone.
+  var ICONES = null;
+  function usarIcones(m) { ICONES = m; }
   function icon(id, cls) {
-    return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-' + id + '" width="24" height="24"></use></svg>';
+    var m = ICONES || root.DGAicones || {};
+    var corpo = m[id] != null ? m[id] : '<use href="#i-' + id + '" width="24" height="24"></use>';
+    return '<svg class="i' + (cls ? ' ' + cls : '') + ' i-' + id + '" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + corpo + '</svg>';
   }
   function plural(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
 
@@ -103,7 +109,7 @@
       '</article>';
   }
 
-  var api = { card: card, src: src, fmt: fmt, fmtCurto: fmtCurto, esc: esc, icon: icon, precoInfo: precoInfo, local: local, specs: specs, transacaoLabel: transacaoLabel, plural: plural };
+  var api = { card: card, usarIcones: usarIcones, src: src, fmt: fmt, fmtCurto: fmtCurto, esc: esc, icon: icon, precoInfo: precoInfo, local: local, specs: specs, transacaoLabel: transacaoLabel, plural: plural };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DGAcard = api;
 })(this);
