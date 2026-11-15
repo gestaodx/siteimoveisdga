@@ -1042,7 +1042,7 @@ pagina({
 
 /* ---------- dados para o navegador ---------- */
 fs.mkdirSync(path.join(SAIDA, 'assets/js'), { recursive: true });
-const publicos = IMS.map((im) => { const o = { ...im }; return o; });
+const publicos = IMS.map((im) => { const o = { ...im }; delete o.fonte; delete o.fotosOrigem; return o; }); // fonte do anúncio fica só no cadastro interno
 fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGAicones=${JSON.stringify(ICONES)};\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
 
 /* ---------- copia assets ---------- */
@@ -1111,7 +1111,8 @@ RewriteRule ^(.+)$ $1.html [L]
 
 // Instalador para hospedagem com PHP (Hostinger etc.): grava o domínio e importa as fotos
 {
-  const nomes = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/imoveis.json'), 'utf8')).flatMap((i) => i.fotos);
+  // só as fotos do site antigo (as de anúncios importados têm fotosOrigem e vêm pelo importador)
+  const nomes = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/imoveis.json'), 'utf8')).filter((i) => !i.fotosOrigem).flatMap((i) => i.fotos);
   const php = fs.readFileSync(path.join(RAIZ, 'src/instalar.php'), 'utf8')
     .replace('__ORIGEM__', S.dominioAntigo)
     .replace('__MARCADOR__', MARCADOR)
@@ -1122,6 +1123,21 @@ RewriteRule ^(.+)$ $1.html [L]
   const nome = `instalar-${fs.readFileSync(arqChave, 'utf8').trim()}.php`;
   fs.writeFileSync(path.join(SAIDA, nome), php);
   console.log(`Instalador: ${nome}`);
+}
+
+// Importador automático de fotos (roda pelo agendador da Hostinger): traz e trata as fotos
+// do site antigo e as dos anúncios cadastrados a partir de um link (campo fotosOrigem).
+{
+  const PASTAS_ANTIGAS = ['/admin/imovel/mini/', '/admin/imovel/', '/admin/imovel/big/', '/admin/imovel/grande/', '/admin/imovel/original/'];
+  const antigo = S.dominioAntigo.replace(/\/$/, '');
+  const lista = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/imoveis.json'), 'utf8')).flatMap((im) => im.fotos.map((nome, k) =>
+    im.fotosOrigem
+      ? { arquivo: nome, origens: [im.fotosOrigem[k]] }
+      : { arquivo: nome, siteAntigo: true, origens: PASTAS_ANTIGAS.map((p) => antigo + p + encodeURIComponent(nome)) }));
+  if (lista.some((f) => !f.origens[0])) throw new Error('fotosOrigem com menos endereços do que fotos');
+  const php = fs.readFileSync(path.join(RAIZ, 'src/importar-fotos.php'), 'utf8').replace('__LISTA__', JSON.stringify(lista, null, 1));
+  fs.writeFileSync(path.join(SAIDA, 'importar-fotos.php'), php);
+  console.log(`Importador de fotos: ${lista.length} fotos na lista`);
 }
 
 // Netlify / Cloudflare Pages: mesmos redirecionamentos do .htaccess

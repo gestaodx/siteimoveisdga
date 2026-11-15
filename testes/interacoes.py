@@ -1,7 +1,8 @@
 """Testa os recursos interativos no site instalado (Apache)."""
-import os, sys, re, urllib.parse
+import os, sys, re, urllib.parse, json
 from playwright.sync_api import sync_playwright
 
+N = len(json.load(open('/home/claude/dga-site/data/imoveis.json', encoding='utf-8')))  # total de imóveis cadastrados
 T = '/home/claude/tests'; BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8081/'
 IM9 = '9/imoveis/venda-apartamento-3-quartos-alvaro-camargos-belo-horizonte-mg'
 res = []
@@ -30,7 +31,7 @@ with sync_playwright() as pw:
     ok('aviso de cookies some depois de aceitar', not page.is_visible('#cookies'))
 
     # busca da página inicial
-    ok('botão de busca mostra total', page.inner_text('[data-busca-btn]').strip() == 'Ver 8 imóveis', page.inner_text('[data-busca-btn]'))
+    ok('botão de busca mostra total', page.inner_text('[data-busca-btn]').strip() == f'Ver {N} imóveis', page.inner_text('[data-busca-btn]'))
     page.select_option('[name="cidade"]', 'Contagem')
     bairros = page.eval_on_selector_all('[name="bairro"] option', 'e=>e.map(o=>o.textContent)')
     ok('bairros dependem da cidade', bairros == ['Todos os bairros', 'Arpoador', 'Cabral'], str(bairros))
@@ -47,7 +48,7 @@ with sync_playwright() as pw:
 
     # lista e filtros
     page.goto(BASE + 'imoveis.html'); page.wait_for_load_state('networkidle')
-    ok('lista mostra 8 imóveis', tot() == '8 imóveis encontrados', tot())
+    ok(f'lista mostra {N} imóveis', tot() == f'{N} imóveis encontrados', tot())
     page.check('input[data-f="tipos"][value="Casa"]', force=True); page.wait_for_timeout(100)
     ok('filtro de tipo', tot() == '2 imóveis encontrados', tot())
     page.click('.seg [data-f="quartos"][data-v="4"]'); page.wait_for_timeout(100)
@@ -55,10 +56,10 @@ with sync_playwright() as pw:
     page.select_option('[name="precoMax"]', '600000'); page.wait_for_timeout(100)
     ok('filtro de valor', tot() == '1 imóvel encontrado', tot())
     page.click('#chips [data-limpar]'); page.wait_for_timeout(100)
-    ok('limpar filtros', tot() == '8 imóveis encontrados')
+    ok('limpar filtros', tot() == f'{N} imóveis encontrados')
     page.click('summary:has-text("Características")'); page.wait_for_timeout(150)
     page.check('input[data-f="caracts"][value="Churrasqueira"]', force=True); page.wait_for_timeout(100)
-    ok('filtro de característica', tot() == '3 imóveis encontrados', tot())
+    ok('filtro de característica', tot() == '4 imóveis encontrados', tot())  # cód. 10, 9, 2 e 001
     page.goto(BASE + 'imoveis.html?max=150000&quartos=3'); page.wait_for_load_state('networkidle')
     ok('sem resultado sugere remover filtro', page.is_visible('.vazio') and page.locator('[data-relaxa]').count() >= 1)
     page.goto(BASE + 'imoveis.html?ordem=menor'); page.wait_for_load_state('networkidle')
@@ -72,7 +73,7 @@ with sync_playwright() as pw:
     page.press('#busca-lista', 'ArrowDown'); page.press('#busca-lista', 'Enter'); page.wait_for_load_state('networkidle')
     ok('autocompletar navega com teclado', 'bairro=Padre' in page.url, page.url.split('?')[-1])
     page.goto(BASE + 'imoveis.html?transacao=venda&cat=apartamentos'); page.wait_for_load_state('networkidle')
-    ok('menu Comprar > Apartamentos', tot() == '4 imóveis encontrados', tot())
+    ok('menu Comprar > Apartamentos', tot() == '5 imóveis encontrados', tot())  # cód. 10, 9, 6, 4 e 001
 
     # carrossel e favoritos
     page.goto(BASE + 'imoveis.html'); page.wait_for_load_state('networkidle')
@@ -144,7 +145,7 @@ with sync_playwright() as pw:
     m.goto(BASE + 'imoveis.html'); m.wait_for_load_state('networkidle'); m.click('#abrir-filtros'); m.wait_for_timeout(400)
     ok('filtros do celular abrem', m.is_visible('#filtros .filtros__pe'))
     m.check('input[data-f="tipos"][value="Apartamento"]', force=True); m.wait_for_timeout(100)
-    ok('botão do celular mostra total', m.inner_text('#ver-resultados') == 'Ver 3 imóveis', m.inner_text('#ver-resultados'))
+    ok('botão do celular mostra total', m.inner_text('#ver-resultados') == 'Ver 4 imóveis', m.inner_text('#ver-resultados'))  # apartamentos: cód. 10, 9, 6 e 4
 
     ok('nenhum erro de JavaScript durante os testes', not erros, str(erros[:2]))
     b.close()
