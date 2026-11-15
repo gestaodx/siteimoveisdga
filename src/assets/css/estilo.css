@@ -43,7 +43,7 @@ img { height: auto; }
 a { color: var(--cobalto); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { color: var(--cobalto-700); }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button { cursor: pointer; -webkit-appearance: none; appearance: none; }
 h1, h2, h3, h4 { color: var(--tinta); line-height: 1.12; margin: 0 0 .5em; font-weight: 640; font-stretch: 112%; letter-spacing: -.012em; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.6rem); }
 h2 { font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.25rem); }
