@@ -1,0 +1,1131 @@
+#!/usr/bin/env node
+/* DGA Imóveis — gerador do site estático.
+   Uso: node build.js   →   gera a pasta site/ pronta para publicar. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const C = require('./src/assets/js/card.js');
+
+const RAIZ = __dirname;
+const SAIDA = path.join(RAIZ, 'site');
+const S = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/site.json'), 'utf8'));
+const IMS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/imoveis.json'), 'utf8'));
+const DIC = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/dicionario.json'), 'utf8'));
+const { esc, icon, fmt, fmtCurto, plural } = C;
+// Versão dos arquivos CSS/JS = resumo do conteúdo: só muda quando o estilo, os scripts ou os dados mudam,
+// assim uma publicação sem alteração não reescreve as páginas e o navegador/CDN renovam o cache na hora certa.
+const VERSAO = (() => {
+  const h = require('crypto').createHash('sha1');
+  const juntar = (d) => fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).forEach((e) => {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) juntar(p); else h.update(e.name).update(fs.readFileSync(p));
+  });
+  ['src/assets/css', 'src/assets/js', 'data'].forEach((d) => juntar(path.join(RAIZ, d)));
+  return h.digest('hex').slice(0, 8);
+})();
+// Domínio do site. Vazio em data/site.json = o instalar.php grava o domínio definitivo no servidor.
+const MARCADOR = 'dominio-do-site.invalid';
+const DOMINIO = (S.dominio || 'https://' + MARCADOR).replace(/\/$/, '');
+
+fs.rmSync(SAIDA, { recursive: true, force: true });
+
+/* ---------- imagens: usa a versão tratada local, se existir ---------- */
+function foto(nome) {
+  const base = nome.replace(/\.[a-z]+$/i, '');
+  for (const ext of ['.webp', '.jpg', '.png']) {
+    if (fs.existsSync(path.join(RAIZ, 'src/assets/img/imoveis', base + ext))) return 'assets/img/imoveis/' + base + ext;
+  }
+  return 'admin/imovel/mini/' + nome; // mesma estrutura do site antigo; o instalar.php traz os arquivos
+}
+const LOGOMARCA = JSON.parse(fs.readFileSync(path.join(RAIZ, 'src/logo-dga.json'), 'utf8'));
+const LOGO = fs.existsSync(path.join(RAIZ, 'src/assets/img/logo-hd.png')) ? 'assets/img/logo-hd.png' : 'img/logo-topo.png';
+const logoSrc = (r) => /^https?:/.test(LOGO) ? LOGO : r + LOGO;
+
+IMS.forEach((im) => {
+  im.id = im.id || String(parseInt(im.codigo, 10));
+  im.url = `${im.id}/imoveis/${im.slug}.html`;
+  im.urlOriginal = `${DOMINIO}/${im.id}/imoveis/${im.slug}`;
+  im.fotos = im.fotos.map(foto);
+});
+
+/* ---------- utilidades ---------- */
+const slug = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const qs = (o) => { const p = new URLSearchParams(); Object.entries(o).forEach(([k, v]) => { if (v !== '' && v != null) p.set(k, v); }); const s = p.toString(); return s ? '?' + s : ''; };
+const waLink = (t) => 'https://api.whatsapp.com/send?phone=' + S.whatsapp + (t ? '&text=' + encodeURIComponent(t) : '');
+const endereco = `${S.endereco.logradouro}, ${S.endereco.bairro}, ${S.endereco.cidade} - ${S.endereco.uf}`;
+function seeded(n) { let x = n * 9301 + 49297; return () => ((x = (x * 9301 + 49297) % 233280) / 233280); }
+
+/* ---------- ícones, padrões de azulejo e filtro de nitidez ---------- */
+const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<filter id="f-nitidez" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.55 0 -0.55 3.2 -0.55 0 -0.55 0" preserveAlpha="true" edgeMode="duplicate"/></filter>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.6 12 20 12 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18.5V6.5M3 15h18v3.5M21 15v-3.2a2.8 2.8 0 0 0-2.8-2.8H11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="11.4" r="1.9" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-bath" viewBox="0 0 24 24"><path d="M4 12h16v2.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 14.5V12ZM6 12V6.2A2.2 2.2 0 0 1 8.2 4h0a2.2 2.2 0 0 1 2.2 2.2M7.5 19 7 20.5M16.5 19l.5 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16.5h14M5 16.5v2M19 16.5v2M4 16.5v-3.6c0-.6.2-1.2.6-1.7L7 8.2A2.5 2.5 0 0 1 9 7h6a2.5 2.5 0 0 1 2 1.2l2.4 3c.4.5.6 1.1.6 1.7v3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.8" cy="13.6" r="1" fill="currentColor"/><circle cx="16.2" cy="13.6" r="1" fill="currentColor"/></symbol>
+<symbol id="i-area" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.8c.2-.4.4-.4.7-.4h.6c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.1-.2.3 0 .5a6.7 6.7 0 0 0 2.9 2.7c.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.3.5v.6c0 .4-.2.8-.6 1-.6.3-1.6.5-2.9 0a8.8 8.8 0 0 1-4.6-4.1c-.7-1.3-.8-2.4-.6-3.1l.4-.8Z" fill="currentColor"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.8h2.6l1.3 3.6-1.8 1.2a10.5 10.5 0 0 0 6.7 6.7l1.2-1.8 3.6 1.3v2.6a2 2 0 0 1-2 2A15.6 15.6 0 0 1 4.6 5.8a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.5" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.4 20.5v-7h2.4l.4-2.8h-2.8V8.9c0-.8.3-1.4 1.4-1.4h1.5V5a19 19 0 0 0-2.2-.1c-2.2 0-3.6 1.3-3.6 3.7v2.1H8v2.8h2.5v7h2.9Z" fill="currentColor"/></symbol>
+<symbol id="i-twitter" viewBox="0 0 24 24"><path d="M17.3 4h2.9l-6.3 7.2L21.3 20h-5.8l-4.5-5.9L5.8 20H2.9l6.7-7.7L2.5 4h5.9l4.1 5.4L17.3 4Zm-1 14.3h1.6L7.7 5.6H6l10.3 12.7Z" fill="currentColor"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M6.9 19H4V9.5h2.9V19ZM5.4 8.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM20 19h-2.9v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19H11V9.5h2.8v1.3c.4-.7 1.3-1.5 2.8-1.5 3 0 3.5 2 3.5 4.5V19Z" fill="currentColor"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 15 5v15.5M15 10h3.5A1.5 1.5 0 0 1 20 11.5v9M3.5 20.5h17M8 7.5h1M11 7.5h1M8 11h1M11 11h1M8 14.5h1M11 14.5h1M9 20.5v-3h2v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m11 12 8.5-8.5M16.5 6.5l2.5 2.5M14 9l2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8l-4.5-4.5Z M14 3.5V8h4.5M9 12.5h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9.5 12.5 9 8a3 3 0 1 1 6 0l-.5 4.5M5 15.5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1V18H5v-2.5ZM6 20.5h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-6M12 15a5 5 0 0 0 4.9-6A4.5 4.5 0 0 0 12 3.5 4.5 4.5 0 0 0 7.1 9 5 5 0 0 0 12 15ZM9.5 11.5 12 13.5l2.5-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 7.5h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12.8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="5" width="6" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="14" width="6" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 6.5h7M13 9h4.5M13 15.5h7M13 18h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5ZM18.5 15.5c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z" fill="currentColor"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6.2v5.3c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6.2l-7-2.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19 17h-2M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v5.5M12 16.2v.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17 14v4.5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1H10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4.5 9.5v-5h5M19.5 9.5v-5h-5M4.5 14.5v5h5M19.5 14.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4.5-5 2v13l5-2 6 2 5-2v-13l-5 2-6-2ZM9 4.5v13M15 6.5v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4ZM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A1.5 1.5 0 0 1 6 4h5.5v15.5H6a1.5 1.5 0 0 0-1.5 1.5V5.5ZM19.5 5.5A1.5 1.5 0 0 0 18 4h-5.5v15.5H18a1.5 1.5 0 0 1 1.5 1.5V5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M5 5.5h11.5v13a1.5 1.5 0 0 0 1.5 1.5H6.5A1.5 1.5 0 0 1 5 18.5v-13ZM16.5 9H19v9.5a1.5 1.5 0 0 1-3 0M8 9h5.5M8 12.5h5.5M8 16h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 7.5V5.8A1.3 1.3 0 0 1 10.3 4.5h3.4A1.3 1.3 0 0 1 15 5.8v1.7M3.5 12.5h17" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 12.6V5.5A1.5 1.5 0 0 1 5.5 4h7.1l7.4 7.4a1.5 1.5 0 0 1 0 2.1l-6 6a1.5 1.5 0 0 1-2.1 0L4 12.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/></symbol>
+<!-- logomarca: DGA IMÓVEIS em Cormorant Garamond (curvas) -->
+<symbol id="logo-dga" viewBox="${LOGOMARCA.viewBox}"><path d="${LOGOMARCA.d}"/></symbol>
+<!-- símbolo da marca: azulejo + serras de Minas + sol de ipê -->
+<clipPath id="marca-recorte"><rect width="100" height="100" rx="24"/></clipPath>
+<symbol id="marca-dga" viewBox="0 0 100 100"><g clip-path="url(#marca-recorte)">
+  <rect width="100" height="100" style="fill:var(--marca-fundo,#1F3D8F)"/>
+  <path d="M0 0h46A46 46 0 0 1 0 46Z" style="fill:var(--marca-azulejo,#2F52B0)"/>
+  <circle cx="73" cy="27" r="9" fill="#F2C230"/>
+  <path d="M0 64 L16 54 L28 60 L46 40 L58 52 L70 46 L86 58 L100 50 V100 H0Z" fill="#DDE4F4"/>
+  <path d="M0 82 L18 70 L32 78 L54 62 L72 76 L88 68 L100 74 V100 H0Z" fill="#FFFFFF"/>
+</g></symbol>
+<!-- azulejos (desenho original inspirado no modernismo de Belo Horizonte) -->
+<symbol id="az-a" viewBox="0 0 100 100"><rect width="100" height="100" style="fill:var(--az-fundo,#fff)"/><path d="M0 0h50a50 50 0 0 1-50 50Z" style="fill:var(--az-cor,#1F3D8F)"/><path d="M100 100H76a24 24 0 0 1 24-24Z" style="fill:var(--az-cor,#1F3D8F)"/><circle cx="74" cy="26" r="7" style="fill:var(--az-cor,#1F3D8F)"/></symbol>
+<symbol id="az-b" viewBox="0 0 100 100"><rect width="100" height="100" style="fill:var(--az-fundo,#fff)"/><path d="M50 0A50 50 0 0 1 0 50" style="fill:none;stroke:var(--az-cor,#1F3D8F)" stroke-width="14"/><path d="M100 50a50 50 0 0 0-50 50" style="fill:none;stroke:var(--az-cor,#1F3D8F)" stroke-width="14"/></symbol>
+<symbol id="az-c" viewBox="0 0 100 100"><rect width="100" height="100" style="fill:var(--az-cor,#1F3D8F)"/><path d="M50 22 78 50 50 78 22 50Z" style="fill:var(--az-fundo,#fff)"/><path d="M0 0h16A16 16 0 0 1 0 16ZM100 0v16A16 16 0 0 1 84 0ZM100 100H84a16 16 0 0 1 16-16ZM0 100V84a16 16 0 0 1 16 16Z" style="fill:var(--az-fundo,#fff)"/></symbol>
+<symbol id="az-d" viewBox="0 0 100 100"><rect width="100" height="100" style="fill:var(--az-fundo,#fff)"/><path d="M0 100V0l100 100Z" style="fill:var(--az-cor,#1F3D8F)"/><circle cx="72" cy="28" r="15" style="fill:var(--az-acento,#F2C230)"/></symbol>
+</defs></svg>`;
+
+/* ---------- cabeçalho / rodapé ---------- */
+const CATS = ['apartamentos', 'casas', 'comerciais', 'rurais', 'terrenos'];
+function navLinks(r) {
+  const comprar = CATS.map((c) => [S.categorias[c].nome, `${r}imoveis.html${qs({ transacao: 'venda', cat: c })}`]);
+  const alugar = CATS.concat('temporada').map((c) => [S.categorias[c].nome, `${r}imoveis.html${qs({ transacao: c === 'temporada' ? '' : 'locacao', cat: c })}`]);
+  const inst = [['Quem somos', `${r}quem-somos.html`], ['Serviços', `${r}servicos.html`], ['Equipe', `${r}equipe.html`], ['Trabalhe conosco', `${r}trabalhe-conosco.html`], ['Dicionário imobiliário', `${r}dicionario.html`], ['Links úteis', `${r}links-uteis.html`], ['Notícias', `${r}noticias.html`]];
+  const contato = [['Fale conosco', `${r}contato.html#fale-conosco`], ['Ligamos para você', `${r}contato.html#ligamos-para-voce`], ['Anuncie seu imóvel', `${r}anuncie.html`], ['Simule seu financiamento', `${r}financiamento.html`]];
+  return { comprar, alugar, inst, contato };
+}
+function sub(id, rotulo, itens, extra) {
+  return `<li class="nav__item"><button class="nav__sub-btn" type="button" aria-expanded="false" aria-controls="sub-${id}">${rotulo}${icon('chev-down', 'i--s')}</button>
+  <ul class="nav__sub" id="sub-${id}">${itens.map(([t, h]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}${extra || ''}</ul></li>`;
+}
+function logo(r, claro) {
+  if (S.logoModo === 'imagem') {
+    return `<a class="logo${claro ? ' logo--claro' : ''}" href="${r}index.html">
+    <img class="logo__img" src="${esc(logoSrc(r))}" alt="${esc(S.nome)}" height="52" data-hd onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${esc(S.logo)}'}">
+    <span class="sr"> (página inicial)</span></a>`;
+  }
+  const [, , vw, vh] = LOGOMARCA.viewBox.split(' ').map(Number);
+  return `<a class="logo${claro ? ' logo--claro' : ''}" href="${r}index.html"><svg class="logo__marca" viewBox="0 0 ${vw} ${vh}" width="${Math.round(vw / vh * 30)}" height="30" role="img" aria-label="${esc(S.nome)}"><use href="#logo-dga"/></svg><span class="sr"> (página inicial)</span></a>`;
+}
+function serras(classe) {
+  // "mar de morros": três camadas de serras mineiras, a da frente na cor da faixa seguinte
+  return `<svg class="${classe}" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 92 L60 70 L110 78 L170 52 L220 64 L280 40 L330 58 L400 46 L460 66 L520 38 L590 56 L650 30 L720 52 L790 44 L850 62 L910 36 L980 58 L1050 48 L1110 70 L1180 42 L1250 60 L1320 46 L1380 64 L1440 54 V150 H0Z" class="serras__fundo"/>
+    <path d="M0 118 L80 98 L150 108 L230 86 L300 100 L380 80 L450 98 L530 90 L600 104 L690 78 L760 96 L840 88 L920 108 L1000 84 L1080 100 L1160 92 L1240 106 L1330 86 L1440 100 V150 H0Z" class="serras__meio"/>
+    <path d="M0 138 L120 124 L240 130 L380 118 L520 128 L660 116 L800 126 L960 114 L1100 126 L1260 118 L1440 128 V150 H0Z" class="serras__frente"/>
+  </svg>`;
+}
+function cabecalho(r, ativo) {
+  const n = navLinks(r);
+  const a = (k) => (ativo === k ? ' aria-current="page"' : '');
+  return `<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside class="topo" aria-label="Contato rápido">
+  <div class="wrap topo__in">
+    <span>${icon('shield', 'i--s')}CRECI ${S.creci}</span>
+    <a href="tel:${S.telefoneLink}">${icon('phone', 'i--s')}${S.telefone}</a>
+    <span class="topo__end">${icon('pin', 'i--s')}${esc(S.endereco.logradouro)}, ${esc(S.endereco.bairro)}, ${esc(S.endereco.cidade)}</span>
+    <a class="topo__cli" href="${r}favoritos.html">${icon('user', 'i--s')}Área do cliente</a>
+  </div>
+</aside>
+<header class="cab">
+  <div class="wrap cab__in">
+    ${logo(r)}
+    <nav class="nav" id="nav-principal" aria-label="Principal">
+      <ul class="nav__lista">
+        <li class="nav__item nav__item--m"><a href="${r}index.html"${a('inicio')}>Início</a></li>
+        ${sub('comprar', 'Comprar', n.comprar, `<li class="nav__todos"><a href="${r}imoveis.html?transacao=venda">Todos os imóveis à venda</a></li>`)}
+        ${sub('alugar', 'Alugar', n.alugar, `<li class="nav__todos"><a href="${r}imoveis.html?transacao=locacao">Todos os imóveis para alugar</a></li>`)}
+        <li class="nav__item"><a href="${r}imoveis.html"${a('imoveis')}>Imóveis</a></li>
+        ${sub('inst', 'Institucional', n.inst)}
+        <li class="nav__item"><a href="${r}financiamento.html"${a('financiamento')}>Financiamento</a></li>
+        ${sub('contato', 'Contato', n.contato)}
+      </ul>
+      <div class="nav__rodape">
+        <a class="btn btn--wa" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}Fale no WhatsApp</a>
+        <a class="btn btn--linha" href="tel:${S.telefoneLink}">${icon('phone')}${S.telefone}</a>
+      </div>
+    </nav>
+    <div class="cab__acoes">
+      <button class="ic-btn" id="busca-rapida-btn" type="button" aria-expanded="false" aria-controls="busca-rapida" aria-label="Buscar imóveis">${icon('search')}</button>
+      <a class="ic-btn" href="${r}favoritos.html" aria-label="Meus favoritos">${icon('heart')}<span class="ic-btn__n" data-fav-count hidden></span></a>
+      <a class="btn btn--wa cab__wa" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}<span>WhatsApp</span></a>
+      <button class="ic-btn cab__menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu">${icon('menu')}</button>
+    </div>
+  </div>
+  <div class="busca-rapida" id="busca-rapida" hidden>
+    <form class="wrap busca-rapida__in" id="busca-rapida-form" role="search">
+      <label class="sr" for="busca-rapida-input">Buscar imóveis</label>
+      <div class="campo-busca">${icon('search')}<input id="busca-rapida-input" type="search" autocomplete="off" placeholder="Bairro, cidade, tipo, código ou “casa 3 quartos até 600 mil”"></div>
+      <button class="btn btn--pri" type="submit">Buscar</button>
+    </form>
+  </div>
+</header>`;
+}
+function rodape(r) {
+  const n = navLinks(r);
+  const col = (t, itens) => `<div class="rod__col"><h2 class="rod__tit">${t}</h2><ul>${itens.map(([a, h]) => `<li><a href="${esc(h)}">${esc(a)}</a></li>`).join('')}</ul></div>`;
+  return `<footer class="rod">
+  ${serras('rod__serras')}
+  <div class="rod__corpo">
+  <div class="wrap rod__in">
+    <div class="rod__marca">
+      ${logo(r, true)}
+      <p>Há ${S.quemSomos.anos} anos em compra, venda, aluguel e regularização de imóveis urbanos e rurais em Minas Gerais.</p>
+      <p class="rod__creci">CRECI ${S.creci}</p>
+      <div class="selos">
+        <a class="selo" href="https://transparencyreport.google.com/safe-browsing/search?url=${esc(DOMINIO)}/" target="_blank" rel="noopener">${icon('shield')}<span><strong>Google Safe Browsing</strong><small>Site verificado</small></span></a>
+        <a class="selo" href="https://www.sslshopper.com/ssl-checker.html#hostname=${esc(DOMINIO.replace(/^https?:\/\//, ''))}" target="_blank" rel="noopener">${icon('lock')}<span><strong>SSL</strong><small>Conexão segura</small></span></a>
+      </div>
+    </div>
+    ${col('Comprar', n.comprar)}
+    ${col('Alugar', n.alugar)}
+    ${col('Institucional', n.inst)}
+    <div class="rod__col rod__contato">
+      <h2 class="rod__tit">Contato</h2>
+      <ul>
+        <li><a href="tel:${S.telefoneLink}">${icon('phone', 'i--s')}${S.telefoneExibicao}</a></li>
+        <li><a href="${waLink()}" target="_blank" rel="noopener">${icon('whatsapp', 'i--s')}WhatsApp</a></li>
+        <li><span>${icon('pin', 'i--s')}${esc(endereco)}</span></li>
+        <li><a href="${r}contato.html#fale-conosco">Fale conosco</a></li>
+        <li><a href="${r}contato.html#ligamos-para-voce">Ligamos para você</a></li>
+        <li><a href="${r}financiamento.html">Simule seu financiamento</a></li>
+        <li><a href="${r}favoritos.html">Área do cliente</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap rod__base">
+    <p>© <span data-ano>${new Date().getFullYear()}</span> ${esc(S.razao)}. Todos os direitos reservados.</p>
+    <a href="${r}privacidade.html">Política de privacidade</a>
+  </div>
+  </div>
+<a class="wa-flutuante" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${icon('whatsapp')}</a>
+</footer>
+<div class="cookies" id="cookies" hidden role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com a nossa <a href="${r}privacidade.html">Política de privacidade</a>.</p>
+  <button class="btn btn--pri btn--p" type="button" data-aceitar>Aceitar</button>
+</div>`;
+}
+
+function pagina({ arquivo, titulo, descricao, ativo, corpo, scripts = [], classe = '', og = '', jsonld = null, canonical, raizAbsoluta }) {
+  const depth = arquivo.split('/').length - 1;
+  const r = raizAbsoluta ? '/' : '../'.repeat(depth);
+  const url = canonical || `${DOMINIO}/${arquivo.replace(/index\.html$/, '')}`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: S.nome, telephone: S.telefoneLink, url: DOMINIO, image: `${DOMINIO}/assets/img/og-dga.png`, slogan: S.slogan, areaServed: S.estado,
+    address: { '@type': 'PostalAddress', streetAddress: S.endereco.logradouro, addressLocality: S.endereco.cidade, addressRegion: S.endereco.uf, addressCountry: 'BR' } }].concat(jsonld || []);
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(descricao)}">
+<link rel="canonical" href="${esc(url)}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1F3D8F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="${esc(S.nome)}">
+<meta property="og:title" content="${esc(titulo)}">
+<meta property="og:description" content="${esc(descricao)}">
+<meta property="og:url" content="${esc(url)}">
+${og || `<meta property="og:image" content="${esc(DOMINIO)}/assets/img/og-dga.png">`}
+<link rel="icon" href="${r}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${r}assets/img/icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="${r}assets/img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<link rel="stylesheet" href="${r}assets/css/estilo.css?v=${VERSAO}">
+<script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
+</head>
+<body class="${classe}" data-root="${r}">
+${SPRITE}
+${cabecalho(r, ativo)}
+<main id="conteudo" tabindex="-1">
+${corpo(r)}
+</main>
+${rodape(r)}
+<script src="${r}assets/js/dados.js?v=${VERSAO}"></script>
+<script src="${r}assets/js/card.js?v=${VERSAO}"></script>
+<script src="${r}assets/js/app.js?v=${VERSAO}"></script>
+<script src="${r}assets/js/busca.js?v=${VERSAO}"></script>
+${scripts.map((s) => `<script src="${r}assets/js/${s}?v=${VERSAO}"></script>`).join('\n')}
+</body>
+</html>`;
+  const destino = path.join(SAIDA, arquivo);
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  fs.writeFileSync(destino, html);
+  return arquivo;
+}
+
+function cabPagina(r, { titulo, sub: subt, trilha = [], classe = '' }) {
+  return `<section class="pcab ${classe}">
+  <div class="wrap">
+    <nav class="trilha" aria-label="Você está em"><ol><li><a href="${r}index.html">Início</a></li>${trilha.map(([t, h]) => h === undefined ? `<li aria-current="page">${esc(t)}</li>` : h ? `<li><a href="${esc(h)}">${esc(t)}</a></li>` : `<li><span>${esc(t)}</span></li>`).join('')}</ol></nav>
+    <h1>${titulo}</h1>
+    ${subt ? `<p class="pcab__sub">${subt}</p>` : ''}
+  </div>
+  <div class="pcab__az" aria-hidden="true">${azulejos(6, 7)}</div>
+</section>`;
+}
+
+function azulejos(n, semente) {
+  const rnd = seeded(semente);
+  const motivos = ['az-a', 'az-b', 'az-a', 'az-c', 'az-b', 'az-d'];
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const m = motivos[Math.floor(rnd() * motivos.length)];
+    const rot = [0, 90, 180, 270][Math.floor(rnd() * 4)];
+    s += `<svg class="az" style="--r:${rot}deg;--d:${i}" viewBox="0 0 100 100"><use href="#${m}"/></svg>`;
+  }
+  return s;
+}
+
+/* ---------- PÁGINA INICIAL ---------- */
+const destaques = IMS.filter((i) => i.destaque);
+const oportunidades = IMS.filter((i) => i.oportunidade);
+const outros = IMS.filter((i) => !i.destaque);
+const bairrosLista = (() => {
+  const m = {};
+  IMS.forEach((i) => { if (i.bairro) { m[i.bairro] = m[i.bairro] || { n: 0, cidade: i.cidade, foto: i.fotos[0] }; m[i.bairro].n++; } });
+  return Object.entries(m).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0], 'pt-BR'));
+})();
+const tiposLista = [...new Set(IMS.map((i) => i.tipo))];
+const cidadesLista = [...new Set(IMS.map((i) => i.cidade))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+function mosaico(r) {
+  const fotosHero = ['9', '001', '8'].map((c) => IMS.find((i) => i.codigo === c)).filter(Boolean);
+  const rnd = seeded(3);
+  const mot = ['az-a', 'az-b', 'az-c', 'az-a', 'az-d', 'az-b', 'az-a'];
+  // grade 4x4: fotos ocupam áreas fixas, azulejos preenchem o resto
+  const ocup = { '0-2': 'f0', '0-3': 'x', '1-2': 'x', '1-3': 'x', '2-0': 'f1', '2-1': 'x', '3-0': 'x', '3-1': 'x', '3-3': 'f2' };
+  let celulas = '', d = 0;
+  for (let l = 0; l < 4; l++) for (let c = 0; c < 4; c++) {
+    const k = ocup[`${l}-${c}`];
+    if (k === 'x') continue;
+    if (k && k[0] === 'f') {
+      const im = fotosHero[Number(k[1])]; if (!im) continue;
+      const p = C.precoInfo(im);
+      celulas += `<a class="mos__foto mos__foto--${k}" href="${r}${im.url}" style="--d:${d++}">
+        <img src="${esc(C.src(im.fotos[0], r))}" alt="${esc(im.titulo)}" width="480" height="480" data-hd>
+        <span class="mos__rot"><strong>${fmtCurto(p.valor)}</strong><span>${esc(im.tipo)} · ${esc(im.bairro || im.cidade)}</span></span></a>`;
+    } else {
+      const m = mot[Math.floor(rnd() * mot.length)], rot = [0, 90, 180, 270][Math.floor(rnd() * 4)];
+      celulas += `<svg class="mos__az" style="--r:${rot}deg;--d:${d++}" viewBox="0 0 100 100" aria-hidden="true"><use href="#${m}"/></svg>`;
+    }
+  }
+  return `<div class="mos">${celulas}</div>`;
+}
+
+pagina({
+  arquivo: 'index.html', ativo: 'inicio', classe: 'pg-home',
+  titulo: S.tituloSEO,
+  descricao: S.descricaoSEO,
+  corpo: (r) => `
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__txt">
+      <h1>${esc(S.nome)}</h1>
+      <p class="hero__lema">${esc(S.slogan)}</p>
+      <p class="hero__sub">${esc(S.subtitulo)}. Há ${S.quemSomos.anos} anos em compra, venda e aluguel de imóveis urbanos e rurais.</p>
+      <form class="busca" id="busca-home" role="search" aria-label="Buscar imóveis">
+        <div class="busca__abas" role="tablist" aria-label="Formas de buscar">
+          <button type="button" role="tab" id="aba-campos" data-aba="campos" aria-controls="painel-campos" aria-selected="true">Encontre seu imóvel</button>
+          <button type="button" role="tab" id="aba-intel" data-aba="intel" aria-controls="painel-intel" aria-selected="false" tabindex="-1">${icon('sparkle', 'i--s')}Busca inteligente</button>
+          <button type="button" role="tab" id="aba-cod" data-aba="cod" aria-controls="painel-cod" aria-selected="false" tabindex="-1">Busca por código</button>
+        </div>
+        <div class="busca__painel" id="painel-campos" role="tabpanel" aria-labelledby="aba-campos">
+          <fieldset class="seg seg--radio busca__trans"><legend class="sr">Transação</legend>
+            <label><input type="radio" name="transacao" value="venda" checked><span>Comprar</span></label>
+            <label><input type="radio" name="transacao" value="locacao"><span>Alugar</span></label>
+          </fieldset>
+          <div class="busca__grade">
+            <label class="campo"><span>Tipo</span><select name="tipo"><option value="">Todos os tipos</option>${tiposLista.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label>
+            <label class="campo"><span>Cidade</span><select name="cidade"><option value="">Todas as cidades</option>${cidadesLista.map((c) => `<option>${esc(c)}</option>`).join('')}</select></label>
+            <label class="campo"><span>Bairro</span><select name="bairro"><option value="">Todos os bairros</option></select></label>
+            <label class="campo"><span>Quartos</span><select name="quartos"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></label>
+            <label class="campo"><span>Valor</span><select name="max"></select></label>
+          </div>
+        </div>
+        <div class="busca__painel" id="painel-intel" role="tabpanel" aria-labelledby="aba-intel" hidden>
+          <label class="campo campo--grande"><span>Descreva o imóvel que você procura</span>
+            <input id="busca-intel" type="search" autocomplete="off" placeholder="Ex.: apartamento 3 quartos até 900 mil no Álvaro Camargos"></label>
+          <p class="busca__ex"><span>Experimente:</span>
+            <button type="button" class="chip chip--mini" data-exemplo>casa com 4 quartos e churrasqueira</button>
+            <button type="button" class="chip chip--mini" data-exemplo>apartamento em Contagem até 300 mil</button>
+            <button type="button" class="chip chip--mini" data-exemplo>aceita financiamento com 2 vagas</button>
+            <button type="button" class="chip chip--mini" data-exemplo>alugar 2 quartos</button>
+          </p>
+          <p class="busca__saida" data-busca-saida aria-live="polite"></p>
+        </div>
+        <div class="busca__painel" id="painel-cod" role="tabpanel" aria-labelledby="aba-cod" hidden>
+          <label class="campo campo--grande"><span>Código do imóvel</span><input id="busca-cod" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 9"></label>
+          <div data-cod-res aria-live="polite"></div>
+        </div>
+        <button class="btn btn--ipe btn--g busca__btn" type="submit" data-busca-btn>${icon('search')}<span>Buscar</span></button>
+      </form>
+    </div>
+    <div class="hero__mos">${mosaico(r)}</div>
+  </div>
+  ${serras('hero__serras')}
+</section>
+
+<section class="intencoes" aria-labelledby="t-intencoes">
+  <h2 class="sr" id="t-intencoes">O que você precisa?</h2>
+  <div class="wrap intencoes__in">
+    <a class="intencao" href="${r}imoveis.html?transacao=locacao">${icon('key')}<span><strong>Quero alugar um imóvel</strong><small>Veja os imóveis disponíveis para locação</small></span>${icon('chev-right', 'intencao__seta')}</a>
+    <a class="intencao" href="${r}imoveis.html?transacao=venda">${icon('home')}<span><strong>Quero comprar um imóvel</strong><small>Apartamentos, casas, lotes e chácaras à venda</small></span>${icon('chev-right', 'intencao__seta')}</a>
+    <a class="intencao" href="${r}anuncie.html">${icon('tag')}<span><strong>Quero vender um imóvel</strong><small>Anuncie com quem conhece a região</small></span>${icon('chev-right', 'intencao__seta')}</a>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-destaques">
+  <div class="wrap">
+    <div class="secao__cab"><h2 id="t-destaques">Destaques</h2><a class="link-seta" href="${r}imoveis.html">Ver todos os ${IMS.length} imóveis${icon('chev-right', 'i--s')}</a></div>
+    <div class="grade-imoveis">${destaques.map((im) => C.card(im, { root: r })).join('')}</div>
+  </div>
+</section>
+
+<section class="secao secao--pedra" aria-labelledby="t-oport">
+  <div class="wrap">
+    <div class="secao__cab"><h2 id="t-oport">Oportunidades</h2><p class="secao__desc">Condições especiais: aceitam financiamento ou estudam permuta.</p></div>
+    <div class="grade-oport">${oportunidades.map((im) => C.card(im, { root: r, variante: 'largo' })).join('')}</div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-bairros">
+  <div class="wrap bairros">
+    <div class="bairros__txt">
+      <h2 id="t-bairros">Os melhores bairros</h2>
+      <p>Imóveis urbanos e rurais em Minas Gerais. Hoje temos opções em Belo Horizonte, Contagem, Lagoa Santa e Funilândia.</p>
+      <div class="bairros__cidades"><span>Por cidade</span>${cidadesLista.map((c) => `<a href="${r}imoveis.html${qs({ cidade: c })}">${esc(c)} <small>${IMS.filter((i) => i.cidade === c).length}</small></a>`).join('')}</div>
+    </div>
+    <ul class="bairros__lista">
+      ${bairrosLista.map(([b, v]) => `<li><a href="${r}imoveis.html${qs({ bairro: b })}"><span class="bairros__nome">${esc(b)}</span><span class="bairros__cid">${esc(v.cidade)}</span><span class="bairros__n">${plural(v.n, 'imóvel', 'imóveis')}</span>${icon('chev-right', 'i--s')}</a></li>`).join('')}
+    </ul>
+  </div>
+</section>
+
+<section class="faixa-az" aria-labelledby="t-anuncie">
+  <div class="wrap faixa-az__in">
+    <div>
+      <h2 id="t-anuncie">Quer alugar ou vender seu imóvel?</h2>
+      <p>Cuidamos do anúncio, das visitas e da documentação, com serviço completo de despachante imobiliário.</p>
+    </div>
+    <div class="faixa-az__acoes">
+      <a class="btn btn--ipe btn--g" href="${r}anuncie.html">Anuncie aqui</a>
+      <a class="btn btn--claro" href="${waLink('Olá! Quero anunciar meu imóvel com a DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-mais">
+  <div class="wrap">
+    <div class="secao__cab"><h2 id="t-mais">Mais imóveis</h2><a class="link-seta" href="${r}imoveis.html">Ver todos${icon('chev-right', 'i--s')}</a></div>
+    <div class="grade-imoveis">${outros.map((im) => C.card(im, { root: r })).join('')}</div>
+  </div>
+</section>
+
+<section class="secao secao--pedra" aria-labelledby="t-equipe">
+  <div class="wrap equipe-home">
+    <div class="equipe-home__txt">
+      <h2 id="t-equipe">Equipe</h2>
+      <p class="lead">${esc(S.quemSomos.texto[0])} ${esc(S.quemSomos.texto[1])}</p>
+      <a class="link-seta" href="${r}quem-somos.html">Saiba mais sobre a DGA${icon('chev-right', 'i--s')}</a>
+    </div>
+    ${corretorCard(r)}
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-fav">
+  <div class="wrap duas">
+    <div class="painel-fav">
+      ${icon('heart', 'painel-fav__ic')}
+      <h2 id="t-fav">Salve seus imóveis favoritos</h2>
+      <p>Toque no coração de qualquer imóvel para guardá-lo. Depois, envie a lista inteira para nós pelo WhatsApp. Não precisa de cadastro.</p>
+      <a class="btn btn--sec" href="${r}favoritos.html">Ver meus favoritos</a>
+    </div>
+    <div class="painel-dep">
+      <h2>Depoimentos</h2>
+      <p>Já fez negócio com a DGA Imóveis? Conte como foi a sua experiência. Sua opinião ajuda outras famílias a escolherem com segurança.</p>
+      <a class="btn btn--linha" href="${waLink('Olá! Quero deixar um depoimento sobre a DGA Imóveis:')}" target="_blank" rel="noopener">${icon('whatsapp')}Enviar depoimento</a>
+    </div>
+  </div>
+</section>`,
+});
+
+function corretorCard(r, nivel = 'h3') {
+  return `<article class="corretor">
+    <div class="corretor__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#az-a"/></svg><span>CA</span></div>
+    <div class="corretor__info">
+      <${nivel}>${esc(S.responsavel)}</${nivel}>
+      <p class="corretor__cargo">${esc(S.cargo)}, ${esc(S.razao)}</p>
+      <p class="corretor__creci">CRECI ${S.creci}</p>
+      <p>${esc(S.bioCorretor)}</p>
+      <p class="corretor__areas">${icon('pin', 'i--s')}Atuação: ${S.areasAtuacao.map(esc).join(', ')}</p>
+      <div class="corretor__acoes">
+        <a class="btn btn--wa btn--p" href="${waLink('Olá, Carlos! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>
+        <a class="btn btn--linha btn--p" href="tel:${S.telefoneLink}">${icon('phone')}${S.telefoneExibicao}</a>
+        <a class="btn btn--linha btn--p" href="${r}equipe.html">Ver imóveis (${IMS.length})</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* ---------- LISTAGEM ---------- */
+pagina({
+  arquivo: 'imoveis.html', ativo: 'imoveis', classe: 'pg-lista',
+  titulo: 'Imóveis à venda e para alugar | DGA Imóveis',
+  descricao: 'Apartamentos, casas, coberturas, chácaras e lotes à venda e para alugar em Minas Gerais. Filtre por bairro, valor, quartos e características.',
+  scripts: [],
+  corpo: (r) => `
+<section class="lista-cab">
+  <div class="wrap">
+    <nav class="trilha" aria-label="Você está em"><ol><li><a href="${r}index.html">Início</a></li><li aria-current="page">Imóveis</li></ol></nav>
+    <div class="lista-cab__lin">
+      <h1>Imóveis</h1>
+      <form class="busca-lista" id="form-busca-lista" role="search">
+        <label class="sr" for="busca-lista">Buscar imóveis</label>
+        <div class="campo-busca">${icon('search')}<input id="busca-lista" type="search" autocomplete="off" placeholder="Busque por bairro, tipo, código ou descreva: “casa 4 quartos com quintal”"></div>
+        <button class="btn btn--pri" type="submit">Buscar</button>
+      </form>
+    </div>
+    <p class="nota-intel" id="busca-nota" hidden></p>
+  </div>
+</section>
+<div class="wrap lista">
+  <aside class="filtros" id="filtros" aria-label="Filtros">
+    <div class="filtros__topo"><h2>Filtros</h2><button class="ic-btn" type="button" data-fechar-filtros aria-label="Fechar filtros">${icon('close')}</button></div>
+    <div class="filtros__corpo">
+      <div class="fgrupo"><h3 class="fgrupo__t">Transação</h3><div data-grupo="transacao"></div></div>
+      <details class="fgrupo" open><summary class="fgrupo__t">Tipo de imóvel <span class="fgrupo__n" data-conta="tipos" hidden></span></summary><div class="cklist" data-grupo="tipos"></div></details>
+      <details class="fgrupo" open><summary class="fgrupo__t">Localização <span class="fgrupo__n" data-conta="cidade,bairros,regiao" hidden></span></summary>
+        <label class="campo"><span>Cidade</span><select name="cidade"></select></label>
+        <label class="campo"><span>Região</span><select name="regiao"></select></label>
+        <p class="campo__rot">Bairros</p><div class="cklist" data-grupo="bairros"></div>
+      </details>
+      <details class="fgrupo" open><summary class="fgrupo__t">Valor <span class="fgrupo__n" data-conta="precoMin,precoMax" hidden></span></summary>
+        <div class="duplo"><label class="campo"><span>De</span><select name="precoMin"></select></label><label class="campo"><span>Até</span><select name="precoMax"></select></label></div>
+      </details>
+      <details class="fgrupo" open><summary class="fgrupo__t">Cômodos <span class="fgrupo__n" data-conta="quartos,suites,banheiros,vagas,vagasCobertas" hidden></span></summary>
+        <p class="campo__rot">Quartos</p><div data-grupo="quartos" data-rotulo="Quartos"></div>
+        <p class="campo__rot">Suítes</p><div data-grupo="suites" data-rotulo="Suítes"></div>
+        <p class="campo__rot">Banheiros</p><div data-grupo="banheiros" data-rotulo="Banheiros"></div>
+        <p class="campo__rot">Vagas de garagem</p><div data-grupo="vagas" data-rotulo="Vagas"></div>
+        <p class="campo__rot">Vagas cobertas</p><div data-grupo="vagasCobertas" data-rotulo="Vagas cobertas"></div>
+      </details>
+      <details class="fgrupo"><summary class="fgrupo__t">Área <span class="fgrupo__n" data-conta="areaMin,areaMax,terrenoMin" hidden></span></summary>
+        <div class="duplo"><label class="campo"><span>Área útil mín. (m²)</span><input name="areaMin" type="number" min="0" inputmode="numeric" placeholder="0"></label><label class="campo"><span>Área útil máx. (m²)</span><input name="areaMax" type="number" min="0" inputmode="numeric" placeholder="Sem limite"></label></div>
+        <label class="campo"><span>Área do terreno mín. (m²)</span><input name="terrenoMin" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      </details>
+      <details class="fgrupo"><summary class="fgrupo__t">Finalidade <span class="fgrupo__n" data-conta="finalidade" hidden></span></summary><div class="cklist" data-grupo="finalidade"></div></details>
+      <details class="fgrupo" open><summary class="fgrupo__t">Condições <span class="fgrupo__n" data-conta="financiamento,permuta,comFoto,condominio" hidden></span></summary>
+        <div class="cklist">
+          ${[['financiamento', 'Aceita financiamento'], ['permuta', 'Estuda permuta'], ['comFoto', 'Imóvel com foto'], ['condominio', 'Em condomínio']].map(([k, t]) => `<label class="ck"><input type="checkbox" data-f="${k}" value="1"><span class="ck__box">${icon('check')}</span><span class="ck__t">${t}</span><span class="ck__n"></span></label>`).join('')}
+        </div>
+      </details>
+      <details class="fgrupo"><summary class="fgrupo__t">Características <span class="fgrupo__n" data-conta="caracts" hidden></span></summary>
+        <label class="campo campo--mini"><span class="sr">Filtrar características</span><input type="search" data-filtra-caracts placeholder="Filtrar características"></label>
+        <div class="cklist cklist--rolagem" data-grupo="caracts"></div>
+      </details>
+      <details class="fgrupo"><summary class="fgrupo__t">Código do imóvel <span class="fgrupo__n" data-conta="codigo" hidden></span></summary>
+        <label class="campo"><span class="sr">Código</span><input name="codigo" type="text" inputmode="numeric" placeholder="Ex.: 9"></label>
+      </details>
+    </div>
+    <div class="filtros__pe"><button class="btn btn--pri btn--bloco" type="button" data-fechar-filtros id="ver-resultados">Ver imóveis</button></div>
+  </aside>
+  <section class="resultados" aria-labelledby="t-resultados">
+    <h2 class="sr" id="t-resultados">Resultados da busca</h2>
+    <div class="barra">
+      <p class="barra__total" id="total" aria-live="polite"></p>
+      <div class="barra__acoes">
+        <button class="btn btn--linha btn--p barra__filtros" id="abrir-filtros" type="button" aria-controls="filtros" aria-expanded="false">${icon('sliders')}Filtros <span class="badge" id="n-filtros" hidden></span></button>
+        <label class="ordem"><span>Ordenar por</span><select id="ordem"><option value="relevancia">Mais relevantes</option><option value="recentes">Mais recentes</option><option value="maior">Maior valor</option><option value="menor">Menor valor</option><option value="maior-area">Maior área</option><option value="menor-area">Menor área</option></select></label>
+        <div class="vista" role="group" aria-label="Visualização">
+          <button type="button" class="ic-btn" data-vista="grade" aria-pressed="true" aria-label="Ver em grade">${icon('grid')}</button>
+          <button type="button" class="ic-btn" data-vista="lista" aria-pressed="false" aria-label="Ver em lista">${icon('list')}</button>
+        </div>
+      </div>
+    </div>
+    <div class="chips" id="chips" hidden></div>
+    <div class="grade-imoveis" id="resultados" aria-live="polite"></div>
+    <button class="btn btn--sec btn--g carregar" id="carregar-mais" type="button" hidden><span>Mostrar mais</span></button>
+  </section>
+</div>
+<div class="filtros-veu" data-fechar-filtros></div>`,
+});
+
+/* ---------- PÁGINAS DOS IMÓVEIS ---------- */
+const ROT_AREA = { util: 'Área útil', privativa: 'Área privativa', construida: 'Área construída', total: 'Área total', lote: 'Lote' };
+IMS.forEach((im) => {
+  const p = C.precoInfo(im);
+  const relacionados = IMS.filter((o) => o !== im).map((o) => ({ o, s: (o.tipo === im.tipo ? 3 : 0) + (o.cidade === im.cidade ? 2 : 0) + (o.bairro && o.bairro === im.bairro ? 2 : 0) - Math.abs((o.precoVenda || 0) - (im.precoVenda || 0)) / 1e6 })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.o);
+  const localTxt = C.local(im);
+  const tituloSEO = `${im.titulo} - ${im.tipo} à venda${im.bairro ? ' em ' + im.bairro : ''}, ${im.cidade} | Cód. ${im.codigo}`;
+  const descSEO = `${im.tipo} ${C.transacaoLabel(im).toLowerCase()} em ${localTxt}. ${C.specs(im).map((s) => s.t === 'Área' ? s.v : s.t).join(', ')}. ${p.valor ? fmt(p.valor) : ''}. Cód. ${im.codigo}.`;
+  const ficha = [
+    ['Código', im.codigo], ['Tipo', im.tipo + (im.subtipo ? ` (${im.subtipo.toLowerCase()})` : '')], ['Finalidade', im.finalidade], ['Transação', C.transacaoLabel(im)],
+    ['Cidade', `${im.cidade} - ${im.uf}`], ['Bairro', im.bairro], ['Região', im.regiao], ['Endereço', im.endereco], ['Ponto de referência', im.referencia],
+    ['Andar', im.andar], ['Condomínio', im.condominioNome], ['Estágio', im.estagio],
+    ...Object.entries(im.areas || {}).map(([k, v]) => [ROT_AREA[k] || k, v + ' m²']),
+    ['Pé-direito', im.peDireito ? im.peDireito + ' m' : ''],
+    ['Quartos', im.quartos ? im.quartos + (im.suites ? ` (${plural(im.suites, 'suíte', 'suítes')})` : '') : ''],
+    ['Banheiros', im.banheiros ? im.banheiros + (im.lavabos ? ` + ${plural(im.lavabos, 'lavabo', 'lavabos')}` : '') : ''],
+    ['Vagas', im.vagas ? im.vagas + (im.vagasCobertas ? ` (${im.vagasCobertas === im.vagas ? (im.vagas > 1 ? 'todas cobertas' : 'coberta') : im.vagasCobertas + ' cobertas'})` : ' (descoberta)') : ''],
+  ].filter(([, v]) => v);
+  const destaquesSpec = [];
+  const areaRot = im.areas.privativa && im.tipo === 'Apartamento' ? 'privativa' : im.areas.util ? 'útil' : im.areas.construida ? 'construída' : 'total';
+  if (im.areaPrincipal) destaquesSpec.push(['area', im.areaPrincipal + ' m²', 'área ' + areaRot]);
+  if (im.areaTerreno && im.areaTerreno !== im.areaPrincipal) destaquesSpec.push(['layers', im.areaTerreno + ' m²', 'terreno']);
+  if (im.quartos) destaquesSpec.push(['bed', im.quartos, im.quartos > 1 ? 'quartos' : 'quarto']);
+  if (im.suites) destaquesSpec.push(['key', im.suites, im.suites > 1 ? 'suítes' : 'suíte']);
+  if (im.banheiros) destaquesSpec.push(['bath', im.banheiros, im.banheiros > 1 ? 'banheiros' : 'banheiro']);
+  if (im.vagas) destaquesSpec.push(['car', im.vagas, im.vagas > 1 ? 'vagas' : 'vaga']);
+  const msgInteresse = `Olá! Tenho interesse no imóvel cód. ${im.codigo}: ${im.titulo} (${localTxt}) - ${p.valor ? fmt(p.valor) : ''}. ${im.urlOriginal}`;
+  const mapaQ = encodeURIComponent([im.endereco, im.bairro, im.cidade, im.uf].filter(Boolean).join(', '));
+  const nf = im.fotos.length;
+  const tags = [`<span class="tag tag--cob">${C.transacaoLabel(im)}</span>`];
+  if (im.oportunidade) tags.push('<span class="tag tag--ipe">Oportunidade</span>');
+  if (im.aceitaFinanciamento) tags.push(`<span class="tag tag--linha">${icon('check', 'i--s')}Aceita financiamento</span>`);
+  if (im.estudaPermuta) tags.push(`<span class="tag tag--linha">${icon('check', 'i--s')}Estuda permuta</span>`);
+  if (im.estagio) tags.push(`<span class="tag tag--linha">${esc(im.estagio)}</span>`);
+
+  pagina({
+    arquivo: im.url, ativo: 'imoveis', classe: 'pg-imovel',
+    titulo: tituloSEO, descricao: descSEO, scripts: ['imovel.js'],
+    canonical: im.urlOriginal,
+    og: `<meta property="og:image" content="${esc(/^https?:/.test(im.fotos[0]) ? im.fotos[0] : DOMINIO + '/' + im.fotos[0])}">`,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: im.titulo, url: im.urlOriginal, datePosted: im.cadastro, image: im.fotos.slice(0, 5).map((f) => (/^https?:/.test(f) ? f : DOMINIO + '/' + f)),
+      offers: { '@type': 'Offer', price: p.valor, priceCurrency: 'BRL', availability: 'https://schema.org/InStock' },
+      about: { '@type': im.tipo === 'Apartamento' || im.tipo === 'Cobertura' ? 'Apartment' : im.tipo === 'Área' ? 'Place' : 'SingleFamilyResidence', numberOfRooms: im.quartos || undefined, floorSize: im.areaPrincipal ? { '@type': 'QuantitativeValue', value: im.areaPrincipal, unitCode: 'MTK' } : undefined,
+        address: { '@type': 'PostalAddress', streetAddress: im.endereco || undefined, addressLocality: im.cidade, addressRegion: im.uf, addressCountry: 'BR' } } }],
+    corpo: (r) => `
+<div class="wrap imovel">
+  <nav class="trilha" aria-label="Você está em"><ol><li><a href="${r}index.html">Início</a></li><li><a href="${r}imoveis.html">Imóveis</a></li><li><a href="${r}imoveis.html${qs({ tipo: im.tipo })}">${esc(im.tipo)}</a></li><li aria-current="page">Cód. ${esc(im.codigo)}</li></ol></nav>
+  <header class="imovel__cab">
+    <div>
+      <div class="imovel__tags">${tags.join('')}</div>
+      <h1>${esc(im.titulo)}</h1>
+      <p class="imovel__local">${icon('pin')}${esc(localTxt)}<span class="imovel__cod">Cód. ${esc(im.codigo)}</span></p>
+    </div>
+    <div class="imovel__acoes">
+      <button class="btn btn--linha btn--p" type="button" data-fav="${esc(im.codigo)}" aria-pressed="false">${icon('heart')}<span data-fav-txt>Salvar</span></button>
+      <button class="btn btn--linha btn--p" type="button" data-share="nativo" data-titulo="${esc(im.titulo)}">${icon('share')}Compartilhar</button>
+      <button class="btn btn--linha btn--p so-desk" type="button" data-imprimir>${icon('print')}Imprimir ficha</button>
+    </div>
+  </header>
+
+  <section class="galeria galeria--${Math.min(nf, 5)}" aria-labelledby="t-fotos-${esc(im.codigo)}">
+    <h2 class="sr" id="t-fotos-${esc(im.codigo)}">Fotos do imóvel</h2>
+    ${im.fotos.slice(0, 5).map((f, k) => `<button type="button" class="galeria__item${k === 0 ? ' galeria__item--prin' : ''}" data-lb="${k}" aria-label="${k === 4 && nf > 5 ? `+${nf - 5} fotos: ver galeria completa` : `Ampliar foto ${k + 1} de ${nf}`}">
+      <img src="${esc(C.src(f, r))}" alt="${esc(im.titulo)} — foto ${k + 1}" ${k === 0 ? 'loading="eager"' : 'loading="lazy"'} decoding="async" width="800" height="600" data-hd>
+      ${k === 4 && nf > 5 ? `<span class="galeria__mais">+${nf - 5} fotos</span>` : ''}</button>`).join('')}
+    <button type="button" class="btn btn--claro btn--p galeria__todas" data-lb="0">${icon('camera')}${nf === 1 ? 'Ver foto' : 'Ver todas as ' + nf + ' fotos'}</button>
+  </section>
+
+  <div class="imovel__grade">
+    <div class="imovel__conteudo">
+      <ul class="destaques-spec">${destaquesSpec.map(([i, v, t]) => `<li>${icon(i)}<strong>${esc(v)}</strong><span>${esc(t)}</span></li>`).join('')}</ul>
+
+      <section class="bloco" aria-labelledby="t-desc"><h2 id="t-desc">Descrição</h2>
+        ${im.descricao.map((d) => `<p>${esc(d)}</p>`).join('')}
+        ${im.extras && im.extras.length ? `<ul class="lista-check">${im.extras.map((e) => `<li>${icon('check', 'i--s')}${esc(e)}</li>`).join('')}</ul>` : ''}
+      </section>
+
+      ${Object.keys(im.caracteristicas || {}).length ? `<section class="bloco" aria-labelledby="t-car"><h2 id="t-car">Características</h2>
+        <div class="caracts">${Object.entries(im.caracteristicas).map(([g, l]) => `<div class="caracts__g"><h3>${esc(g)}</h3><ul class="lista-check">${l.map((x) => `<li>${icon('check', 'i--s')}${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+      </section>` : ''}
+
+      <section class="bloco" aria-labelledby="t-ficha"><h2 id="t-ficha">Ficha do imóvel</h2>
+        <dl class="ficha">${ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-valores"><h2 id="t-valores">Valores</h2>
+        <dl class="ficha ficha--valores">
+          ${im.precoVenda ? `<div><dt>Venda</dt><dd>${fmt(im.precoVenda)}</dd></div>` : ''}
+          ${im.precoLocacao ? `<div><dt>Locação</dt><dd>${fmt(im.precoLocacao)}/mês</dd></div>` : ''}
+          <div><dt>Condomínio</dt><dd>${im.condominio ? fmt(im.condominio) + '/mês' : 'Não informado'}</dd></div>
+          <div><dt>IPTU</dt><dd>${im.iptu ? fmt(im.iptu) : 'Não informado'}</dd></div>
+          <div><dt>Aceita financiamento</dt><dd>${im.aceitaFinanciamento ? 'Sim' : 'Consulte'}</dd></div>
+          <div><dt>Estuda permuta</dt><dd>${im.estudaPermuta ? 'Sim' : 'Consulte'}</dd></div>
+        </dl>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-mapa"><h2 id="t-mapa">Localização</h2>
+        <p class="bloco__sub">${esc(localTxt)}${im.endereco ? '' : '. A localização no mapa é aproximada, pelo bairro e cidade.'}</p>
+        <div class="mapa" data-mapa-src="https://maps.google.com/maps?q=${mapaQ}&amp;z=${im.endereco ? 16 : 14}&amp;output=embed" data-mapa-tit="Mapa: ${esc(localTxt)}">
+          <button type="button" class="mapa__btn">${icon('map')}<span>Mostrar no mapa</span><small>${esc(localTxt)}</small></button>
+        </div>
+      </section>
+
+      ${im.precoVenda ? `<section class="bloco" aria-labelledby="t-sim"><h2 id="t-sim">Simule o financiamento</h2>
+        <div class="sim-rapida" id="sim-rapida" data-valor="${im.precoVenda}">
+          <label class="campo"><span>Entrada: <strong data-sim-ent-pct>20%</strong> (<span data-sim-ent></span>)</span><input type="range" name="entrada" min="10" max="90" step="5" value="20"></label>
+          <label class="campo"><span>Prazo</span><select name="prazo"><option value="10">10 anos</option><option value="15">15 anos</option><option value="20">20 anos</option><option value="30" selected>30 anos</option><option value="35">35 anos</option></select></label>
+          <label class="campo"><span>Juros (% ao ano)</span><input name="taxa" type="text" inputmode="decimal" value="11,5"></label>
+          <div class="sim-rapida__res"><span>Parcela estimada (Price)</span><strong data-sim-parcela></strong><small>Renda familiar sugerida: <span data-sim-renda></span></small></div>
+          <a class="link-seta" data-sim-link data-base="${r}financiamento.html" href="${r}financiamento.html">Simulação completa, com SAC e bancos${icon('chev-right', 'i--s')}</a>
+        </div>
+        <p class="aviso">Valores estimados. As condições reais dependem da análise de crédito do banco.</p>
+      </section>` : ''}
+    </div>
+
+    <aside class="imovel__lado">
+      <div class="caixa-preco">
+        <p class="caixa-preco__rot">${esc(p.rotulo || 'Valor')}</p>
+        <p class="caixa-preco__valor">${p.valor ? fmt(p.valor) : 'Consulte'}${p.sufixo ? `<small>${p.sufixo}</small>` : ''}</p>
+        ${p.secundario ? `<p class="caixa-preco__sec">${esc(p.secundario)}</p>` : ''}
+        <dl class="caixa-preco__taxas">
+          ${im.condominio ? `<div><dt>Condomínio</dt><dd>${fmt(im.condominio)}</dd></div>` : ''}
+          ${im.iptu ? `<div><dt>IPTU</dt><dd>${fmt(im.iptu)}</dd></div>` : ''}
+        </dl>
+        <a class="btn btn--wa btn--bloco btn--g" href="${waLink(msgInteresse)}" target="_blank" rel="noopener">${icon('whatsapp')}Tenho interesse</a>
+        <div class="caixa-preco__duas">
+          <button class="btn btn--sec btn--bloco" type="button" data-modal="m-visita">${icon('calendar')}Agendar visita</button>
+          <button class="btn btn--sec btn--bloco" type="button" data-modal="m-proposta">${icon('doc')}Fazer proposta</button>
+        </div>
+        <a class="caixa-preco__tel" href="tel:${S.telefoneLink}">${icon('phone', 'i--s')}Ligar: ${S.telefoneExibicao}</a>
+        <div class="caixa-preco__corretor">
+          <div class="corretor__av corretor__av--p" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#az-a"/></svg><span>CA</span></div>
+          <p><strong>${esc(S.responsavel)}</strong><span>${esc(S.razao)} · CRECI ${S.creci}</span></p>
+        </div>
+        <div class="partilha" role="group" aria-labelledby="t-partilha">
+          <p class="partilha__tit" id="t-partilha">Compartilhar este imóvel</p>
+          <div class="partilha__btns">
+            <button type="button" class="soc soc--wa" data-share="whatsapp" data-titulo="${esc(im.titulo)}"><span class="soc__ic">${icon('whatsapp')}</span>WhatsApp</button>
+            <button type="button" class="soc soc--fb" data-share="facebook"><span class="soc__ic">${icon('facebook')}</span>Facebook</button>
+            <button type="button" class="soc soc--x" data-share="twitter" data-titulo="${esc(im.titulo)}"><span class="soc__ic">${icon('twitter')}</span>X</button>
+            <button type="button" class="soc soc--in" data-share="linkedin"><span class="soc__ic">${icon('linkedin')}</span>LinkedIn</button>
+            <button type="button" class="soc soc--link" data-share="copiar"><span class="soc__ic">${icon('copy')}</span>Copiar link</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="secao secao--pedra" aria-labelledby="t-rel">
+  <div class="wrap">
+    <div class="secao__cab"><h2 id="t-rel">Veja também</h2><a class="link-seta" href="${r}imoveis.html">Todos os imóveis${icon('chev-right', 'i--s')}</a></div>
+    <div class="grade-imoveis">${relacionados.map((o) => C.card(o, { root: r })).join('')}</div>
+  </div>
+</section>
+
+<dialog class="lb" id="lightbox" aria-label="Fotos: ${esc(im.titulo)}" data-titulo="${esc(im.titulo)}" data-fotos='${esc(JSON.stringify(im.fotos.map((f) => C.src(f, r))))}'>
+  <div class="lb__fundo" data-lb-fundo></div>
+  <div class="lb__topo"><span data-lb-cont></span><p class="lb__tit">${esc(im.titulo)}</p><button type="button" class="ic-btn ic-btn--claro" data-fechar aria-label="Fechar fotos">${icon('close')}</button></div>
+  <div class="lb__palco">
+    <button type="button" class="lb__nav lb__nav--prev" data-lb-nav="prev" aria-label="Foto anterior">${icon('chev-left')}</button>
+    <img data-lb-img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-hd>
+    <button type="button" class="lb__nav lb__nav--next" data-lb-nav="next" aria-label="Próxima foto">${icon('chev-right')}</button>
+  </div>
+  <div class="lb__tira" data-lb-tira></div>
+</dialog>
+
+${modalForm('m-visita', 'Agendar visita', `Visita ao imóvel cód. ${im.codigo}`, `Olá! Gostaria de agendar uma visita ao imóvel cód. ${im.codigo} — ${im.titulo} (${localTxt}).`, `
+  <label class="campo"><span>Seu nome *</span><input name="nome" required autocomplete="name"></label>
+  <label class="campo"><span>Telefone / WhatsApp *</span><input name="telefone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+  <div class="duplo">
+    <label class="campo"><span>Data pretendida *</span><input name="data" type="date" required></label>
+    <label class="campo"><span>Horário pretendido de visita *</span><select name="horario" required><option value="">Escolha</option><option>Manhã (8h às 12h)</option><option>Tarde (12h às 18h)</option><option>Noite (após 18h)</option></select></label>
+  </div>
+  <label class="campo"><span>Mensagem</span><textarea name="mensagem" rows="3"></textarea></label>`, 'Solicitar', 'Solicitação enviada com sucesso.')}
+
+${modalForm('m-proposta', 'Fazer proposta', `Proposta para o imóvel cód. ${im.codigo}`, `Olá! Quero fazer uma proposta para o imóvel cód. ${im.codigo} — ${im.titulo} (${localTxt}), anunciado por ${p.valor ? fmt(p.valor) : 'consulte'}.`, `
+  <label class="campo"><span>Seu nome *</span><input name="nome" required autocomplete="name"></label>
+  <label class="campo"><span>Telefone / WhatsApp *</span><input name="telefone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+  <label class="campo"><span>Valor da proposta (R$) *</span><input name="valor" required inputmode="numeric" placeholder="Ex.: 780.000"></label>
+  <label class="campo"><span>Forma de pagamento</span><select name="pagamento"><option>À vista</option><option>Financiamento</option><option>Permuta</option><option>Outra</option></select></label>
+  <div class="duplo">
+    <label class="campo"><span>Data da proposta *</span><input name="dataProposta" type="date" required data-hoje></label>
+    <label class="campo"><span>Validade *</span><input name="validade" type="date" required></label>
+  </div>
+  <label class="campo"><span>Observações</span><textarea name="obs" rows="3"></textarea></label>`, 'Enviar proposta', 'Proposta enviada com sucesso.')}
+<script>document.querySelectorAll('[data-hoje]').forEach(function(i){i.valueAsDate=new Date();});</script>`,
+  });
+});
+
+function modalForm(id, titulo, sub, msg, campos, botao, ok) {
+  return `<dialog class="modal" id="${id}" aria-labelledby="${id}-t">
+  <div class="modal__cab"><div><h2 id="${id}-t">${esc(titulo)}</h2><p>${esc(sub)}</p></div><button type="button" class="ic-btn" data-fechar aria-label="Fechar">${icon('close')}</button></div>
+  <form class="form" data-wa="${esc(msg)}" data-ok="${esc(ok)} Confirme o envio no WhatsApp.">
+    ${campos}
+    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com sua mensagem pronta para ${S.telefone}.</p>
+    <button class="btn btn--pri btn--bloco" type="submit">${esc(botao)}</button>
+  </form>
+  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>${esc(ok)}</h3><p>Abrimos o WhatsApp com a sua mensagem. Se a janela não abriu, <a href="${waLink(msg)}" target="_blank" rel="noopener">toque aqui</a>.</p><button type="button" class="btn btn--linha" data-fechar>Fechar</button></div>
+</dialog>`;
+}
+
+/* ---------- INSTITUCIONAIS ---------- */
+pagina({
+  arquivo: 'quem-somos.html', ativo: 'inst', titulo: 'Quem somos | DGA Imóveis', descricao: 'Há 15 anos em compra, venda e aluguel de imóveis urbanos e rurais em Minas Gerais, com regularização e despachante imobiliário.',
+  corpo: (r) => `${cabPagina(r, { titulo: esc(S.quemSomos.titulo), trilha: [['Institucional', ''], ['Quem somos']] })}
+<section class="secao"><div class="wrap duas duas--txt">
+  <div class="texto">
+    <h2>${esc(S.razao)}</h2>
+    ${S.quemSomos.texto.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}
+    <p>Nosso escritório fica na ${esc(endereco)}. De lá, atendemos imóveis urbanos e rurais em ${esc(S.estado)}.</p>
+    <div class="botoes"><a class="btn btn--pri" href="${r}imoveis.html">Ver imóveis</a><a class="btn btn--linha" href="${r}servicos.html">Nossos serviços</a></div>
+  </div>
+  <ul class="fatos">
+    <li><strong>${S.quemSomos.anos} anos</strong><span>atuando em compra, venda e aluguel</span></li>
+    <li><strong>Urbanos e rurais</strong><span>loteamentos, fazendas e chácaras</span></li>
+    <li><strong>Regularização</strong><span>e despachante imobiliário completo</span></li>
+    <li><strong>CRECI ${S.creci}</strong><span>${esc(S.responsavel)}, ${esc(S.cargo.toLowerCase())}</span></li>
+  </ul>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'servicos.html', ativo: 'inst', titulo: 'Serviços | DGA Imóveis', descricao: 'Compra e venda de imóveis, aluguel, imóveis rurais, regularização e despachante imobiliário em Belo Horizonte.',
+  corpo: (r) => `${cabPagina(r, { titulo: esc(S.servicos.titulo), sub: esc(S.servicos.resumo), trilha: [['Institucional', ''], ['Serviços']] })}
+<section class="secao"><div class="wrap">
+  <ul class="servicos">${S.servicos.lista.map((s) => `<li class="servico">${icon(s.icone)}<h2>${esc(s.nome)}</h2><p>${esc(s.texto)}</p></li>`).join('')}</ul>
+  <div class="cta-linha"><p>Precisa de um desses serviços?</p><a class="btn btn--wa" href="${waLink('Olá! Gostaria de saber mais sobre os serviços da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}Fale com a gente</a><a class="btn btn--linha" href="${r}contato.html">Outras formas de contato</a></div>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'equipe.html', ativo: 'inst', titulo: 'Equipe | DGA Imóveis', descricao: `${S.responsavel}, ${S.cargo}. CRECI ${S.creci}. ${S.bioCorretor}`,
+  corpo: (r) => `${cabPagina(r, { titulo: 'Equipe', sub: 'Quem cuida do seu imóvel', trilha: [['Institucional', ''], ['Equipe']] })}
+<section class="secao"><div class="wrap">
+  ${corretorCard(r, 'h2').replace(`<a class="btn btn--linha btn--p" href="${r}equipe.html">Ver imóveis (${IMS.length})</a>`, '')}
+  <div class="secao__cab secao__cab--top"><h2>Imóveis de ${esc(S.razao)} <span class="contador">${IMS.length}</span></h2></div>
+  <div class="grade-imoveis">${IMS.map((im) => C.card(im, { root: r })).join('')}</div>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'trabalhe-conosco.html', ativo: 'inst', titulo: 'Trabalhe conosco | DGA Imóveis', descricao: 'Trabalhe com a DGA Imóveis. Envie seus dados e sua experiência.',
+  corpo: (r) => `${cabPagina(r, { titulo: 'Trabalhe com a DGA Imóveis', sub: 'Preencha seus dados. Entraremos em contato.', trilha: [['Institucional', ''], ['Trabalhe conosco']] })}
+<section class="secao"><div class="wrap estreito">
+  <form class="form form--secoes" data-wa="Olá! Quero trabalhar com a DGA Imóveis. Seguem meus dados:" data-ok="Cadastro pronto no WhatsApp. É só enviar.">
+    <fieldset><legend>Vaga</legend><div class="duplo">
+      <label class="campo"><span>Área pretendida *</span><select name="area" required><option value="">Escolha</option><option>Corretor(a) de imóveis</option><option>Captação de imóveis</option><option>Administrativo</option><option>Despachante imobiliário</option><option>Outra</option></select></label>
+      <label class="campo"><span>CRECI</span><input name="creci" placeholder="Se tiver"></label></div></fieldset>
+    <fieldset><legend>Informações pessoais</legend>
+      <label class="campo"><span>Nome *</span><input name="nome" required autocomplete="name"></label>
+      <div class="duplo"><label class="campo"><span>Estado civil</span><select name="estadoCivil"><option value="">Escolha</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></label>
+      <label class="campo"><span>Data de nascimento</span><input name="nascimento" type="date"></label></div></fieldset>
+    <fieldset><legend>Endereço residencial</legend>
+      <div class="duplo"><label class="campo"><span>CEP</span><input name="cep" inputmode="numeric" autocomplete="postal-code"></label><label class="campo"><span>Estado</span><input name="estado" value="MG" autocomplete="address-level1"></label></div>
+      <div class="duplo"><label class="campo"><span>Cidade</span><input name="cidade" autocomplete="address-level2"></label><label class="campo"><span>Bairro</span><input name="bairro"></label></div>
+      <div class="duplo"><label class="campo"><span>Endereço</span><input name="endereco" autocomplete="address-line1"></label><label class="campo"><span>Complemento</span><input name="complemento"></label></div></fieldset>
+    <fieldset><legend>Contato</legend>
+      <div class="duplo"><label class="campo"><span>Telefone</span><input name="telefone" type="tel" autocomplete="tel"></label><label class="campo"><span>Celular *</span><input name="celular" type="tel" required autocomplete="tel"></label></div>
+      <label class="campo"><span>E-mail *</span><input name="email" type="email" required autocomplete="email"></label></fieldset>
+    <fieldset><legend>Formação</legend>
+      <div class="duplo"><label class="campo"><span>Escolaridade</span><select name="escolaridade"><option value="">Escolha</option><option>Ensino fundamental</option><option>Ensino médio</option><option>Técnico</option><option>Superior incompleto</option><option>Superior completo</option><option>Pós-graduação</option></select></label>
+      <label class="campo"><span>Curso</span><input name="curso"></label></div>
+      <label class="campo"><span>Instituição</span><input name="instituicao"></label></fieldset>
+    <fieldset><legend>Experiência profissional</legend><label class="campo"><span class="sr">Experiência profissional</span><textarea name="experiencia" rows="4" placeholder="Empresas, cargos e período"></textarea></label></fieldset>
+    <fieldset><legend>Cursos</legend><label class="campo"><span class="sr">Cursos</span><textarea name="cursos" rows="3" placeholder="Cursos livres, TTI, especializações"></textarea></label></fieldset>
+    <fieldset><legend>Conhecimentos</legend><label class="campo"><span class="sr">Conhecimentos</span><textarea name="conhecimentos" rows="3" placeholder="Informática, idiomas, regiões que conhece"></textarea></label></fieldset>
+    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com seus dados prontos para ${S.telefone}.</p>
+    <button class="btn btn--pri btn--g" type="submit">Enviar</button>
+  </form>
+  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>Cadastro enviado</h3><p>Confirme o envio na conversa do WhatsApp que abrimos.</p></div>
+</div></section>`,
+});
+
+const letras = [...new Set(DIC.map(([t]) => t.normalize('NFD').replace(/[̀-ͯ]/g, '')[0].toUpperCase()))];
+pagina({
+  arquivo: 'dicionario.html', ativo: 'inst', titulo: 'Dicionário imobiliário | DGA Imóveis', descricao: `Glossário com ${DIC.length} termos do mercado imobiliário: financiamento, escritura, IPTU, usucapião e mais.`,
+  corpo: (r) => `${cabPagina(r, { titulo: 'Dicionário imobiliário', sub: `${DIC.length} termos do mercado imobiliário explicados de forma simples`, trilha: [['Institucional', ''], ['Dicionário imobiliário']] })}
+<section class="secao secao--curta"><div class="wrap">
+  <div class="dic-barra">
+    <label class="campo-busca">${icon('search')}<span class="sr">Buscar termo</span><input type="search" placeholder="Buscar termo, ex.: escritura, IPTU, fiador" data-filtra="#dic" data-filtra-info="#dic-info"></label>
+    <p class="dic-info" id="dic-info" aria-live="polite"></p>
+  </div>
+  <nav class="az-nav" aria-label="Letras">${letras.map((l) => `<a href="#letra-${l}">${l}</a>`).join('')}</nav>
+  <div class="dic" id="dic">
+    ${letras.map((l) => `<section class="dic__sec" id="letra-${l}" data-secao><h2 class="dic__letra">${l}</h2><dl>${DIC.filter(([t]) => t.normalize('NFD').replace(/[̀-ͯ]/g, '')[0].toUpperCase() === l).map(([t, d]) => `<div class="dic__item" data-item><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>`).join('')}
+  </div>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'links-uteis.html', ativo: 'inst', titulo: 'Links úteis | DGA Imóveis', descricao: 'Links úteis para quem compra, vende ou aluga imóveis em Minas Gerais.',
+  corpo: (r) => `${cabPagina(r, { titulo: 'Links úteis', sub: 'Para quem compra, vende ou aluga imóveis em Minas Gerais', trilha: [['Institucional', ''], ['Links úteis']] })}
+<section class="secao"><div class="wrap estreito">
+  <ul class="links">${S.linksUteis.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${icon('link')}<span><strong>${esc(l.nome)}</strong><small>${esc(l.categoria)} · ${esc(l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</small></span>${icon('external', 'i--s')}</a></li>`).join('')}</ul>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'noticias.html', ativo: 'inst', titulo: 'Notícias do mercado imobiliário | DGA Imóveis', descricao: 'Notícias e novidades do mercado imobiliário de Minas Gerais, pela DGA Imóveis: compra, venda, aluguel e financiamento.',
+  corpo: (r) => `${cabPagina(r, { titulo: 'Notícias do mercado imobiliário', trilha: [['Institucional', ''], ['Notícias']] })}
+<section class="secao"><div class="wrap estreito">
+  <h2>Últimas notícias</h2>
+  <div class="vazio vazio--esq"><div class="vazio__ic">${icon('news')}</div><h3>Nenhuma notícia publicada ainda</h3><p>Em breve, novidades sobre o mercado imobiliário de Minas Gerais. Enquanto isso, confira os imóveis disponíveis ou consulte o dicionário imobiliário.</p>
+  <div class="vazio__acoes"><a class="btn btn--pri" href="${r}imoveis.html">Ver imóveis</a><a class="btn btn--linha" href="${r}dicionario.html">Dicionário imobiliário</a></div></div>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'contato.html', ativo: 'contato', titulo: 'Contato | DGA Imóveis', descricao: `Entre em contato com a DGA Imóveis: ${S.telefone}, WhatsApp e ${endereco}.`,
+  corpo: (r) => `${cabPagina(r, { titulo: 'Entre em contato com a DGA Imóveis', trilha: [['Contato']] })}
+<section class="secao"><div class="wrap contato">
+  <div class="contato__dados">
+    <a class="cdado" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}<span><small>WhatsApp</small><strong>${S.telefoneExibicao}</strong></span></a>
+    <a class="cdado" href="tel:${S.telefoneLink}">${icon('phone')}<span><small>Telefone</small><strong>${S.telefone}</strong></span></a>
+    <div class="cdado">${icon('pin')}<span><small>Endereço</small><strong>${esc(S.endereco.logradouro)}</strong>${esc(S.endereco.bairro)}, ${esc(S.endereco.cidade)} - ${S.endereco.uf}</span></div>
+    <div class="cdado">${icon('shield')}<span><small>Registro</small><strong>CRECI ${S.creci}</strong>${esc(S.responsavel)}</span></div>
+    <div class="mapa mapa--contato"><iframe title="Mapa do escritório da DGA Imóveis" src="https://maps.google.com/maps?q=${encodeURIComponent(endereco)}&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="contato__forms" data-abas>
+    <div class="abas" role="tablist" aria-label="Como prefere falar com a gente?">
+      <button type="button" role="tab" id="tab-fale" data-hash="fale-conosco" aria-controls="p-fale" aria-selected="true">${icon('mail', 'i--s')}Fale conosco</button>
+      <button type="button" role="tab" id="tab-ligamos" data-hash="ligamos-para-voce" aria-controls="p-ligamos" aria-selected="false" tabindex="-1">${icon('phone', 'i--s')}Ligamos para você</button>
+    </div>
+    <div id="p-fale" role="tabpanel" aria-labelledby="tab-fale">
+      <form class="form" data-wa="Olá! Mensagem enviada pelo formulário Fale conosco:">
+        <label class="campo"><span>Nome *</span><input name="nome" required autocomplete="name"></label>
+        <div class="duplo"><label class="campo"><span>Telefone *</span><input name="telefone" type="tel" required autocomplete="tel"></label><label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email"></label></div>
+        <label class="campo"><span>Assunto</span><select name="assunto"><option>Quero comprar</option><option>Quero alugar</option><option>Quero vender</option><option>Quero anunciar para alugar</option><option>Regularização / despachante</option><option>Outro assunto</option></select></label>
+        <label class="campo"><span>Mensagem *</span><textarea name="mensagem" rows="5" required></textarea></label>
+        <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com sua mensagem pronta.</p>
+        <button class="btn btn--pri btn--g" type="submit">Enviar</button>
+      </form>
+      <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>Mensagem pronta</h3><p>Confirme o envio na conversa do WhatsApp que abrimos.</p></div>
+    </div>
+    <div id="p-ligamos" role="tabpanel" aria-labelledby="tab-ligamos" hidden>
+      <form class="form" data-wa="Olá! Gostaria que vocês me ligassem:">
+        <label class="campo"><span>Nome *</span><input name="nome" required autocomplete="name"></label>
+        <label class="campo"><span>Telefone para retorno *</span><input name="telefone" type="tel" required autocomplete="tel"></label>
+        <label class="campo"><span>Melhor horário</span><select name="horario"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Qualquer horário</option></select></label>
+        <label class="campo"><span>Assunto</span><input name="assunto" placeholder="Ex.: quero vender meu apartamento"></label>
+        <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com seu pedido pronto.</p>
+        <button class="btn btn--pri btn--g" type="submit">Pedir ligação</button>
+      </form>
+      <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>Pedido pronto</h3><p>Confirme o envio na conversa do WhatsApp que abrimos. Retornamos a ligação no horário escolhido.</p></div>
+    </div>
+  </div>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'anuncie.html', ativo: 'contato', titulo: 'Anuncie seu imóvel | DGA Imóveis', descricao: 'Quer alugar ou vender seu imóvel? Anuncie com a DGA Imóveis.',
+  corpo: (r) => `${cabPagina(r, { titulo: 'Quer alugar ou vender seu imóvel?', sub: 'Escolha o tipo de ficha e conte sobre o imóvel. Retornamos para combinar a avaliação.', trilha: [['Contato', `${r}contato.html`], ['Anuncie seu imóvel']] })}
+<section class="secao"><div class="wrap estreito">
+  <form class="form form--secoes" data-wa="Olá! Quero anunciar meu imóvel com a DGA Imóveis:" data-ok="Ficha pronta no WhatsApp. É só enviar.">
+    <fieldset><legend>Escolha o tipo de ficha</legend>
+      <div class="fichas" role="radiogroup">
+        ${[['Apartamento', 'building'], ['Casa', 'home'], ['Comercial', 'briefcase'], ['Rural', 'tree'], ['Terreno', 'layers']].map(([t, i], k) => `<label class="ficha-op"><input type="radio" name="tipoFicha" value="${t}" data-rotulo="Tipo de ficha" ${k === 0 ? 'checked' : ''} required>${icon(i)}<span>${t}</span></label>`).join('')}
+      </div></fieldset>
+    <fieldset><legend>O que você quer fazer?</legend>
+      <div class="seg seg--radio"><label><input type="radio" name="finalidade" value="Vender" data-rotulo="Quero" checked><span>Vender</span></label><label><input type="radio" name="finalidade" value="Alugar" data-rotulo="Quero"><span>Alugar</span></label><label><input type="radio" name="finalidade" value="Vender ou alugar" data-rotulo="Quero"><span>Os dois</span></label></div></fieldset>
+    <fieldset><legend>Sobre o imóvel</legend>
+      <div class="duplo"><label class="campo"><span>Cidade *</span><input name="cidade" required value="Belo Horizonte"></label><label class="campo"><span>Bairro *</span><input name="bairro" required></label></div>
+      <label class="campo"><span>Endereço</span><input name="endereco"></label>
+      <div class="trio"><label class="campo"><span>Área (m²)</span><input name="area" inputmode="numeric"></label><label class="campo"><span>Quartos</span><input name="quartos" type="number" min="0"></label><label class="campo"><span>Vagas</span><input name="vagas" type="number" min="0"></label></div>
+      <label class="campo"><span>Valor pretendido (R$)</span><input name="valor" inputmode="numeric"></label>
+      <label class="campo"><span>Descrição</span><textarea name="descricao" rows="4" placeholder="Estado do imóvel, diferenciais, documentação"></textarea></label></fieldset>
+    <fieldset><legend>Seus dados</legend>
+      <label class="campo"><span>Nome *</span><input name="nome" required autocomplete="name"></label>
+      <div class="duplo"><label class="campo"><span>Telefone / WhatsApp *</span><input name="telefone" type="tel" required autocomplete="tel"></label><label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email"></label></div></fieldset>
+    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com a ficha pronta para ${S.telefone}.</p>
+    <button class="btn btn--ipe btn--g" type="submit">Enviar ficha do imóvel</button>
+  </form>
+  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>Ficha pronta</h3><p>Confirme o envio na conversa do WhatsApp que abrimos. Retornamos para combinar a avaliação.</p></div>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'financiamento.html', ativo: 'financiamento', titulo: 'Simule seu financiamento | DGA Imóveis', descricao: 'Simule o financiamento do seu imóvel pelos sistemas Price e SAC e acesse os simuladores dos principais bancos.',
+  scripts: ['financiamento.js'],
+  corpo: (r) => `${cabPagina(r, { titulo: 'Simule seu financiamento', sub: 'Compare os sistemas Price e SAC e veja a parcela estimada.', trilha: [['Simule seu financiamento']] })}
+<section class="secao"><div class="wrap">
+  <form class="simulador" id="simulador">
+    <div class="simulador__campos">
+      <div class="seg" role="group" aria-label="Sistema de amortização"><button type="button" data-sistema="price" aria-pressed="true">Price</button><button type="button" data-sistema="sac" aria-pressed="false">SAC</button></div>
+      <label class="campo"><span>Valor do imóvel (R$)</span><input name="valor" inputmode="numeric" value="500.000"></label>
+      <label class="campo"><span>Entrada (%)</span><input name="entrada" inputmode="decimal" value="20"></label>
+      <label class="campo"><span>Prazo (anos)</span><input name="prazo" inputmode="numeric" value="30"></label>
+      <label class="campo"><span>Taxa de juros (% a.a.)</span><input name="taxa" inputmode="decimal" value="11,5"></label>
+      <p class="aviso">Use a taxa informada pelo seu banco. Seguros e taxas administrativas não estão incluídos.</p>
+    </div>
+    <div class="simulador__res" aria-live="polite">
+      <p class="simulador__rot" data-out="parcela-rot">Sua parcela estimada</p>
+      <p class="simulador__parcela" data-out="parcela"></p>
+      <p class="simulador__ult" data-out="ultima"></p>
+      <p class="simulador__renda">Renda mínima: <strong data-out="renda"></strong><small>Parcela de até 30% da renda</small></p>
+      <dl class="ficha ficha--res">
+        <div><dt>Total financiado</dt><dd data-out="financiado"></dd></div>
+        <div><dt>Entrada</dt><dd data-out="entrada-v"></dd></div>
+        <div><dt>Número de parcelas</dt><dd data-out="n"></dd></div>
+        <div><dt>Total de juros</dt><dd data-out="juros"></dd></div>
+        <div><dt>Custo total do imóvel</dt><dd data-out="total"></dd></div>
+      </dl>
+      <div class="botoes">
+        <a class="btn btn--ipe" href="#" data-sim-wa target="_blank" rel="noopener">${icon('whatsapp')}Falar com um corretor sobre este valor</a>
+        <button class="btn btn--claro" type="button" data-share="copiar">${icon('share')}Compartilhar simulação</button>
+      </div>
+    </div>
+  </form>
+  <h2 class="titulo-sec">Simule também nos bancos</h2>
+  <ul class="bancos">${S.bancos.map((b) => `<li><a href="${esc(b.url)}" target="_blank" rel="noopener"><strong>${esc(b.nome)}</strong><span>Abrir simulador${icon('external', 'i--s')}</span></a></li>`).join('')}</ul>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'privacidade.html', titulo: 'Política de privacidade | DGA Imóveis', descricao: 'Como a DGA Imóveis coleta, usa e protege os seus dados neste site: formulários, cookies, anúncios e links para outros sites.',
+  corpo: (r) => `${cabPagina(r, { titulo: 'Política de privacidade da DGA Imóveis', trilha: [['Política de privacidade']] })}
+<section class="secao"><div class="wrap estreito texto">
+  ${S.privacidade.map((s) => `<h2>${esc(s.titulo)}</h2>${s.texto.map((t) => `<p>${esc(t)}</p>`).join('')}`).join('')}
+  <h2>Contato</h2><p>Dúvidas sobre esta política: ${S.telefone} ou ${esc(endereco)}.</p>
+</div></section>`,
+});
+
+pagina({
+  arquivo: 'favoritos.html', titulo: 'Meus favoritos | DGA Imóveis', descricao: 'Seus imóveis favoritos salvos na DGA Imóveis. Compare as opções e envie a lista ao corretor pelo WhatsApp.',
+  corpo: (r) => `${cabPagina(r, { titulo: 'Área do cliente', sub: 'Seus imóveis favoritos ficam salvos neste navegador.', trilha: [['Área do cliente']] })}
+<section class="secao"><div class="wrap">
+  <div class="secao__cab"><h2>Meus favoritos <span class="contador" id="fav-total"></span></h2><a class="btn btn--wa btn--p" id="fav-share" href="#" target="_blank" rel="noopener" hidden>${icon('whatsapp')}Enviar lista para o corretor</a></div>
+  <div class="grade-imoveis" id="lista-favoritos"></div>
+</div></section>`,
+});
+
+pagina({
+  arquivo: '404.html', titulo: 'Página não encontrada | DGA Imóveis', descricao: 'Página não encontrada. Busque o imóvel pelo código ou veja todos os imóveis disponíveis na DGA Imóveis.',
+  canonical: DOMINIO + '/', raizAbsoluta: true,
+  corpo: (r) => `<section class="secao"><div class="wrap estreito vazio">
+  <div class="vazio__ic">${icon('search')}</div><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Busque o imóvel pelo código ou veja todos os disponíveis.</p>
+  <div class="vazio__acoes"><a class="btn btn--pri" href="${r}imoveis.html">Ver imóveis</a><a class="btn btn--linha" href="${r}index.html">Ir para o início</a></div></div></section>`,
+});
+
+/* ---------- dados para o navegador ---------- */
+fs.mkdirSync(path.join(SAIDA, 'assets/js'), { recursive: true });
+const publicos = IMS.map((im) => { const o = { ...im }; return o; });
+fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
+
+/* ---------- copia assets ---------- */
+function copia(de, para) {
+  fs.mkdirSync(para, { recursive: true });
+  for (const f of fs.readdirSync(de)) {
+    const a = path.join(de, f), b = path.join(para, f);
+    if (fs.statSync(a).isDirectory()) copia(a, b); else fs.copyFileSync(a, b);
+  }
+}
+copia(path.join(RAIZ, 'src/assets'), path.join(SAIDA, 'assets'));
+
+/* ---------- SEO e servidor ---------- */
+const urls = ['', 'imoveis.html', 'quem-somos.html', 'servicos.html', 'equipe.html', 'trabalhe-conosco.html', 'dicionario.html', 'links-uteis.html', 'noticias.html', 'contato.html', 'anuncie.html', 'financiamento.html', 'privacidade.html']
+  .map((u) => `${DOMINIO}/${u}`).concat(IMS.map((im) => im.urlOriginal));
+fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${DOMINIO}/sitemap.xml\n`);
+fs.writeFileSync(path.join(SAIDA, '.htaccess'), `# DGA Imóveis — Apache / LiteSpeed (Hostinger)
+Options -MultiViews -Indexes
+AddDefaultCharset UTF-8
+RewriteEngine On
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Endereços do site antigo -> novas páginas (mantém o posicionamento no Google)
+Redirect 301 /imoveis.php /imoveis.html
+Redirect 301 /quem-somos.php /quem-somos.html
+Redirect 301 /servicos.php /servicos.html
+Redirect 301 /equipe.php /equipe.html
+Redirect 301 /equipe/dga-imveis-bh /equipe.html
+Redirect 301 /trabalhe.php /trabalhe-conosco.html
+Redirect 301 /dicionario.php /dicionario.html
+Redirect 301 /links-uteis.php /links-uteis.html
+Redirect 301 /noticia.php /noticias.html
+Redirect 301 /contato.php /contato.html
+Redirect 301 /financiamento.php /financiamento.html
+Redirect 301 /privacy.php /privacidade.html
+Redirect 301 /client-area/login /favoritos.html
+Redirect 301 /client-area/register /favoritos.html
+
+# Páginas dos imóveis sem a extensão .html (mesmo endereço do site antigo)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+</IfModule>
+`);
+
+// Instalador para hospedagem com PHP (Hostinger etc.): grava o domínio e importa as fotos
+{
+  const nomes = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/imoveis.json'), 'utf8')).flatMap((i) => i.fotos);
+  const php = fs.readFileSync(path.join(RAIZ, 'src/instalar.php'), 'utf8')
+    .replace('__ORIGEM__', S.dominioAntigo)
+    .replace('__MARCADOR__', MARCADOR)
+    .replace('__FOTOS__', '[\n  ' + nomes.map((n) => `'${n.replace(/'/g, '')}'`).join(',\n  ') + '\n]');
+  // nome com código aleatório: só quem tem o pacote sabe o endereço do instalador
+  const arqChave = path.join(RAIZ, 'src/chave-instalador.txt');
+  if (!fs.existsSync(arqChave)) fs.writeFileSync(arqChave, require('crypto').randomBytes(3).toString('hex'));
+  const nome = `instalar-${fs.readFileSync(arqChave, 'utf8').trim()}.php`;
+  fs.writeFileSync(path.join(SAIDA, nome), php);
+  console.log(`Instalador: ${nome}`);
+}
+
+// Netlify / Cloudflare Pages: mesmos redirecionamentos do .htaccess
+fs.writeFileSync(path.join(SAIDA, '_redirects'), [
+  ['/imoveis.php', '/imoveis.html'], ['/quem-somos.php', '/quem-somos.html'], ['/servicos.php', '/servicos.html'], ['/equipe.php', '/equipe.html'],
+  ['/equipe/dga-imveis-bh', '/equipe.html'], ['/trabalhe.php', '/trabalhe-conosco.html'], ['/dicionario.php', '/dicionario.html'], ['/links-uteis.php', '/links-uteis.html'],
+  ['/noticia.php', '/noticias.html'], ['/contato.php', '/contato.html'], ['/financiamento.php', '/financiamento.html'], ['/privacy.php', '/privacidade.html'],
+  ['/client-area/*', '/favoritos.html'],
+].map(([a, b]) => `${a}  ${b}  301`).join('\n') + '\n');
+
+console.log(`Site gerado em ${path.relative(process.cwd(), SAIDA) || 'site'}/ — ${IMS.length} imóveis, ${DIC.length} termos no dicionário.`);

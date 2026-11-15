@@ -1,0 +1,5 @@
+# gerado por "node build.js" — publicado na branch "site"
+site/
+node_modules/
+__pycache__/
+*.zip

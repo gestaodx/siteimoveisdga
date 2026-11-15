@@ -1,0 +1,268 @@
+{
+  "nome": "DGA Imóveis",
+  "razao": "DGA Imóveis",
+  "responsavel": "Carlos Alberto dos Santos",
+  "cargo": "Gerente",
+  "creci": "19.116",
+  "dominio": "https://dgaimoveis.com",
+  "dominioAntigo": "https://www.dgaimoveisbh.com.br",
+  "tituloSEO": "DGA Imóveis | A sua imobiliária em Minas Gerais",
+  "descricaoSEO": "DGA Imóveis, a sua imobiliária em Minas Gerais. Imóveis urbanos e rurais para comprar ou alugar, com regularização e despachante. CRECI 19.116.",
+  "telefone": "(31) 97121-9659",
+  "telefoneExibicao": "(31) 9 97121-9659",
+  "telefoneLink": "+5531971219659",
+  "whatsapp": "5531971219659",
+  "email": "",
+  "endereco": {
+    "logradouro": "Rua Nicanor Carvalho, 350, Loja 1",
+    "bairro": "Álvaro Camargos",
+    "cidade": "Belo Horizonte",
+    "uf": "MG"
+  },
+  "logo": "https://www.dgaimoveisbh.com.br/img/logo-topo.png",
+  "fotosBase": "https://www.dgaimoveisbh.com.br/admin/imovel/mini/",
+  "slogan": "A sua imobiliária em Minas Gerais",
+  "subtitulo": "Comprometimento e respeito aos nossos clientes",
+  "quemSomos": {
+    "titulo": "Saiba mais sobre a DGA Imóveis",
+    "anos": 15,
+    "texto": [
+      "Atuando há 15 anos na área de compra e venda e aluguel de imóveis urbanos e rurais, loteamentos, fazendas e chácaras.",
+      "Também fazemos a regularização de imóveis e oferecemos o serviço completo de despachante imobiliário."
+    ]
+  },
+  "servicos": {
+    "titulo": "Serviços prestados pela DGA Imóveis",
+    "resumo": "Compra e venda de imóveis e despachante imobiliário.",
+    "lista": [
+      {
+        "icone": "key",
+        "nome": "Compra e venda",
+        "texto": "Intermediação completa na compra e na venda de imóveis urbanos e rurais."
+      },
+      {
+        "icone": "home",
+        "nome": "Aluguel",
+        "texto": "Locação de imóveis residenciais, com apoio do anúncio ao contrato."
+      },
+      {
+        "icone": "tree",
+        "nome": "Imóveis rurais e loteamentos",
+        "texto": "Loteamentos, fazendas, chácaras e áreas rurais."
+      },
+      {
+        "icone": "doc",
+        "nome": "Regularização de imóveis",
+        "texto": "Regularização de imóveis urbanos e rurais."
+      },
+      {
+        "icone": "stamp",
+        "nome": "Despachante imobiliário",
+        "texto": "Serviço completo de despachante imobiliário: documentos, certidões e registros."
+      }
+    ]
+  },
+  "bioCorretor": "Compra, venda, aluguel e regularização de imóveis urbano e rural.",
+  "areasAtuacao": [
+    "Álvaro Camargos",
+    "Arpoador",
+    "Cabral"
+  ],
+  "bancos": [
+    {
+      "nome": "Caixa Econômica Federal",
+      "url": "https://simuladorhabitacao.caixa.gov.br/calculadora"
+    },
+    {
+      "nome": "Itaú",
+      "url": "https://www.itau.com.br/emprestimos-financiamentos/credito-imobiliario"
+    },
+    {
+      "nome": "Santander",
+      "url": "https://www.santander.com.br/hotsite/credito-financiamento-imobiliario/"
+    },
+    {
+      "nome": "Bradesco",
+      "url": "https://banco.bradesco/html/classic/produtos-servicos/emprestimo-e-financiamento/imoveis/index.shtm"
+    },
+    {
+      "nome": "Banco do Brasil",
+      "url": "https://www.bb.com.br/site/pra-voce/financiamentos/financiamento-imobiliario/"
+    },
+    {
+      "nome": "Inter",
+      "url": "https://inter.co/pra-voce/financiamento-imobiliario/residencial/"
+    },
+    {
+      "nome": "Sicredi",
+      "url": "https://www.sicredi.com.br/site/credito/para-voce/credito-imobiliario/"
+    },
+    {
+      "nome": "Sicoob",
+      "url": "https://www.sicoob.com.br/web/creditoimobiliario/simulador"
+    }
+  ],
+  "linksUteis": [
+    {
+      "nome": "Sindicato da Habitação",
+      "url": "http://www.secovi.com.br",
+      "categoria": "Entidade do setor"
+    },
+    {
+      "nome": "Cartório 24 horas",
+      "url": "http://www.cartorio24horas.com.br",
+      "categoria": "Cartórios"
+    },
+    {
+      "nome": "Code49 - Sistemas e sites para imobiliárias e corretores",
+      "url": "http://www.code49.com.br",
+      "categoria": "Tecnologia"
+    },
+    {
+      "nome": "Real49 - Portal de imóveis no Brasil e no mundo",
+      "url": "https://www.real49.com/",
+      "categoria": "Portal de imóveis"
+    },
+    {
+      "nome": "Correios - Consulta de CEP",
+      "url": "http://www.buscacep.correios.com.br",
+      "categoria": "Serviços"
+    }
+  ],
+  "selos": [
+    {
+      "nome": "Google Safe Browsing",
+      "url": "https://transparencyreport.google.com/safe-browsing/search?url=https://www.dgaimoveisbh.com.br/"
+    },
+    {
+      "nome": "SSL verificado",
+      "url": "https://www.sslshopper.com/ssl-checker.html#hostname=https://www.dgaimoveisbh.com.br/"
+    }
+  ],
+  "faixasVenda": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    400000,
+    500000,
+    600000,
+    700000,
+    800000,
+    900000,
+    1000000,
+    1500000,
+    2000000
+  ],
+  "faixasLocacao": [
+    500,
+    1000,
+    1500,
+    2000,
+    3000,
+    5000
+  ],
+  "caracteristicasFiltro": [
+    "Ar condicionado",
+    "Área de serviço",
+    "Armário de cozinha",
+    "Armário embutido",
+    "Churrasqueira",
+    "Churrasqueira no apartamento",
+    "Closet",
+    "Copa",
+    "Cozinha",
+    "Cozinha americana",
+    "Dependência de empregados",
+    "Depósito privativo no subsolo",
+    "Despensa",
+    "Escritório",
+    "Internet sem fio",
+    "Jardim",
+    "Lavabo",
+    "Lavanderia",
+    "Piso de madeira",
+    "Piso frio",
+    "Piso laminado",
+    "Quintal",
+    "Sala de almoço",
+    "Sala de estar",
+    "Sala de jantar",
+    "Sala de TV",
+    "Salão de festas",
+    "Telefone",
+    "Terraço",
+    "Varanda",
+    "WC de empregados"
+  ],
+  "categorias": {
+    "apartamentos": {
+      "nome": "Apartamentos",
+      "tipos": [
+        "Apartamento",
+        "Cobertura"
+      ]
+    },
+    "casas": {
+      "nome": "Casas",
+      "tipos": [
+        "Casa"
+      ]
+    },
+    "comerciais": {
+      "nome": "Imóveis comerciais",
+      "finalidade": "Comercial"
+    },
+    "rurais": {
+      "nome": "Imóveis rurais",
+      "finalidade": "Rural"
+    },
+    "terrenos": {
+      "nome": "Terrenos",
+      "tipos": [
+        "Área"
+      ]
+    },
+    "temporada": {
+      "nome": "Temporada",
+      "transacao": "temporada"
+    }
+  },
+  "privacidade": [
+    {
+      "titulo": "Termos de privacidade",
+      "texto": [
+        "As informações pessoais coletadas servem para tornar a sua visita ao nosso site mais produtiva e agradável. A confidencialidade dos seus dados é importante para a DGA Imóveis.",
+        "Ao utilizar este site, você concorda com esta política. Ela pode ser alterada sem aviso prévio, por isso recomendamos consultá-la com regularidade."
+      ]
+    },
+    {
+      "titulo": "Dados que coletamos",
+      "texto": [
+        "Podemos coletar dados informados por você em formulários, como nome, e-mail, telefone ou celular, endereço e data de nascimento, entre outros, além de dados de navegação."
+      ]
+    },
+    {
+      "titulo": "Anúncios",
+      "texto": [
+        "Como outros sites, coletamos e utilizamos informações contidas nos anúncios e na navegação, como endereço IP, navegador utilizado, horário da visita e páginas visitadas."
+      ]
+    },
+    {
+      "titulo": "Cookies e web beacons",
+      "texto": [
+        "Utilizamos cookies para armazenar suas preferências pessoais. Terceiros, como o Google AdSense, podem receber dados como endereço IP e tipo de navegador para segmentação geográfica e publicidade direcionada.",
+        "Você pode desativar os cookies nas configurações do seu navegador ou do seu antivírus, mas isso pode afetar o funcionamento do site e de recursos que dependem de login."
+      ]
+    },
+    {
+      "titulo": "Ligações a sites de terceiros",
+      "texto": [
+        "Esta política não se aplica a sites externos indicados por links em nossas páginas, e não nos responsabilizamos por eles. Recomendamos ler a política de privacidade de cada um."
+      ]
+    }
+  ],
+  "estado": "Minas Gerais",
+  "logoModo": "texto"
+}
