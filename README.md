@@ -105,7 +105,7 @@ Filtros, contagens, bairros, cidades e sugestões da busca se atualizam sozinhos
 - Endereço da busca compartilhável (os filtros ficam na URL), ordenação, grade ou lista, “mostrar mais”.
 - Cards com carrossel de fotos, favoritos (sem cadastro), página do imóvel com galeria em tela cheia, ficha completa, mapa, simulação de financiamento, agendamento de visita e proposta.
 - Simulador Price e SAC com link para 8 bancos.
-- Formulários (contato, ligamos para você, visita, proposta, anuncie, trabalhe conosco) enviam pelo **WhatsApp (31) 97121-9659** com a mensagem pronta. Para receber por e-mail, troque `data-wa` por um serviço como Formspree.
+- Formulários (contato, ligamos para você, visita, proposta, anuncie, trabalhe conosco) enviam pelo **WhatsApp (31) 98367-0976** com a mensagem pronta. Para receber por e-mail, troque `data-wa` por um serviço como Formspree.
 - SEO: títulos e descrições por página, Open Graph, dados estruturados (schema.org), sitemap.
 - Acessível: navegação por teclado, foco visível, leitores de tela, movimento reduzido.
 

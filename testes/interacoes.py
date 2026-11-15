@@ -100,7 +100,7 @@ with sync_playwright() as pw:
     ctx.on('request', lambda r: pedidos.append(r.url) if 'api.whatsapp.com' in r.url else None)
     with page.expect_popup() as pop: page.click('#m-visita button[type=submit]')
     pop.value.wait_for_timeout(500); url = pedidos[-1] if pedidos else pop.value.url; pop.value.close()
-    ok('visita abre WhatsApp com a mensagem', 'api.whatsapp.com/send?phone=5531971219659' in url and 'c%C3%B3d.%209' in url)
+    ok('visita abre WhatsApp com a mensagem', 'api.whatsapp.com/send?phone=5531983670976' in url and 'c%C3%B3d.%209' in url)
     page.keyboard.press('Escape')
     # compartilhar
     pedidos2 = []

@@ -229,7 +229,7 @@ function rodape(r) {
       <h2 class="rod__tit">Contato</h2>
       <ul>
         <li><a href="tel:${S.telefoneLink}">${icon('phone', 'i--s')}${S.telefoneExibicao}</a></li>
-        <li><a href="${waLink()}" target="_blank" rel="noopener">${icon('whatsapp', 'i--s')}WhatsApp</a></li>
+        <li><a href="${waLink()}" target="_blank" rel="noopener">${icon('whatsapp', 'i--s')}WhatsApp ${S.whatsappExibicao}</a></li>
         <li><span>${icon('pin', 'i--s')}${esc(endereco)}</span></li>
         <li><a href="${r}contato.html#fale-conosco">Fale conosco</a></li>
         <li><a href="${r}contato.html#ligamos-para-voce">Ligamos para você</a></li>
@@ -795,10 +795,10 @@ function modalForm(id, titulo, sub, msg, campos, botao, ok) {
   <div class="modal__cab"><div><h2 id="${id}-t">${esc(titulo)}</h2><p>${esc(sub)}</p></div><button type="button" class="ic-btn" data-fechar aria-label="Fechar">${icon('close')}</button></div>
   <form class="form" data-wa="${esc(msg)}" data-ok="${esc(ok)} Confirme o envio no WhatsApp.">
     ${campos}
-    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com sua mensagem pronta para ${S.telefone}.</p>
+    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com sua mensagem pronta para ${S.whatsappExibicao}.</p>
     <button class="btn btn--pri btn--bloco" type="submit">${esc(botao)}</button>
   </form>
-  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>${esc(ok)}</h3><p>Abrimos o WhatsApp com a sua mensagem. Se a janela não abriu, <a href="${waLink(msg)}" target="_blank" rel="noopener">toque aqui</a>.</p><button type="button" class="btn btn--linha" data-fechar>Fechar</button></div>
+  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>${esc(ok)}</h3><p>Abrimos o WhatsApp ${S.whatsappExibicao} com a sua mensagem. Se a janela não abriu, <a href="${waLink(msg)}" target="_blank" rel="noopener">toque aqui</a>.</p><button type="button" class="btn btn--linha" data-fechar>Fechar</button></div>
 </dialog>`;
 }
 
@@ -867,7 +867,7 @@ pagina({
     <fieldset><legend>Experiência profissional</legend><label class="campo"><span class="sr">Experiência profissional</span><textarea name="experiencia" rows="4" placeholder="Empresas, cargos e período"></textarea></label></fieldset>
     <fieldset><legend>Cursos</legend><label class="campo"><span class="sr">Cursos</span><textarea name="cursos" rows="3" placeholder="Cursos livres, TTI, especializações"></textarea></label></fieldset>
     <fieldset><legend>Conhecimentos</legend><label class="campo"><span class="sr">Conhecimentos</span><textarea name="conhecimentos" rows="3" placeholder="Informática, idiomas, regiões que conhece"></textarea></label></fieldset>
-    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com seus dados prontos para ${S.telefone}.</p>
+    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com seus dados prontos para ${S.whatsappExibicao}.</p>
     <button class="btn btn--pri btn--g" type="submit">Enviar</button>
   </form>
   <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>Cadastro enviado</h3><p>Confirme o envio na conversa do WhatsApp que abrimos.</p></div>
@@ -909,11 +909,11 @@ pagina({
 });
 
 pagina({
-  arquivo: 'contato.html', ativo: 'contato', titulo: 'Contato | DGA Imóveis', descricao: `Entre em contato com a DGA Imóveis: ${S.telefone}, WhatsApp e ${endereco}.`,
+  arquivo: 'contato.html', ativo: 'contato', titulo: 'Contato | DGA Imóveis', descricao: `Entre em contato com a DGA Imóveis: telefone ${S.telefone}, WhatsApp ${S.whatsappExibicao} e ${endereco}.`,
   corpo: (r) => `${cabPagina(r, { titulo: 'Entre em contato com a DGA Imóveis', trilha: [['Contato']] })}
 <section class="secao"><div class="wrap contato">
   <div class="contato__dados">
-    <a class="cdado" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}<span><small>WhatsApp</small><strong>${S.telefoneExibicao}</strong></span></a>
+    <a class="cdado" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}<span><small>WhatsApp</small><strong>${S.whatsappExibicao}</strong></span></a>
     <a class="cdado" href="tel:${S.telefoneLink}">${icon('phone')}<span><small>Telefone</small><strong>${S.telefone}</strong></span></a>
     <div class="cdado">${icon('pin')}<span><small>Endereço</small><strong>${esc(S.endereco.logradouro)}</strong>${esc(S.endereco.bairro)}, ${esc(S.endereco.cidade)} - ${S.endereco.uf}</span></div>
     <div class="cdado">${icon('shield')}<span><small>Registro</small><strong>CRECI ${S.creci}</strong>${esc(S.responsavel)}</span></div>
@@ -970,7 +970,7 @@ pagina({
     <fieldset><legend>Seus dados</legend>
       <label class="campo"><span>Nome *</span><input name="nome" required autocomplete="name"></label>
       <div class="duplo"><label class="campo"><span>Telefone / WhatsApp *</span><input name="telefone" type="tel" required autocomplete="tel"></label><label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email"></label></div></fieldset>
-    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com a ficha pronta para ${S.telefone}.</p>
+    <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com a ficha pronta para ${S.whatsappExibicao}.</p>
     <button class="btn btn--ipe btn--g" type="submit">Enviar ficha do imóvel</button>
   </form>
   <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>Ficha pronta</h3><p>Confirme o envio na conversa do WhatsApp que abrimos. Retornamos para combinar a avaliação.</p></div>
