@@ -909,7 +909,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'contato.html', ativo: 'contato', titulo: 'Contato | DGA Imóveis', descricao: `Entre em contato com a DGA Imóveis: telefone ${S.telefone}, WhatsApp ${S.whatsappExibicao} e ${endereco}.`,
+  arquivo: 'contato.html', ativo: 'contato', titulo: 'Contato | DGA Imóveis', descricao: `Entre em contato com a DGA Imóveis: ${S.whatsappExibicao === S.telefone ? 'telefone e WhatsApp ' + S.telefone : 'telefone ' + S.telefone + ', WhatsApp ' + S.whatsappExibicao} e ${endereco}.`,
   corpo: (r) => `${cabPagina(r, { titulo: 'Entre em contato com a DGA Imóveis', trilha: [['Contato']] })}
 <section class="secao"><div class="wrap contato">
   <div class="contato__dados">
