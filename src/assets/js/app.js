@@ -138,7 +138,7 @@
       var on = menuBtn.getAttribute('aria-expanded') !== 'true';
       menuBtn.setAttribute('aria-expanded', String(on)); document.body.classList.toggle('menu-aberto', on);
       menuBtn.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
-      menuBtn.querySelector('use').setAttribute('href', on ? '#i-close' : '#i-menu');
+      var ic = menuBtn.querySelector('svg.i'); if (ic) ic.outerHTML = C.icon(on ? 'close' : 'menu');
       if (on) nav.querySelector('a, button').focus();
     });
     document.querySelectorAll('.nav__sub-btn').forEach(function (b) {

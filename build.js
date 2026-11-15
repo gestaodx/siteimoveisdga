@@ -125,6 +125,10 @@ const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" sty
 <symbol id="az-c" viewBox="0 0 100 100"><rect width="100" height="100" style="fill:var(--az-cor,#1F3D8F)"/><path d="M50 22 78 50 50 78 22 50Z" style="fill:var(--az-fundo,#fff)"/><path d="M0 0h16A16 16 0 0 1 0 16ZM100 0v16A16 16 0 0 1 84 0ZM100 100H84a16 16 0 0 1 16-16ZM0 100V84a16 16 0 0 1 16 16Z" style="fill:var(--az-fundo,#fff)"/></symbol>
 <symbol id="az-d" viewBox="0 0 100 100"><rect width="100" height="100" style="fill:var(--az-fundo,#fff)"/><path d="M0 100V0l100 100Z" style="fill:var(--az-cor,#1F3D8F)"/><circle cx="72" cy="28" r="15" style="fill:var(--az-acento,#F2C230)"/></symbol>
 </defs></svg>`;
+// Ícones: saem do sprite e passam a ser desenhados direto em cada página (ver icon() em card.js).
+const ICONES = {};
+const SPRITE_PAGINA = SPRITE.replace(/<symbol id="i-([\w-]+)" viewBox="0 0 24 24">([\s\S]*?)<\/symbol>\n?/g, (_, id, corpo) => { ICONES[id] = corpo; return ''; });
+C.usarIcones(ICONES);
 
 /* ---------- cabeçalho / rodapé ---------- */
 const CATS = ['apartamentos', 'casas', 'comerciais', 'rurais', 'terrenos'];
@@ -280,7 +284,7 @@ ${og || `<meta property="og:image" content="${esc(DOMINIO)}/assets/img/og-dga.pn
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
 <body class="${classe}" data-root="${r}">
-${SPRITE}
+${SPRITE_PAGINA}
 ${cabecalho(r, ativo)}
 <main id="conteudo" tabindex="-1">
 ${corpo(r)}
@@ -1039,7 +1043,7 @@ pagina({
 /* ---------- dados para o navegador ---------- */
 fs.mkdirSync(path.join(SAIDA, 'assets/js'), { recursive: true });
 const publicos = IMS.map((im) => { const o = { ...im }; return o; });
-fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
+fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGAicones=${JSON.stringify(ICONES)};\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
 
 /* ---------- copia assets ---------- */
 function copia(de, para) {
