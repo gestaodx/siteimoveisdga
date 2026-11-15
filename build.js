@@ -1055,7 +1055,7 @@ copia(path.join(RAIZ, 'src/assets'), path.join(SAIDA, 'assets'));
 const urls = ['', 'imoveis.html', 'quem-somos.html', 'servicos.html', 'equipe.html', 'trabalhe-conosco.html', 'dicionario.html', 'links-uteis.html', 'noticias.html', 'contato.html', 'anuncie.html', 'financiamento.html', 'privacidade.html']
   .map((u) => `${DOMINIO}/${u}`).concat(IMS.map((im) => im.urlOriginal));
 fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${DOMINIO}/sitemap.xml\n`);
+fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /instalar-\nSitemap: ${DOMINIO}/sitemap.xml\n`);
 fs.writeFileSync(path.join(SAIDA, '.htaccess'), `# DGA Imóveis — Apache / LiteSpeed (Hostinger)
 Options -MultiViews -Indexes
 AddDefaultCharset UTF-8
