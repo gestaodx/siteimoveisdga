@@ -1109,8 +1109,9 @@ RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
 `);
 
-// Instalador para hospedagem com PHP (Hostinger etc.): grava o domínio e importa as fotos
-{
+// Instalador manual (instalar-XXXX.php): só é gerado enquanto o domínio não estiver definido em data/site.json.
+// Com o domínio definido, as fotos vêm pelo importador automático (importar-fotos.php + agendador da Hostinger).
+if (!S.dominio) {
   // só as fotos do site antigo (as de anúncios importados têm fotosOrigem e vêm pelo importador)
   const nomes = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/imoveis.json'), 'utf8')).filter((i) => !i.fotosOrigem).flatMap((i) => i.fotos);
   const php = fs.readFileSync(path.join(RAIZ, 'src/instalar.php'), 'utf8')
