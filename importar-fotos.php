@@ -1,0 +1,552 @@
+<?php
+/*
+ * DGA Imóveis — importador automático de fotos (roda pelo agendador da Hostinger).
+ *
+ * Para cada foto da lista abaixo que ainda não existe em /admin/imovel/mini/:
+ *   1. baixa a maior versão disponível na origem (site antigo ou anúncio);
+ *   2. guarda o arquivo como veio em /admin/imovel/original/;
+ *   3. amplia e aplica nitidez (sem inventar detalhes) e salva em /admin/imovel/mini/.
+ * Fotos que já existem são puladas, então rodar de novo não refaz nada.
+ * Se uma publicação apagar a pasta, a próxima execução traz as fotos de volta.
+ *
+ * Só roda pela linha de comando (cron). Pelo navegador responde 404.
+ * A lista é gerada por build.js a partir de data/imoveis.json.
+ */
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+
+$LISTA = json_decode(<<<'JSON'
+[
+ {
+  "arquivo": "olx-1549210979-01.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/95/950681225882307.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-02.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/12/126606212841290.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-03.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/95/951692465099466.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-04.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/96/968686221624042.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-05.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/97/975679948341899.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-06.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/96/968662228594189.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-07.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/96/960698700944701.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-08.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/96/961649581754919.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-09.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/97/975614228101278.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-10.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/97/977637700051725.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-11.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/97/974633820859862.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-12.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/97/971691468376804.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-13.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/96/966657586551701.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1549210979-14.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/97/978652947071089.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557440300-553704499.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557440300-553704499.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557440300-553704499.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557440300-553704499.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557440300-553704499.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557440300-553704499.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557460300-802667517.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557460300-802667517.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557460300-802667517.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557460300-802667517.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557460300-802667517.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557460300-802667517.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557480300-231606503.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557480300-231606503.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557480300-231606503.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557480300-231606503.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557480300-231606503.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557480300-231606503.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557490300-282608480.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557490300-282608480.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557490300-282608480.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557490300-282608480.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557490300-282608480.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557490300-282608480.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557510300-952427757.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557510300-952427757.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557510300-952427757.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557510300-952427757.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557510300-952427757.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557510300-952427757.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557520300-893472103.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557520300-893472103.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557520300-893472103.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557520300-893472103.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557520300-893472103.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557520300-893472103.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557530300-558584040.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557530300-558584040.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557530300-558584040.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557530300-558584040.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557530300-558584040.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557530300-558584040.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557550300-939034038.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557550300-939034038.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557550300-939034038.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557550300-939034038.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557550300-939034038.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557550300-939034038.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557560300-703680590.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557560300-703680590.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557560300-703680590.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557560300-703680590.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557560300-703680590.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557560300-703680590.jpg"
+  ]
+ },
+ {
+  "arquivo": "20261018T1557570300-204234930.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20261018T1557570300-204234930.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20261018T1557570300-204234930.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20261018T1557570300-204234930.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20261018T1557570300-204234930.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20261018T1557570300-204234930.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2123320300-342928336.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2123320300-342928336.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2123320300-342928336.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2123320300-342928336.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2123320300-342928336.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2123320300-342928336.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2123330300-201267856.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2123330300-201267856.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2123330300-201267856.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2123330300-201267856.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2123330300-201267856.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2123330300-201267856.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2123400300-643873868.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2123400300-643873868.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2123400300-643873868.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2123400300-643873868.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2123400300-643873868.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2123400300-643873868.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2036230300-640647866.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2036230300-640647866.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2036230300-640647866.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2036230300-640647866.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2036230300-640647866.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2036230300-640647866.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2036230300-863908611.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2036230300-863908611.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2036230300-863908611.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2036230300-863908611.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2036230300-863908611.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2036230300-863908611.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2036220300-556631726.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2036220300-556631726.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2036220300-556631726.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2036220300-556631726.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2036220300-556631726.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2036220300-556631726.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2022280300-293385560.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2022280300-293385560.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2022280300-293385560.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2022280300-293385560.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2022280300-293385560.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2022280300-293385560.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2022290300-211176437.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2022290300-211176437.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2022290300-211176437.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2022290300-211176437.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2022290300-211176437.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2022290300-211176437.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T2022290300-482323225.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T2022290300-482323225.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T2022290300-482323225.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T2022290300-482323225.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T2022290300-482323225.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T2022290300-482323225.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T1158070300-974552974.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T1158070300-974552974.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T1158070300-974552974.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T1158070300-974552974.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T1158070300-974552974.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T1158070300-974552974.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T1158050300-439385627.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T1158050300-439385627.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T1158050300-439385627.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T1158050300-439385627.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T1158050300-439385627.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T1158050300-439385627.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T1158130300-811251272.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T1158130300-811251272.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T1158130300-811251272.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T1158130300-811251272.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T1158130300-811251272.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T1158130300-811251272.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T1128550300-895276686.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T1128550300-895276686.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T1128550300-895276686.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T1128550300-895276686.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T1128550300-895276686.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T1128550300-895276686.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T1128560300-369682126.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T1128560300-369682126.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T1128560300-369682126.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T1128560300-369682126.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T1128560300-369682126.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T1128560300-369682126.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260827T1128560300-649820085.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260827T1128560300-649820085.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260827T1128560300-649820085.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260827T1128560300-649820085.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260827T1128560300-649820085.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260827T1128560300-649820085.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260809T2042350300-122879076.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260809T2042350300-122879076.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260809T2042350300-122879076.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260809T2042350300-122879076.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260809T2042350300-122879076.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260809T2042350300-122879076.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260809T2042330300-613499298.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260809T2042330300-613499298.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260809T2042330300-613499298.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260809T2042330300-613499298.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260809T2042330300-613499298.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260809T2042330300-613499298.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260809T2042340300-815937532.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260809T2042340300-815937532.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260809T2042340300-815937532.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260809T2042340300-815937532.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260809T2042340300-815937532.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260809T2042340300-815937532.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260803T1415110300-41918109.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260803T1415110300-41918109.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260803T1415110300-41918109.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260803T1415110300-41918109.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260803T1415110300-41918109.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260803T1415110300-41918109.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260803T1415110300-752053893.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260803T1415110300-752053893.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260803T1415110300-752053893.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260803T1415110300-752053893.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260803T1415110300-752053893.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260803T1415110300-752053893.jpg"
+  ]
+ },
+ {
+  "arquivo": "20260803T1415120300-137731411.jpg",
+  "siteAntigo": true,
+  "origens": [
+   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260803T1415120300-137731411.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/20260803T1415120300-137731411.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260803T1415120300-137731411.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260803T1415120300-137731411.jpg",
+   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260803T1415120300-137731411.jpg"
+  ]
+ }
+]
+JSON, true);
+$LADO_MAIOR = 1600;                 // lado maior da foto tratada, em pixels
+$RAIZ = __DIR__;
+
+// uma execução por vez
+$trava = fopen(sys_get_temp_dir() . '/dga-importar-fotos.lock', 'c');
+if (!$trava || !flock($trava, LOCK_EX | LOCK_NB)) { echo "Outra importação em andamento.\n"; exit; }
+
+function baixar($url) {
+    if (function_exists('curl_init')) {
+        $c = curl_init($url);
+        curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 40,
+            CURLOPT_USERAGENT => 'Mozilla/5.0 (DGA importador)', CURLOPT_SSL_VERIFYPEER => true]);
+        $b = curl_exec($c); $st = curl_getinfo($c, CURLINFO_HTTP_CODE); curl_close($c);
+        return ($st === 200 && $b) ? $b : null;
+    }
+    $b = @file_get_contents($url);
+    return $b ?: null;
+}
+
+function maior_versao($origens) {
+    $melhor = null; $area = 0; $de = '';
+    foreach ($origens as $u) {
+        $b = baixar($u);
+        if (!$b) continue;
+        $info = @getimagesizefromstring($b);
+        if (!$info) continue;
+        if ($info[0] * $info[1] > $area) { $melhor = $b; $area = $info[0] * $info[1]; $de = $u; }
+        if (count($origens) === 1) break;
+    }
+    return [$melhor, $de];
+}
+
+function nitidez($im, $forte) {
+    // máscara de nitidez por convolução (soma 1: mantém o brilho)
+    $m = $forte ? [[-1, -1, -1], [-1, 20, -1], [-1, -1, -1]] : [[0, -1, 0], [-1, 12, -1], [0, -1, 0]];
+    $div = $forte ? 12 : 8;
+    imageconvolution($im, $m, $div, 0);
+    return $im;
+}
+
+function ampliar($im, $w) {
+    // Mitchell: ampliação suave, sem serrilhado nem listras
+    $h = (int) round(imagesy($im) * $w / imagesx($im));
+    imagesetinterpolation($im, IMG_MITCHELL);
+    $n = imagescale($im, $w, $h, IMG_MITCHELL);
+    if (!$n) return $im;
+    imagedestroy($im);
+    return $n;
+}
+
+function tratar($bin, $ladoMaior) {
+    if (!function_exists('imagecreatefromstring')) return [$bin, null];
+    $im = @imagecreatefromstring($bin);
+    if (!$im) return [$bin, null];
+    if (!imageistruecolor($im)) imagepalettetotruecolor($im);
+    $w = imagesx($im); $h = imagesy($im);
+    // largura-alvo pelo lado maior: foto em pé (celular) não fica gigante
+    $alvo = (int) min(round($ladoMaior * $w / max($w, $h)), $w * 4);
+    if ($w < $alvo) {
+        $im = ampliar($im, min($alvo, $w * 2));       // 1º estágio
+        $im = nitidez($im, false);
+        if (imagesx($im) < $alvo) $im = ampliar($im, $alvo); // 2º estágio
+    }
+    // nitidez forte só quando a foto foi muito ampliada; foto boa (celular) recebe ajuste leve, sem halos
+    $im = nitidez($im, $alvo / $w > 1.6);
+    imagefilter($im, IMG_FILTER_CONTRAST, -4);
+    ob_start();
+    imageinterlace($im, true);
+    imagejpeg($im, null, 88);
+    $out = ob_get_clean();
+    $dim = imagesx($im) . 'x' . imagesy($im);
+    imagedestroy($im);
+    return [$out, $dim];
+}
+
+function salvar($caminho, $bin) {
+    $dir = dirname($caminho);
+    if (!is_dir($dir)) mkdir($dir, 0755, true);
+    return file_put_contents($caminho, $bin) !== false;
+}
+
+$novas = 0; $existentes = 0; $falhas = [];
+$antigasOk = true;
+foreach ($LISTA as $f) {
+    $nome = basename($f['arquivo']);
+    if (!preg_match('/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i', $nome)) continue;
+    $destino = "$RAIZ/admin/imovel/mini/$nome";
+    if (is_file($destino) && filesize($destino) > 0) { $existentes++; continue; }
+    $origens = array_values(array_filter($f['origens'], function ($u) { return preg_match('#^https://#', $u); }));
+    list($bin, $de) = maior_versao($origens);
+    if (!$bin) { $falhas[] = $nome; if (!empty($f['siteAntigo'])) $antigasOk = false; continue; }
+    $i = @getimagesizefromstring($bin);
+    salvar("$RAIZ/admin/imovel/original/$nome", $bin);
+    list($novo, $dim) = tratar($bin, $LADO_MAIOR);
+    salvar($destino, $novo);
+    echo "$nome: " . ($i ? $i[0] . 'x' . $i[1] : '?') . ' -> ' . ($dim ?: 'copiada') . "\n";
+    $novas++;
+}
+
+// fotos do site antigo todas presentes: o instalador manual deixa de ser necessário (ele se desativa)
+if ($antigasOk) {
+    $trava_inst = "$RAIZ/admin/imovel/.instalado";
+    if (!is_file($trava_inst)) salvar($trava_inst, date('c') . " (importador automático)\n");
+}
+
+echo date('Y-m-d H:i:s') . " | novas: $novas | já existiam: $existentes | falhas: " . count($falhas)
+    . ($falhas ? ' (' . implode(', ', $falhas) . ')' : '') . "\n";
