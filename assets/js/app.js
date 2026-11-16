@@ -305,6 +305,26 @@
     i.src = SEM_FOTO;
   }
   document.addEventListener('error', function (e) { fotoFalhou(e.target); }, true);
+  /* ---------- foto em pé (celular) num espaço deitado: mostra inteira, centralizada, sem cortar ---------- */
+  var MOLDURAS = '.cimg__slide, .galeria__item, .mos__foto';
+  function enquadra(img) {
+    var m = img.parentNode;
+    if (!m || !m.matches || !m.matches(MOLDURAS)) return;
+    if (img.getAttribute('data-falhou')) { img.classList.remove('foto-inteira'); m.classList.remove('tem-foto-inteira'); return; }
+    if (!img.naturalWidth) return;
+    var cx = m.clientWidth, cy = m.clientHeight;
+    if (!cx || !cy) return;
+    // cortaria mais de 25% da foto: mostra inteira
+    var inteira = img.naturalWidth / img.naturalHeight < (cx / cy) * 0.75;
+    img.classList.toggle('foto-inteira', inteira);
+    m.classList.toggle('tem-foto-inteira', inteira);
+    if (inteira) m.style.setProperty('--foto-fundo', 'url("' + (img.currentSrc || img.src).replace(/"/g, '%22') + '")');
+  }
+  function enquadraTodas() { document.querySelectorAll('.cimg__slide img, .galeria__item img, .mos__foto img').forEach(function (i) { if (i.complete) enquadra(i); }); }
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') enquadra(e.target); }, true);
+  var re; window.addEventListener('resize', function () { clearTimeout(re); re = setTimeout(enquadraTodas, 200); });
+  enquadraTodas();
+
   function verificaFotos() { document.querySelectorAll('img').forEach(function (i) { if (i.complete && i.getAttribute('src') && !i.naturalWidth) fotoFalhou(i); }); }
 
   /* esconde o WhatsApp flutuante enquanto a área de compartilhar está visível (evita cobrir os botões) */
