@@ -691,6 +691,19 @@ details[open] > summary.fgrupo__t::after { transform: rotate(-135deg) translateY
 .modal__cab p { margin: 0; color: var(--suave); font-size: .9375rem; }
 .modal .form { padding: 18px 24px 24px; }
 .modal .form-ok { padding: 24px; }
+/* pop-up antes do WhatsApp */
+.modal--lead { width: min(520px, calc(100vw - 24px)); }
+.lead__cab { align-items: center; }
+.lead__cab > div { flex: 1; min-width: 0; }
+.lead__selo { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--wa); color: #fff; box-shadow: 0 6px 16px -6px rgba(17, 121, 61, .55); }
+.lead__selo .i { width: 26px; height: 26px; min-width: 26px; }
+.lead__cab p { overflow-wrap: anywhere; }
+.lead__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lead__rodape { display: grid; gap: 14px; margin: 4px -24px -24px; padding: 18px 24px 20px; border-top: 1px solid var(--linha); background: var(--pedra-50); border-radius: 0 0 var(--raio-l) var(--raio-l); }
+.lead__lgpd { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px; color: var(--suave); font-size: .8125rem; line-height: 1.5; cursor: pointer; }
+.lead__lgpd input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--cobalto); }
+.lead__lgpd a { color: var(--cobalto); }
+@media (max-width: 520px) { .modal--lead .duplo { grid-template-columns: 1fr; } .lead__selo { width: 40px; height: 40px; } .lead__selo .i { width: 22px; height: 22px; min-width: 22px; } }
 
 /* formulários */
 .form { display: grid; gap: 16px; }

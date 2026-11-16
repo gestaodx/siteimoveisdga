@@ -14,6 +14,7 @@
   "whatsapp": "5531983670976",
   "whatsappExibicao": "(31) 98367-0976",
   "email": "",
+  "emailLeads": "",
   "endereco": {
     "logradouro": "Rua Nicanor Carvalho, 350, Loja 1",
     "bairro": "Álvaro Camargos",
@@ -239,6 +240,13 @@
       "titulo": "Dados que coletamos",
       "texto": [
         "Podemos coletar dados informados por você em formulários, como nome, e-mail, telefone ou celular, endereço e data de nascimento, entre outros, além de dados de navegação."
+      ]
+    },
+    {
+      "titulo": "Contato pelo WhatsApp",
+      "texto": [
+        "Antes de abrir a conversa no WhatsApp, pedimos seu nome, seu número de WhatsApp, seu e-mail e o tipo de imóvel de interesse. Esses dados são usados apenas para a DGA Imóveis retornar o seu contato e oferecer imóveis, com base no seu consentimento (LGPD, art. 7º, I).",
+        "Os dados ficam guardados em ambiente restrito da nossa hospedagem e não são vendidos nem compartilhados. Para pedir acesso, correção ou exclusão dos seus dados, fale com a gente pelo WhatsApp ou pelo telefone informado no site."
       ]
     },
     {

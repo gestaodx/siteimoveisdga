@@ -245,13 +245,14 @@ function rodape(r) {
   </div>
 <a class="wa-flutuante" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${icon('whatsapp')}</a>
 </footer>
+${leadModal(r)}
 <div class="cookies" id="cookies" hidden role="region" aria-label="Aviso de cookies">
   <p>Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com a nossa <a href="${r}privacidade.html">Política de privacidade</a>.</p>
   <button class="btn btn--pri btn--p" type="button" data-aceitar>Aceitar</button>
 </div>`;
 }
 
-function pagina({ arquivo, titulo, descricao, ativo, corpo, scripts = [], classe = '', og = '', jsonld = null, canonical, raizAbsoluta }) {
+function pagina({ arquivo, titulo, descricao, ativo, corpo, scripts = [], classe = '', og = '', jsonld = null, canonical, raizAbsoluta, dados = '' }) {
   const depth = arquivo.split('/').length - 1;
   const r = raizAbsoluta ? '/' : '../'.repeat(depth);
   const url = canonical || `${DOMINIO}/${arquivo.replace(/index\.html$/, '')}`;
@@ -283,7 +284,7 @@ ${og || `<meta property="og:image" content="${esc(DOMINIO)}/assets/img/og-dga.pn
 <link rel="stylesheet" href="${r}assets/css/estilo.css?v=${VERSAO}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
-<body class="${classe}" data-root="${r}">
+<body class="${classe}" data-root="${r}"${dados ? ' ' + dados : ''}>
 ${SPRITE_PAGINA}
 ${cabecalho(r, ativo)}
 <main id="conteudo" tabindex="-1">
@@ -637,6 +638,7 @@ IMS.forEach((im) => {
 
   pagina({
     arquivo: im.url, ativo: 'imoveis', classe: 'pg-imovel',
+    dados: `data-imovel-cod="${esc(im.codigo)}" data-imovel-tipo="${esc(im.tipo)}" data-imovel-titulo="${esc(im.titulo)}"`,
     titulo: tituloSEO, descricao: descSEO, scripts: ['imovel.js'],
     canonical: im.urlOriginal,
     og: `<meta property="og:image" content="${esc(!nf ? DOMINIO + '/assets/img/og-dga.png' : /^https?:/.test(im.fotos[0]) ? im.fotos[0] : DOMINIO + '/' + im.fotos[0])}">`,
@@ -790,6 +792,32 @@ ${modalForm('m-proposta', 'Fazer proposta', `Proposta para o imóvel cód. ${im.
   });
 });
 
+/* ---------- pop-up antes do WhatsApp: dados do lead (todas as páginas) ---------- */
+function leadModal(r) {
+  const INTERESSES = ['Apartamento', 'Casa', 'Terreno', 'Lote', 'Cobertura', 'Condomínio', 'Fazenda', 'Outro'];
+  return `<dialog class="modal modal--lead" id="m-lead" aria-labelledby="m-lead-t" aria-describedby="m-lead-d">
+  <div class="modal__cab lead__cab">
+    <span class="lead__selo" aria-hidden="true">${icon('whatsapp')}</span>
+    <div><h2 id="m-lead-t">Fale com um corretor</h2><p id="m-lead-d" data-lead-sub>Preencha seus dados e continue a conversa no WhatsApp.</p></div>
+    <button type="button" class="ic-btn" data-fechar aria-label="Fechar">${icon('close')}</button>
+  </div>
+  <form class="form lead" id="lead-form">
+    <label class="campo"><span>Nome completo *</span><input name="nome" required autocomplete="name" maxlength="120"></label>
+    <div class="duplo">
+      <label class="campo"><span>Telefone de WhatsApp *</span><input name="whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" maxlength="20" pattern="[^0-9]*([0-9][^0-9]*){10,13}" title="DDD e número, por exemplo (31) 99999-9999"></label>
+      <label class="campo"><span>E-mail *</span><input name="email" type="email" required autocomplete="email" maxlength="160"></label>
+    </div>
+    <label class="campo"><span>Imóvel de interesse *</span><select name="interesse" required><option value="">Selecione</option>${INTERESSES.map((t) => `<option>${t}</option>`).join('')}</select></label>
+    <div class="lead__hp" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></div>
+    <div class="lead__rodape">
+      <button class="btn btn--wa btn--bloco btn--g" type="submit">${icon('whatsapp')}Enviar e abrir o WhatsApp</button>
+      <label class="lead__lgpd"><input type="checkbox" name="consentimento" value="1" required><span>Autorizo a ${esc(S.nome)} a usar estes dados para retornar meu contato sobre imóveis, conforme a LGPD (Lei 13.709/2018) e a <a href="${r}privacidade.html" data-sem-lead>Política de privacidade</a>.</span></label>
+    </div>
+  </form>
+  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>Tudo certo!</h3><p>Abrimos o WhatsApp ${S.whatsappExibicao} com a sua mensagem. Se a janela não abriu, <a href="#" data-lead-link target="_blank" rel="noopener" data-sem-lead>toque aqui</a>.</p><button type="button" class="btn btn--linha" data-fechar>Fechar</button></div>
+</dialog>`;
+}
+
 function modalForm(id, titulo, sub, msg, campos, botao, ok) {
   return `<dialog class="modal" id="${id}" aria-labelledby="${id}-t">
   <div class="modal__cab"><div><h2 id="${id}-t">${esc(titulo)}</h2><p>${esc(sub)}</p></div><button type="button" class="ic-btn" data-fechar aria-label="Fechar">${icon('close')}</button></div>
@@ -798,7 +826,7 @@ function modalForm(id, titulo, sub, msg, campos, botao, ok) {
     <p class="form__nota">${icon('whatsapp', 'i--s')}Ao enviar, abrimos o WhatsApp com sua mensagem pronta para ${S.whatsappExibicao}.</p>
     <button class="btn btn--pri btn--bloco" type="submit">${esc(botao)}</button>
   </form>
-  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>${esc(ok)}</h3><p>Abrimos o WhatsApp ${S.whatsappExibicao} com a sua mensagem. Se a janela não abriu, <a href="${waLink(msg)}" target="_blank" rel="noopener">toque aqui</a>.</p><button type="button" class="btn btn--linha" data-fechar>Fechar</button></div>
+  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>${esc(ok)}</h3><p>Abrimos o WhatsApp ${S.whatsappExibicao} com a sua mensagem. Se a janela não abriu, <a href="${waLink(msg)}" target="_blank" rel="noopener" data-sem-lead>toque aqui</a>.</p><button type="button" class="btn btn--linha" data-fechar>Fechar</button></div>
 </dialog>`;
 }
 
@@ -1143,6 +1171,7 @@ if (!S.dominio) {
   const php = fs.readFileSync(path.join(RAIZ, 'src/importar-fotos.php'), 'utf8').replace('__LISTA__', JSON.stringify(lista, null, 1));
   fs.writeFileSync(path.join(SAIDA, 'importar-fotos.php'), php);
   fs.copyFileSync(path.join(RAIZ, 'src/foto.php'), path.join(SAIDA, 'foto.php'));
+  fs.writeFileSync(path.join(SAIDA, 'lead.php'), fs.readFileSync(path.join(RAIZ, 'src/lead.php'), 'utf8').replace('__EMAIL_LEADS__', (S.emailLeads || '').replace(/'/g, '')));
   console.log(`Importador de fotos: ${lista.length} fotos na lista`);
 }
 
