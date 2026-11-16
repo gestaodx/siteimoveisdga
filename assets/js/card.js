@@ -9,6 +9,8 @@
     if (n == null || n === '') return '';
     return 'R$ ' + Math.round(Number(n)).toLocaleString('pt-BR');
   }
+  // área no padrão brasileiro: 101,5 m²
+  function m2(n) { return Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' m²'; }
   function fmtCurto(n) {
     if (n == null) return '';
     if (n >= 1000000) return 'R$ ' + (n / 1000000).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + (n >= 2000000 ? ' milhões' : ' milhão');
@@ -49,7 +51,7 @@
 
   function specs(im) {
     var out = [];
-    if (im.areaPrincipal) out.push({ i: 'area', v: im.areaPrincipal + ' m²', t: 'Área' });
+    if (im.areaPrincipal) out.push({ i: 'area', v: m2(im.areaPrincipal), t: 'Área' });
     if (im.quartos) out.push({ i: 'bed', v: String(im.quartos), t: plural(im.quartos, 'quarto', 'quartos') + (im.suites ? ', ' + plural(im.suites, 'suíte', 'suítes') : '') });
     if (im.banheiros) out.push({ i: 'bath', v: String(im.banheiros), t: plural(im.banheiros, 'banheiro', 'banheiros') });
     if (im.vagas) out.push({ i: 'car', v: String(im.vagas), t: plural(im.vagas, 'vaga', 'vagas') });
@@ -109,7 +111,7 @@
       '</article>';
   }
 
-  var api = { card: card, usarIcones: usarIcones, src: src, fmt: fmt, fmtCurto: fmtCurto, esc: esc, icon: icon, precoInfo: precoInfo, local: local, specs: specs, transacaoLabel: transacaoLabel, plural: plural };
+  var api = { card: card, usarIcones: usarIcones, m2: m2, src: src, fmt: fmt, fmtCurto: fmtCurto, esc: esc, icon: icon, precoInfo: precoInfo, local: local, specs: specs, transacaoLabel: transacaoLabel, plural: plural };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DGAcard = api;
 })(this);
