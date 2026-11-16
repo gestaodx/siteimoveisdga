@@ -1089,6 +1089,10 @@ Redirect 301 /privacy.php /privacidade.html
 Redirect 301 /client-area/login /favoritos.html
 Redirect 301 /client-area/register /favoritos.html
 
+# Fotos dos imóveis: ficam fora da pasta publicada (fotos-dga/) e são entregues pelo foto.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^admin/imovel/(mini|original)/([A-Za-z0-9._-]+\\.(jpe?g|png|webp))$ foto.php?d=$1&f=$2 [L,QSA,NC]
+
 # Páginas dos imóveis sem a extensão .html (mesmo endereço do site antigo)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
@@ -1138,6 +1142,7 @@ if (!S.dominio) {
   if (lista.some((f) => !f.origens[0])) throw new Error('fotosOrigem com menos endereços do que fotos');
   const php = fs.readFileSync(path.join(RAIZ, 'src/importar-fotos.php'), 'utf8').replace('__LISTA__', JSON.stringify(lista, null, 1));
   fs.writeFileSync(path.join(SAIDA, 'importar-fotos.php'), php);
+  fs.copyFileSync(path.join(RAIZ, 'src/foto.php'), path.join(SAIDA, 'foto.php'));
   console.log(`Importador de fotos: ${lista.length} fotos na lista`);
 }
 
