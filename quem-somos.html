@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
-<link rel="stylesheet" href="assets/css/estilo.css?v=1e92eced">
+<link rel="stylesheet" href="assets/css/estilo.css?v=efaf77ab">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"DGA Imóveis","telephone":"+5531983670976","url":"https://dgaimoveis.com","image":"https://dgaimoveis.com/assets/img/og-dga.png","slogan":"A sua imobiliária em Minas Gerais","areaServed":"Minas Gerais","address":{"@type":"PostalAddress","streetAddress":"Rua Nicanor Carvalho, 350, Loja 1","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"}}</script>
 </head>
 <body class="" data-root="">
@@ -155,14 +155,35 @@
   </div>
 <a class="wa-flutuante" href="https://api.whatsapp.com/send?phone=5531983670976&text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20DGA%20Im%C3%B3veis." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg class="i i-whatsapp" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.8c.2-.4.4-.4.7-.4h.6c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.1-.2.3 0 .5a6.7 6.7 0 0 0 2.9 2.7c.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.3.5v.6c0 .4-.2.8-.6 1-.6.3-1.6.5-2.9 0a8.8 8.8 0 0 1-4.6-4.1c-.7-1.3-.8-2.4-.6-3.1l.4-.8Z" fill="currentColor"/></svg></a>
 </footer>
+<dialog class="modal modal--lead" id="m-lead" aria-labelledby="m-lead-t" aria-describedby="m-lead-d">
+  <div class="modal__cab lead__cab">
+    <span class="lead__selo" aria-hidden="true"><svg class="i i-whatsapp" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.8c.2-.4.4-.4.7-.4h.6c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.1-.2.3 0 .5a6.7 6.7 0 0 0 2.9 2.7c.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.3.5v.6c0 .4-.2.8-.6 1-.6.3-1.6.5-2.9 0a8.8 8.8 0 0 1-4.6-4.1c-.7-1.3-.8-2.4-.6-3.1l.4-.8Z" fill="currentColor"/></svg></span>
+    <div><h2 id="m-lead-t">Fale com um corretor</h2><p id="m-lead-d" data-lead-sub>Preencha seus dados e continue a conversa no WhatsApp.</p></div>
+    <button type="button" class="ic-btn" data-fechar aria-label="Fechar"><svg class="i i-close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+  </div>
+  <form class="form lead" id="lead-form">
+    <label class="campo"><span>Nome completo *</span><input name="nome" required autocomplete="name" maxlength="120"></label>
+    <div class="duplo">
+      <label class="campo"><span>Telefone de WhatsApp *</span><input name="whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" maxlength="20" pattern="[^0-9]*([0-9][^0-9]*){10,13}" title="DDD e número, por exemplo (31) 99999-9999"></label>
+      <label class="campo"><span>E-mail *</span><input name="email" type="email" required autocomplete="email" maxlength="160"></label>
+    </div>
+    <label class="campo"><span>Imóvel de interesse *</span><select name="interesse" required><option value="">Selecione</option><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Lote</option><option>Cobertura</option><option>Condomínio</option><option>Fazenda</option><option>Outro</option></select></label>
+    <div class="lead__hp" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></div>
+    <div class="lead__rodape">
+      <button class="btn btn--wa btn--bloco btn--g" type="submit"><svg class="i i-whatsapp" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.8c.2-.4.4-.4.7-.4h.6c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.1.1-.2.3 0 .5a6.7 6.7 0 0 0 2.9 2.7c.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.3.5v.6c0 .4-.2.8-.6 1-.6.3-1.6.5-2.9 0a8.8 8.8 0 0 1-4.6-4.1c-.7-1.3-.8-2.4-.6-3.1l.4-.8Z" fill="currentColor"/></svg>Enviar e abrir o WhatsApp</button>
+      <label class="lead__lgpd"><input type="checkbox" name="consentimento" value="1" required><span>Autorizo a DGA Imóveis a usar estes dados para retornar meu contato sobre imóveis, conforme a LGPD (Lei 13.709/2018) e a <a href="privacidade.html" data-sem-lead>Política de privacidade</a>.</span></label>
+    </div>
+  </form>
+  <div class="form-ok" hidden tabindex="-1"><svg class="i i-check" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Tudo certo!</h3><p>Abrimos o WhatsApp (31) 98367-0976 com a sua mensagem. Se a janela não abriu, <a href="#" data-lead-link target="_blank" rel="noopener" data-sem-lead>toque aqui</a>.</p><button type="button" class="btn btn--linha" data-fechar>Fechar</button></div>
+</dialog>
 <div class="cookies" id="cookies" hidden role="region" aria-label="Aviso de cookies">
   <p>Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com a nossa <a href="privacidade.html">Política de privacidade</a>.</p>
   <button class="btn btn--pri btn--p" type="button" data-aceitar>Aceitar</button>
 </div>
-<script src="assets/js/dados.js?v=1e92eced"></script>
-<script src="assets/js/card.js?v=1e92eced"></script>
-<script src="assets/js/app.js?v=1e92eced"></script>
-<script src="assets/js/busca.js?v=1e92eced"></script>
+<script src="assets/js/dados.js?v=efaf77ab"></script>
+<script src="assets/js/card.js?v=efaf77ab"></script>
+<script src="assets/js/app.js?v=efaf77ab"></script>
+<script src="assets/js/busca.js?v=efaf77ab"></script>
 
 </body>
 </html>

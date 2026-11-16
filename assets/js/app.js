@@ -212,6 +212,80 @@
     f.reset();
   });
 
+  /* ---------- WhatsApp: antes de abrir a conversa, um pop-up pede os dados do contato ---------- */
+  // Vale para todo link de WhatsApp da DGA (botões, cards, rodapé, flutuante, favoritos, simulador).
+  // Não vale para "Compartilhar" (manda o imóvel para outra pessoa) nem para os formulários,
+  // que já pedem os dados e têm o próprio link de reserva (data-sem-lead).
+  var LEAD_MSG = 'Olá! Vim pelo site DGA Imóveis e gostaria de agendar uma visita';
+  var TIPO_INTERESSE = { 'Apartamento': 'Apartamento', 'Cobertura': 'Cobertura', 'Casa': 'Casa', 'Área': 'Lote', 'Lote': 'Lote', 'Terreno': 'Terreno', 'Chácara': 'Fazenda', 'Fazenda': 'Fazenda', 'Sítio': 'Fazenda' };
+  var leadDlg = document.getElementById('m-lead');
+  var leadForm = leadDlg && leadDlg.querySelector('#lead-form');
+  var leadOrigem = null;
+
+  function ehWhatsDGA(a) {
+    if (!a || a.hasAttribute('data-sem-lead') || a.closest('[data-share]')) return false;
+    var h = a.getAttribute('href') || '';
+    return /api\.whatsapp\.com\/send\?[^#]*phone=|wa\.me\/\d/.test(h);
+  }
+  function enderecosDoContexto(a) {
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (document.body.classList.contains('pg-imovel') && canon && !/\.invalid\//.test(canon.href)) return [canon.href];
+    var lista = a && a.getAttribute('data-lead-urls');
+    if (lista) return lista.split(' ').filter(Boolean);
+    return [location.href.split('#')[0]];
+  }
+  function mascaraFone(v) {
+    var d = v.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '').slice(0, 11);
+    if (d.length <= 2) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  function abreLead(a) {
+    leadOrigem = a;
+    var b = document.body, sub = leadDlg.querySelector('[data-lead-sub]');
+    var cod = b.getAttribute('data-imovel-cod');
+    sub.textContent = cod ? 'Cód. ' + cod + ' · ' + (b.getAttribute('data-imovel-titulo') || '') : 'Preencha seus dados e continue a conversa no WhatsApp.';
+    var salvo = store.get('dga-lead', {}) || {};
+    ['nome', 'whatsapp', 'email', 'interesse'].forEach(function (k) { var el = leadForm.elements[k]; if (el && salvo[k] && !el.value) el.value = salvo[k]; });
+    var tipo = TIPO_INTERESSE[b.getAttribute('data-imovel-tipo')];
+    if (tipo) leadForm.elements.interesse.value = tipo;
+    leadForm.hidden = false; leadDlg.querySelector('.form-ok').hidden = true;
+    if (leadDlg.showModal) { if (!leadDlg.open) leadDlg.showModal(); } else leadDlg.setAttribute('open', '');
+    var vazio = [].filter.call(leadForm.querySelectorAll('input:not([tabindex="-1"]):not([type="checkbox"]), select'), function (el) { return !el.value; })[0];
+    (vazio || leadForm.querySelector('[type="submit"]')).focus();
+  }
+  if (leadForm) {
+    // em captura: abre o pop-up antes de qualquer outra ação do link
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!ehWhatsDGA(a) || e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); e.stopPropagation();
+      abreLead(a);
+    }, true);
+    leadForm.elements.whatsapp.addEventListener('input', function () { var el = this, fim = el.selectionStart === el.value.length; el.value = mascaraFone(el.value); if (fim) el.selectionStart = el.selectionEnd = el.value.length; });
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!leadForm.checkValidity()) { leadForm.reportValidity(); return; }
+      var urls = enderecosDoContexto(leadOrigem);
+      var fd = new FormData(leadForm);
+      fd.append('imovel', urls.join(' '));
+      fd.append('pagina', location.href.split('#')[0]);
+      var destino = (document.body.getAttribute('data-root') || '') + 'lead.php';
+      var enviou = false;
+      try { enviou = navigator.sendBeacon && navigator.sendBeacon(destino, fd); } catch (er) { /* segue */ }
+      if (!enviou) { try { fetch(destino, { method: 'POST', body: fd, keepalive: true }); } catch (er) { /* segue */ } }
+      store.set('dga-lead', { nome: fd.get('nome'), whatsapp: fd.get('whatsapp'), email: fd.get('email'), interesse: fd.get('interesse') });
+      var url = wa(LEAD_MSG + '\n' + urls.join('\n'));
+      var w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (er) { /* ok */ } } else location.href = url;
+      leadDlg.querySelector('[data-lead-link]').href = url;
+      leadForm.hidden = true;
+      var ok = leadDlg.querySelector('.form-ok'); ok.hidden = false; ok.focus();
+      toast('Mensagem pronta no WhatsApp. É só tocar em enviar.');
+    });
+  }
+
   /* ---------- compartilhar ---------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-share]'); if (!b) return;
@@ -281,7 +355,7 @@
       el.innerHTML = ims.length ? ims.map(function (i) { return C.card(i, { root: ROOT }); }).join('') :
         '<div class="vazio"><div class="vazio__ic">' + C.icon('heart') + '</div><h2>Nenhum imóvel salvo ainda</h2><p>Toque no coração de qualquer imóvel para guardá-lo aqui. Os favoritos ficam salvos neste navegador.</p><div class="vazio__acoes"><a class="btn btn--pri" href="' + ROOT + 'imoveis.html">Ver imóveis</a></div></div>';
       var share = document.getElementById('fav-share');
-      if (share) { share.hidden = !ims.length; share.href = wa('Olá! Tenho interesse nestes imóveis:\n' + ims.map(function (i) { return '• Cód. ' + i.codigo + ' — ' + i.titulo + ' (' + C.fmt(C.precoInfo(i).valor) + ')'; }).join('\n')); }
+      if (share) { share.hidden = !ims.length; share.href = wa('Olá! Tenho interesse nestes imóveis:\n' + ims.map(function (i) { return '• Cód. ' + i.codigo + ' — ' + i.titulo + ' (' + C.fmt(C.precoInfo(i).valor) + ')'; }).join('\n')); share.setAttribute('data-lead-urls', ims.map(function (i) { return i.urlOriginal; }).join(' ')); }
       atualiza(el);
     }
     desenha(); document.addEventListener('dga:favs', desenha);
