@@ -29,7 +29,7 @@
     "aceitaFinanciamento": false,
     "estudaPermuta": false,
     "emCondominio": true,
-    "destaque": false,
+    "destaque": true,
     "oportunidade": false,
     "cadastro": "2026-11-15",
     "descricao": [
@@ -49,7 +49,44 @@
       "Lazer e área externa": ["Quintal privativo coberto"]
     },
     "extras": ["Quintal privativo coberto de 10,35 m² com churrasqueira", "Vaga livre, coberta e demarcada", "Ótimo para quem tem pets"],
-    "fotos": [],
+    "fotos": [
+      "safira-456267-01.jpg",
+      "safira-456267-02.jpg",
+      "safira-456267-03.jpg",
+      "safira-456267-04.jpg",
+      "safira-456267-05.jpg",
+      "safira-456267-06.jpg",
+      "safira-456267-07.jpg",
+      "safira-456267-08.jpg",
+      "safira-456267-09.jpg",
+      "safira-456267-10.jpg",
+      "safira-456267-11.jpg",
+      "safira-456267-12.jpg",
+      "safira-456267-13.jpg",
+      "safira-456267-14.jpg",
+      "safira-456267-15.jpg",
+      "safira-456267-16.jpg",
+      "safira-456267-17.jpg"
+    ],
+    "fotosOrigem": [
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b845a179.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b85e6a89.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b86a5a60.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b87670f3.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8829423.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b88d37f7.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8993670.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8a4b027.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8b07a50.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8ba3b2c.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8c2ae1c.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8ccb47d.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8d5b574.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8e18efd.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8ea9148.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8fce839.jpg",
+      "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b909c6a4.jpg"
+    ],
     "fonte": {
       "portal": "Safira Imóveis",
       "url": "https://www.safirabh.com.br/area-privativa-garden-com-2-quartos-a-venda-em-belo-horizonte-mg-cods-456267?agenciador=204",
@@ -57,7 +94,7 @@
       "anunciante": "Safira Imóveis (CRECI MG J 5.079)",
       "atualizadoEm": "2026-10",
       "importadoEm": "2026-11-15",
-      "fotos": "não importadas: são da Safira, com a marca dela; aguardando fotos com direito de uso"
+      "fotos": "originais da Safira, sem marca nem CRECI; uso no site da DGA autorizado pelo parceiro, segundo o cliente (15/11/2026, 22h36)"
     }
   },
   {
