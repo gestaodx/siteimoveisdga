@@ -332,7 +332,7 @@ const oportunidades = IMS.filter((i) => i.oportunidade);
 const outros = IMS.filter((i) => !i.destaque);
 const bairrosLista = (() => {
   const m = {};
-  IMS.forEach((i) => { if (i.bairro) { m[i.bairro] = m[i.bairro] || { n: 0, cidade: i.cidade, foto: i.fotos[0] }; m[i.bairro].n++; } });
+  IMS.forEach((i) => { if (i.bairro) { m[i.bairro] = m[i.bairro] || { n: 0, cidade: i.cidade, foto: i.fotos[0] }; if (!m[i.bairro].foto) m[i.bairro].foto = i.fotos[0]; m[i.bairro].n++; } });
   return Object.entries(m).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0], 'pt-BR'));
 })();
 const tiposLista = [...new Set(IMS.map((i) => i.tipo))];
@@ -612,7 +612,7 @@ IMS.forEach((im) => {
     ['Código', im.codigo], ['Tipo', im.tipo + (im.subtipo ? ` (${im.subtipo.toLowerCase()})` : '')], ['Finalidade', im.finalidade], ['Transação', C.transacaoLabel(im)],
     ['Cidade', `${im.cidade} - ${im.uf}`], ['Bairro', im.bairro], ['Região', im.regiao], ['Endereço', im.endereco], ['Ponto de referência', im.referencia],
     ['Andar', im.andar], ['Condomínio', im.condominioNome], ['Estágio', im.estagio],
-    ...Object.entries(im.areas || {}).map(([k, v]) => [ROT_AREA[k] || k, v + ' m²']),
+    ...Object.entries(im.areas || {}).map(([k, v]) => [ROT_AREA[k] || k, C.m2(v)]),
     ['Pé-direito', im.peDireito ? im.peDireito + ' m' : ''],
     ['Quartos', im.quartos ? im.quartos + (im.suites ? ` (${plural(im.suites, 'suíte', 'suítes')})` : '') : ''],
     ['Banheiros', im.banheiros ? im.banheiros + (im.lavabos ? ` + ${plural(im.lavabos, 'lavabo', 'lavabos')}` : '') : ''],
@@ -620,8 +620,8 @@ IMS.forEach((im) => {
   ].filter(([, v]) => v);
   const destaquesSpec = [];
   const areaRot = im.areas.privativa && im.tipo === 'Apartamento' ? 'privativa' : im.areas.util ? 'útil' : im.areas.construida ? 'construída' : 'total';
-  if (im.areaPrincipal) destaquesSpec.push(['area', im.areaPrincipal + ' m²', 'área ' + areaRot]);
-  if (im.areaTerreno && im.areaTerreno !== im.areaPrincipal) destaquesSpec.push(['layers', im.areaTerreno + ' m²', 'terreno']);
+  if (im.areaPrincipal) destaquesSpec.push(['area', C.m2(im.areaPrincipal), 'área ' + areaRot]);
+  if (im.areaTerreno && im.areaTerreno !== im.areaPrincipal) destaquesSpec.push(['layers', C.m2(im.areaTerreno), 'terreno']);
   if (im.quartos) destaquesSpec.push(['bed', im.quartos, im.quartos > 1 ? 'quartos' : 'quarto']);
   if (im.suites) destaquesSpec.push(['key', im.suites, im.suites > 1 ? 'suítes' : 'suíte']);
   if (im.banheiros) destaquesSpec.push(['bath', im.banheiros, im.banheiros > 1 ? 'banheiros' : 'banheiro']);
@@ -639,8 +639,8 @@ IMS.forEach((im) => {
     arquivo: im.url, ativo: 'imoveis', classe: 'pg-imovel',
     titulo: tituloSEO, descricao: descSEO, scripts: ['imovel.js'],
     canonical: im.urlOriginal,
-    og: `<meta property="og:image" content="${esc(/^https?:/.test(im.fotos[0]) ? im.fotos[0] : DOMINIO + '/' + im.fotos[0])}">`,
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: im.titulo, url: im.urlOriginal, datePosted: im.cadastro, image: im.fotos.slice(0, 5).map((f) => (/^https?:/.test(f) ? f : DOMINIO + '/' + f)),
+    og: `<meta property="og:image" content="${esc(!nf ? DOMINIO + '/assets/img/og-dga.png' : /^https?:/.test(im.fotos[0]) ? im.fotos[0] : DOMINIO + '/' + im.fotos[0])}">`,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: im.titulo, url: im.urlOriginal, datePosted: im.cadastro, image: nf ? im.fotos.slice(0, 5).map((f) => (/^https?:/.test(f) ? f : DOMINIO + '/' + f)) : undefined,
       offers: { '@type': 'Offer', price: p.valor, priceCurrency: 'BRL', availability: 'https://schema.org/InStock' },
       about: { '@type': im.tipo === 'Apartamento' || im.tipo === 'Cobertura' ? 'Apartment' : im.tipo === 'Área' ? 'Place' : 'SingleFamilyResidence', numberOfRooms: im.quartos || undefined, floorSize: im.areaPrincipal ? { '@type': 'QuantitativeValue', value: im.areaPrincipal, unitCode: 'MTK' } : undefined,
         address: { '@type': 'PostalAddress', streetAddress: im.endereco || undefined, addressLocality: im.cidade, addressRegion: im.uf, addressCountry: 'BR' } } }],
@@ -660,13 +660,13 @@ IMS.forEach((im) => {
     </div>
   </header>
 
-  <section class="galeria galeria--${Math.min(nf, 5)}" aria-labelledby="t-fotos-${esc(im.codigo)}">
+  ${nf ? `  <section class="galeria galeria--${Math.min(nf, 5)}" aria-labelledby="t-fotos-${esc(im.codigo)}">
     <h2 class="sr" id="t-fotos-${esc(im.codigo)}">Fotos do imóvel</h2>
     ${im.fotos.slice(0, 5).map((f, k) => `<button type="button" class="galeria__item${k === 0 ? ' galeria__item--prin' : ''}" data-lb="${k}" aria-label="${k === 4 && nf > 5 ? `+${nf - 5} fotos: ver galeria completa` : `Ampliar foto ${k + 1} de ${nf}`}">
       <img src="${esc(C.src(f, r))}" alt="${esc(im.titulo)} — foto ${k + 1}" ${k === 0 ? 'loading="eager"' : 'loading="lazy"'} decoding="async" width="800" height="600" data-hd>
       ${k === 4 && nf > 5 ? `<span class="galeria__mais">+${nf - 5} fotos</span>` : ''}</button>`).join('')}
     <button type="button" class="btn btn--claro btn--p galeria__todas" data-lb="0">${icon('camera')}${nf === 1 ? 'Ver foto' : 'Ver todas as ' + nf + ' fotos'}</button>
-  </section>
+  </section>` : `<section class="galeria-vazia" aria-label="Fotos do imóvel">${icon('camera')}<p><strong>Fotos em breve</strong>Peça fotos ou agende uma visita pelo WhatsApp.</p></section>`}
 
   <div class="imovel__grade">
     <div class="imovel__conteudo">

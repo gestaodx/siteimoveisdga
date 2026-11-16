@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     ok('limpar filtros', tot() == f'{N} imóveis encontrados')
     page.click('summary:has-text("Características")'); page.wait_for_timeout(150)
     page.check('input[data-f="caracts"][value="Churrasqueira"]', force=True); page.wait_for_timeout(100)
-    ok('filtro de característica', tot() == '4 imóveis encontrados', tot())  # cód. 10, 9, 2 e 001
+    ok('filtro de característica', tot() == '5 imóveis encontrados', tot())  # cód. 11, 10, 9, 2 e 001
     page.goto(BASE + 'imoveis.html?max=150000&quartos=3'); page.wait_for_load_state('networkidle')
     ok('sem resultado sugere remover filtro', page.is_visible('.vazio') and page.locator('[data-relaxa]').count() >= 1)
     page.goto(BASE + 'imoveis.html?ordem=menor'); page.wait_for_load_state('networkidle')
@@ -73,7 +73,7 @@ with sync_playwright() as pw:
     page.press('#busca-lista', 'ArrowDown'); page.press('#busca-lista', 'Enter'); page.wait_for_load_state('networkidle')
     ok('autocompletar navega com teclado', 'bairro=Padre' in page.url, page.url.split('?')[-1])
     page.goto(BASE + 'imoveis.html?transacao=venda&cat=apartamentos'); page.wait_for_load_state('networkidle')
-    ok('menu Comprar > Apartamentos', tot() == '5 imóveis encontrados', tot())  # cód. 10, 9, 6, 4 e 001
+    ok('menu Comprar > Apartamentos', tot() == '6 imóveis encontrados', tot())  # cód. 11, 10, 9, 6, 4 e 001
 
     # carrossel e favoritos
     page.goto(BASE + 'imoveis.html'); page.wait_for_load_state('networkidle')
@@ -145,7 +145,7 @@ with sync_playwright() as pw:
     m.goto(BASE + 'imoveis.html'); m.wait_for_load_state('networkidle'); m.click('#abrir-filtros'); m.wait_for_timeout(400)
     ok('filtros do celular abrem', m.is_visible('#filtros .filtros__pe'))
     m.check('input[data-f="tipos"][value="Apartamento"]', force=True); m.wait_for_timeout(100)
-    ok('botão do celular mostra total', m.inner_text('#ver-resultados') == 'Ver 4 imóveis', m.inner_text('#ver-resultados'))  # apartamentos: cód. 10, 9, 6 e 4
+    ok('botão do celular mostra total', m.inner_text('#ver-resultados') == 'Ver 5 imóveis', m.inner_text('#ver-resultados'))  # apartamentos: cód. 11, 10, 9, 6 e 4
 
     ok('nenhum erro de JavaScript durante os testes', not erros, str(erros[:2]))
     b.close()
