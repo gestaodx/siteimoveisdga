@@ -2,12 +2,12 @@
 /*
  * DGA Imóveis — importador automático de fotos (roda pelo agendador da Hostinger).
  *
- * Para cada foto da lista abaixo que ainda não existe em /admin/imovel/mini/:
+ * Para cada foto da lista abaixo que ainda não existe em <domínio>/fotos-dga/mini/ (fora do public_html):
  *   1. baixa a maior versão disponível na origem (site antigo ou anúncio);
- *   2. guarda o arquivo como veio em /admin/imovel/original/;
- *   3. amplia e aplica nitidez (sem inventar detalhes) e salva em /admin/imovel/mini/.
+ *   2. guarda o arquivo como veio em fotos-dga/original/;
+ *   3. amplia e aplica nitidez (sem inventar detalhes) e salva em fotos-dga/mini/.
  * Fotos que já existem são puladas, então rodar de novo não refaz nada.
- * Se uma publicação apagar a pasta, a próxima execução traz as fotos de volta.
+ * As publicações não mexem nessa pasta; o foto.php entrega as fotos ao site.
  *
  * Só roda pela linha de comando (cron). Pelo navegador responde 404.
  * A lista é gerada por build.js a partir de data/imoveis.json.
@@ -546,7 +546,9 @@ $LISTA = json_decode(<<<'JSON'
 ]
 JSON, true);
 $LADO_MAIOR = 1600;                 // lado maior da foto tratada, em pixels
-$RAIZ = __DIR__;
+// As fotos ficam FORA da pasta publicada: cada publicação pelo GitHub substitui todo o public_html.
+// O foto.php entrega os arquivos daqui nos endereços /admin/imovel/mini/... e /admin/imovel/original/...
+$RAIZ = dirname(__DIR__) . '/fotos-dga';
 
 // uma execução por vez
 $trava = fopen(sys_get_temp_dir() . '/dga-importar-fotos.lock', 'c');
@@ -631,13 +633,13 @@ $antigasOk = true;
 foreach ($LISTA as $f) {
     $nome = basename($f['arquivo']);
     if (!preg_match('/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i', $nome)) continue;
-    $destino = "$RAIZ/admin/imovel/mini/$nome";
+    $destino = "$RAIZ/mini/$nome";
     if (is_file($destino) && filesize($destino) > 0) { $existentes++; continue; }
     $origens = array_values(array_filter($f['origens'], function ($u) { return preg_match('#^https://#', $u); }));
     list($bin, $de) = maior_versao($origens);
     if (!$bin) { $falhas[] = $nome; if (!empty($f['siteAntigo'])) $antigasOk = false; continue; }
     $i = @getimagesizefromstring($bin);
-    salvar("$RAIZ/admin/imovel/original/$nome", $bin);
+    salvar("$RAIZ/original/$nome", $bin);
     list($novo, $dim) = tratar($bin, $LADO_MAIOR);
     salvar($destino, $novo);
     echo "$nome: " . ($i ? $i[0] . 'x' . $i[1] : '?') . ' -> ' . ($dim ?: 'copiada') . "\n";
@@ -646,7 +648,7 @@ foreach ($LISTA as $f) {
 
 // fotos do site antigo todas presentes: o instalador manual deixa de ser necessário (ele se desativa)
 if ($antigasOk) {
-    $trava_inst = "$RAIZ/admin/imovel/.instalado";
+    $trava_inst = "$RAIZ/.instalado";
     if (!is_file($trava_inst)) salvar($trava_inst, date('c') . " (importador automático)\n");
 }
 

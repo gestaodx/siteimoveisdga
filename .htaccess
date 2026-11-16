@@ -27,6 +27,10 @@ Redirect 301 /privacy.php /privacidade.html
 Redirect 301 /client-area/login /favoritos.html
 Redirect 301 /client-area/register /favoritos.html
 
+# Fotos dos imóveis: ficam fora da pasta publicada (fotos-dga/) e são entregues pelo foto.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^admin/imovel/(mini|original)/([A-Za-z0-9._-]+\.(jpe?g|png|webp))$ foto.php?d=$1&f=$2 [L,QSA,NC]
+
 # Páginas dos imóveis sem a extensão .html (mesmo endereço do site antigo)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
