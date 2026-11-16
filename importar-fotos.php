@@ -17,6 +17,108 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 $LISTA = json_decode(<<<'JSON'
 [
  {
+  "arquivo": "safira-456267-01.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b845a179.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-02.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b85e6a89.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-03.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b86a5a60.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-04.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b87670f3.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-05.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8829423.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-06.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b88d37f7.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-07.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8993670.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-08.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8a4b027.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-09.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8b07a50.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-10.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8ba3b2c.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-11.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8c2ae1c.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-12.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8ccb47d.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-13.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8d5b574.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-14.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8e18efd.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-15.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8ea9148.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-16.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b8fce839.jpg"
+  ]
+ },
+ {
+  "arquivo": "safira-456267-17.jpg",
+  "origens": [
+   "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b909c6a4.jpg"
+  ]
+ },
+ {
   "arquivo": "olx-1549210979-01.jpg",
   "origens": [
    "https://img.olx.com.br/images/95/950681225882307.jpg"
