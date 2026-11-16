@@ -19,7 +19,11 @@
       img.src = fotos[i]; img.alt = titulo + ' — foto ' + (i + 1) + ' de ' + fotos.length;
       fundo.style.backgroundImage = 'url("' + fotos[i].replace(/"/g, '%22') + '")';
       cont.textContent = (i + 1) + ' / ' + fotos.length;
-      tira.querySelectorAll('.lb__mini').forEach(function (b, n) { b.setAttribute('aria-current', String(n === i)); if (n === i) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+      tira.querySelectorAll('.lb__mini').forEach(function (b, n) { b.setAttribute('aria-current', String(n === i)); });
+      // centraliza a miniatura rolando só a faixa (scrollIntoView também rolava o visualizador no iPhone e deslocava a foto)
+      var mini = tira.children[i];
+      if (mini) tira.scrollTo({ left: mini.offsetLeft - (tira.clientWidth - mini.offsetWidth) / 2, behavior: 'smooth' });
+      lb.scrollLeft = 0; lb.scrollTop = 0;
       img.style.width = '';
       img.onload = function () {
         if (/^blob:/.test(img.src)) return; // já é a versão tratada
