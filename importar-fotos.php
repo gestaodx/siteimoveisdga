@@ -478,36 +478,105 @@ $LISTA = json_decode(<<<'JSON'
   ]
  },
  {
-  "arquivo": "20260809T2042350300-122879076.jpg",
-  "siteAntigo": true,
+  "arquivo": "olx-1537219219-01.jpg",
   "origens": [
-   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260809T2042350300-122879076.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/20260809T2042350300-122879076.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260809T2042350300-122879076.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260809T2042350300-122879076.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260809T2042350300-122879076.jpg"
+   "https://img.olx.com.br/images/30/306647088367485.jpg"
   ]
  },
  {
-  "arquivo": "20260809T2042330300-613499298.jpg",
-  "siteAntigo": true,
+  "arquivo": "olx-1537219219-02.jpg",
   "origens": [
-   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260809T2042330300-613499298.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/20260809T2042330300-613499298.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260809T2042330300-613499298.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260809T2042330300-613499298.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260809T2042330300-613499298.jpg"
+   "https://img.olx.com.br/images/31/315667927013088.jpg"
   ]
  },
  {
-  "arquivo": "20260809T2042340300-815937532.jpg",
-  "siteAntigo": true,
+  "arquivo": "olx-1537219219-03.jpg",
   "origens": [
-   "https://www.dgaimoveisbh.com.br/admin/imovel/mini/20260809T2042340300-815937532.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/20260809T2042340300-815937532.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/big/20260809T2042340300-815937532.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/grande/20260809T2042340300-815937532.jpg",
-   "https://www.dgaimoveisbh.com.br/admin/imovel/original/20260809T2042340300-815937532.jpg"
+   "https://img.olx.com.br/images/32/324698567661712.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-04.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/33/334665449136760.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-05.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/34/343676803993409.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-06.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/35/354633927302043.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-07.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/36/360642804610303.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-08.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/38/384678680518371.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-09.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/39/393601563641785.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-10.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/40/406659923011487.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-11.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/41/414614446260671.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-12.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/42/427616446523852.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-13.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/42/421647800346473.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-14.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/44/446603329497210.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-15.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/46/468617205847744.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-16.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/48/488661323492117.jpg"
+  ]
+ },
+ {
+  "arquivo": "olx-1537219219-17.jpg",
+  "origens": [
+   "https://img.olx.com.br/images/97/971690445259986.jpg"
   ]
  },
  {
