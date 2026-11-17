@@ -1,0 +1,809 @@
+{
+  "nota": "Banco fixo da lista diária de SEO/GEO (ferramentas/seo_ideias.js). Não muda sozinho: cidades, bairros, tipos, características, faixas de preço e temas das personas do estudo de nov/2026 (Rafael, Camila e Marcos). A rotina combina estes itens com o estoque do dia e entrega palavras-chave, títulos e descrições novas, sem repetir.",
+  "porDia": {
+    "estoque": 4,
+    "bairro": 3,
+    "perfil": 2,
+    "cidade": 2,
+    "tema": 1
+  },
+  "personas": {
+    "Rafael": "27 anos, Contagem, primeiro imóvel, R$ 250 mil a R$ 380 mil, casa de 2 quartos com quintal, financiamento com entrada pequena; dores: entrada, parcela, juros.",
+    "Camila": "36 anos, BH, troca de imóvel, R$ 600 mil a R$ 1 milhão, apartamento ou cobertura de 3 quartos com varanda, rua segura e escola perto; dores: vender o atual, negociar, espaço.",
+    "Marcos": "43 anos, BH (Centro-Sul), cobertura de 3 quartos com jardim privativo, R$ 800 mil a R$ 1 milhão, privacidade; dores: juros, liquidez, documentação, escolher corretor."
+  },
+  "tipos": {
+    "imovel": {
+      "s": "imóvel",
+      "p": "imóveis",
+      "P": "Imóveis",
+      "tipos": null
+    },
+    "apartamento": {
+      "s": "apartamento",
+      "p": "apartamentos",
+      "P": "Apartamentos",
+      "tipos": [
+        "Apartamento",
+        "Cobertura"
+      ]
+    },
+    "casa": {
+      "s": "casa",
+      "p": "casas",
+      "P": "Casas",
+      "tipos": [
+        "Casa"
+      ]
+    },
+    "cobertura": {
+      "s": "cobertura",
+      "p": "coberturas",
+      "P": "Coberturas",
+      "tipos": [
+        "Cobertura"
+      ]
+    },
+    "area-privativa": {
+      "s": "apartamento com área privativa",
+      "p": "apartamentos com área privativa",
+      "P": "Apartamentos com área privativa",
+      "tipos": [
+        "Apartamento"
+      ],
+      "termo": "privativa|garden"
+    },
+    "lote": {
+      "s": "lote",
+      "p": "lotes",
+      "P": "Lotes",
+      "tipos": [
+        "Área",
+        "Lote",
+        "Terreno"
+      ]
+    },
+    "chacara": {
+      "s": "chácara",
+      "p": "chácaras",
+      "P": "Chácaras",
+      "tipos": [
+        "Chácara",
+        "Sítio",
+        "Fazenda"
+      ]
+    }
+  },
+  "atributos": [
+    {
+      "id": "quintal",
+      "texto": "com quintal",
+      "termo": "quintal",
+      "tipos": [
+        "casa"
+      ],
+      "persona": "Rafael"
+    },
+    {
+      "id": "varanda",
+      "texto": "com varanda",
+      "termo": "varanda|sacada",
+      "tipos": [
+        "apartamento",
+        "casa",
+        "cobertura"
+      ],
+      "persona": "Camila"
+    },
+    {
+      "id": "suite",
+      "texto": "com suíte",
+      "suite": true,
+      "tipos": [
+        "apartamento",
+        "casa",
+        "cobertura"
+      ],
+      "persona": "Camila"
+    },
+    {
+      "id": "financiamento",
+      "texto": "que aceita financiamento",
+      "financiamento": true,
+      "tipos": [
+        "apartamento",
+        "casa",
+        "imovel"
+      ],
+      "persona": "Rafael",
+      "textoP": "que aceitam financiamento"
+    },
+    {
+      "id": "churrasqueira",
+      "texto": "com churrasqueira",
+      "termo": "churrasqueira",
+      "tipos": [
+        "apartamento",
+        "casa",
+        "cobertura"
+      ],
+      "persona": ""
+    },
+    {
+      "id": "elevador",
+      "texto": "com elevador",
+      "termo": "elevador",
+      "tipos": [
+        "apartamento"
+      ],
+      "persona": "Camila"
+    },
+    {
+      "id": "pet",
+      "texto": "que aceita pet",
+      "termo": "pet|animais",
+      "tipos": [
+        "apartamento",
+        "casa"
+      ],
+      "persona": "Rafael",
+      "textoP": "que aceitam pet"
+    },
+    {
+      "id": "jardim",
+      "texto": "com jardim",
+      "termo": "jardim",
+      "tipos": [
+        "casa",
+        "cobertura",
+        "area-privativa"
+      ],
+      "persona": "Marcos"
+    },
+    {
+      "id": "armarios",
+      "texto": "com armários",
+      "termo": "armario",
+      "tipos": [
+        "apartamento",
+        "casa"
+      ],
+      "persona": "Rafael"
+    },
+    {
+      "id": "lazer",
+      "texto": "com área de lazer",
+      "termo": "lazer|piscina|salao de festa",
+      "tipos": [
+        "apartamento"
+      ],
+      "persona": "Camila"
+    },
+    {
+      "id": "vagas",
+      "texto": "com 2 vagas",
+      "vagasMin": 2,
+      "tipos": [
+        "apartamento",
+        "casa"
+      ],
+      "persona": "Camila"
+    }
+  ],
+  "quartos": [
+    2,
+    3,
+    4
+  ],
+  "faixas": [
+    {
+      "texto": "até R$ 250 mil",
+      "precoMax": 250000,
+      "persona": "Rafael"
+    },
+    {
+      "texto": "até R$ 300 mil",
+      "precoMax": 300000,
+      "persona": "Rafael"
+    },
+    {
+      "texto": "até R$ 350 mil",
+      "precoMax": 350000,
+      "persona": "Rafael"
+    },
+    {
+      "texto": "até R$ 400 mil",
+      "precoMax": 400000,
+      "persona": "Rafael"
+    },
+    {
+      "texto": "até R$ 500 mil",
+      "precoMax": 500000,
+      "persona": ""
+    },
+    {
+      "texto": "até R$ 700 mil",
+      "precoMax": 700000,
+      "persona": "Camila"
+    },
+    {
+      "texto": "até R$ 1 milhão",
+      "precoMax": 1000000,
+      "persona": "Marcos"
+    }
+  ],
+  "cidades": [
+    {
+      "nome": "Belo Horizonte",
+      "curto": "BH",
+      "peso": 10
+    },
+    {
+      "nome": "Contagem",
+      "peso": 10
+    },
+    {
+      "nome": "Betim",
+      "peso": 6
+    },
+    {
+      "nome": "Nova Lima",
+      "peso": 6
+    },
+    {
+      "nome": "Lagoa Santa",
+      "peso": 5
+    },
+    {
+      "nome": "Ribeirão das Neves",
+      "peso": 5
+    },
+    {
+      "nome": "Santa Luzia",
+      "peso": 5
+    },
+    {
+      "nome": "Sabará",
+      "peso": 4
+    },
+    {
+      "nome": "Vespasiano",
+      "peso": 4
+    },
+    {
+      "nome": "Ibirité",
+      "peso": 4
+    },
+    {
+      "nome": "Sarzedo",
+      "peso": 3
+    },
+    {
+      "nome": "Pedro Leopoldo",
+      "peso": 3
+    },
+    {
+      "nome": "Esmeraldas",
+      "peso": 3
+    },
+    {
+      "nome": "Brumadinho",
+      "peso": 3
+    },
+    {
+      "nome": "Igarapé",
+      "peso": 2
+    },
+    {
+      "nome": "Mário Campos",
+      "peso": 2
+    },
+    {
+      "nome": "São José da Lapa",
+      "peso": 2
+    },
+    {
+      "nome": "Confins",
+      "peso": 2
+    },
+    {
+      "nome": "Matozinhos",
+      "peso": 2
+    },
+    {
+      "nome": "Caeté",
+      "peso": 2
+    },
+    {
+      "nome": "Juatuba",
+      "peso": 2
+    },
+    {
+      "nome": "Mateus Leme",
+      "peso": 2
+    },
+    {
+      "nome": "Funilândia",
+      "peso": 2
+    }
+  ],
+  "bairros": {
+    "Belo Horizonte": [
+      [
+        "Álvaro Camargos",
+        "no"
+      ],
+      [
+        "Padre Eustáquio",
+        "no"
+      ],
+      [
+        "Caiçara",
+        "no"
+      ],
+      [
+        "Glória",
+        "no"
+      ],
+      [
+        "Coração Eucarístico",
+        "no"
+      ],
+      [
+        "Carlos Prates",
+        "no"
+      ],
+      [
+        "Dom Bosco",
+        "no"
+      ],
+      [
+        "Alípio de Melo",
+        "no"
+      ],
+      [
+        "Jardim Montanhês",
+        "no"
+      ],
+      [
+        "João Pinheiro",
+        "no"
+      ],
+      [
+        "Castelo",
+        "no"
+      ],
+      [
+        "Ouro Preto",
+        "no"
+      ],
+      [
+        "Santa Amélia",
+        "no"
+      ],
+      [
+        "Jaraguá",
+        "no"
+      ],
+      [
+        "Itapoã",
+        "no"
+      ],
+      [
+        "São Luiz",
+        "no"
+      ],
+      [
+        "Barreiro",
+        "no"
+      ],
+      [
+        "Santa Rita",
+        "no bairro"
+      ],
+      [
+        "Milionários",
+        "no"
+      ],
+      [
+        "Diamante",
+        "no"
+      ],
+      [
+        "Lindéia",
+        "no"
+      ],
+      [
+        "Savassi",
+        "na"
+      ],
+      [
+        "Funcionários",
+        "no"
+      ],
+      [
+        "Lourdes",
+        "em"
+      ],
+      [
+        "Sion",
+        "no"
+      ],
+      [
+        "Santo Antônio",
+        "no"
+      ],
+      [
+        "Serra",
+        "na"
+      ],
+      [
+        "Anchieta",
+        "no"
+      ],
+      [
+        "Cruzeiro",
+        "no"
+      ],
+      [
+        "Belvedere",
+        "no"
+      ],
+      [
+        "Santo Agostinho",
+        "no"
+      ],
+      [
+        "Cidade Jardim",
+        "na"
+      ],
+      [
+        "São Pedro",
+        "no"
+      ],
+      [
+        "Buritis",
+        "no"
+      ],
+      [
+        "Gutierrez",
+        "no"
+      ],
+      [
+        "Prado",
+        "no"
+      ],
+      [
+        "Nova Suíça",
+        "na"
+      ],
+      [
+        "Calafate",
+        "no"
+      ],
+      [
+        "Grajaú",
+        "no"
+      ],
+      [
+        "Estoril",
+        "no"
+      ],
+      [
+        "Floresta",
+        "na"
+      ],
+      [
+        "Sagrada Família",
+        "na"
+      ],
+      [
+        "Santa Tereza",
+        "em"
+      ],
+      [
+        "Pompeia",
+        "no"
+      ],
+      [
+        "Horto",
+        "no"
+      ],
+      [
+        "Cidade Nova",
+        "na"
+      ],
+      [
+        "União",
+        "no"
+      ],
+      [
+        "Palmares",
+        "no"
+      ],
+      [
+        "Ipiranga",
+        "no"
+      ],
+      [
+        "Silveira",
+        "no"
+      ],
+      [
+        "Planalto",
+        "no"
+      ],
+      [
+        "Heliópolis",
+        "no"
+      ],
+      [
+        "Venda Nova",
+        "em"
+      ],
+      [
+        "Santa Mônica",
+        "no"
+      ],
+      [
+        "Copacabana",
+        "no"
+      ]
+    ],
+    "Contagem": [
+      [
+        "Eldorado",
+        "no"
+      ],
+      [
+        "Riacho das Pedras",
+        "no"
+      ],
+      [
+        "Industrial",
+        "no"
+      ],
+      [
+        "Inconfidentes",
+        "no"
+      ],
+      [
+        "Nacional",
+        "no"
+      ],
+      [
+        "Água Branca",
+        "na"
+      ],
+      [
+        "Cabral",
+        "no"
+      ],
+      [
+        "Arpoador",
+        "no"
+      ],
+      [
+        "Jardim Industrial",
+        "no"
+      ],
+      [
+        "Novo Eldorado",
+        "no"
+      ],
+      [
+        "Bernardo Monteiro",
+        "no"
+      ],
+      [
+        "Petrolândia",
+        "em"
+      ],
+      [
+        "Ressaca",
+        "na"
+      ],
+      [
+        "Fonte Grande",
+        "no"
+      ],
+      [
+        "Novo Riacho",
+        "no"
+      ]
+    ]
+  },
+  "temas": [
+    {
+      "palavra": "como comprar o primeiro imóvel em Contagem",
+      "titulo": "Como comprar o primeiro imóvel em Contagem",
+      "descricao": "Da entrada à escritura: o caminho para sair do aluguel e comprar o primeiro imóvel em Contagem, com simulação de parcela e apoio da DGA Imóveis.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "quanto preciso ganhar para financiar um imóvel de 300 mil",
+      "titulo": "Quanto ganhar para financiar um imóvel de R$ 300 mil",
+      "descricao": "Entenda como o banco calcula a parcela máxima pela renda e simule um imóvel de R$ 300 mil antes de visitar. Atendimento pelo WhatsApp da DGA Imóveis.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "casa com quintal até 350 mil em Contagem",
+      "titulo": "Casa com quintal até R$ 350 mil em Contagem: o que observar",
+      "descricao": "Quintal, rua tranquila e espaço para um terceiro quarto: o que conferir antes de comprar casa até R$ 350 mil em Contagem.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "vale a pena sair do aluguel em BH",
+      "titulo": "Vale a pena sair do aluguel em BH? Como fazer a conta",
+      "descricao": "Compare aluguel e parcela do financiamento com a sua renda e veja o que considerar antes de comprar o primeiro imóvel em Belo Horizonte.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "entrada parcelada na compra de imóvel",
+      "titulo": "Dá para parcelar a entrada do imóvel? Entenda as opções",
+      "descricao": "Como funcionam sinal, entrada e financiamento na compra de imóvel usado ou novo, e o que perguntar antes de assinar a proposta.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "imóvel perto de metrô em BH",
+      "titulo": "Imóvel perto de metrô e ônibus em BH: o que considerar",
+      "descricao": "Transporte, mercado e farmácia por perto pesam no dia a dia. Veja o que observar na localização antes de escolher o imóvel em BH.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "como vender meu apartamento para comprar outro maior",
+      "titulo": "Vender o apartamento para comprar outro maior: passo a passo",
+      "descricao": "Venda e compra ao mesmo tempo: prazos, proposta condicionada e financiamento para trocar de imóvel em BH sem ficar sem lugar para morar.",
+      "persona": "Camila"
+    },
+    {
+      "palavra": "apartamento 3 quartos perto de escola em BH",
+      "titulo": "Apartamento de 3 quartos perto de escola em BH",
+      "descricao": "Espaço para a família, rua segura e escola por perto: como buscar apartamento de 3 quartos em BH e o que conferir na visita.",
+      "persona": "Camila"
+    },
+    {
+      "palavra": "bairro tranquilo para morar com crianças em BH",
+      "titulo": "Como escolher um bairro tranquilo para morar com crianças",
+      "descricao": "Rua silenciosa, segurança, escola e serviços: um roteiro para avaliar o bairro antes de comprar imóvel para a família em BH.",
+      "persona": "Camila"
+    },
+    {
+      "palavra": "como negociar o preço de um imóvel usado",
+      "titulo": "Como negociar o preço de um imóvel usado",
+      "descricao": "Comparar anúncios, avaliar o estado do imóvel e montar a proposta: dicas práticas para negociar a compra de imóvel usado em BH e Contagem.",
+      "persona": "Camila"
+    },
+    {
+      "palavra": "imóvel com armários embutidos vale mais",
+      "titulo": "Imóvel com armários embutidos: quanto isso pesa na compra",
+      "descricao": "Armários na cozinha e nos quartos reduzem o custo da mudança. Veja como considerar isso no preço e na comparação entre imóveis.",
+      "persona": "Camila"
+    },
+    {
+      "palavra": "apartamento com varanda em BH",
+      "titulo": "Apartamento com varanda em BH: o que avaliar na compra",
+      "descricao": "Sol, privacidade, barulho da rua e segurança: o que conferir na varanda e no prédio antes de comprar apartamento em Belo Horizonte.",
+      "persona": "Camila"
+    },
+    {
+      "palavra": "cobertura com jardim privativo em BH",
+      "titulo": "Cobertura com jardim privativo em BH: o que observar",
+      "descricao": "Privacidade, impermeabilização, manutenção e entrada privativa: o que conferir antes de comprar cobertura com jardim em Belo Horizonte.",
+      "persona": "Marcos"
+    },
+    {
+      "palavra": "cobertura ou casa em BH",
+      "titulo": "Cobertura ou casa em BH: qual combina com você",
+      "descricao": "Segurança, privacidade, manutenção e custo do condomínio: compare cobertura e casa antes de decidir a compra em Belo Horizonte.",
+      "persona": "Marcos"
+    },
+    {
+      "palavra": "financiar ou comprar imóvel à vista",
+      "titulo": "Financiar ou comprar à vista: como comparar",
+      "descricao": "Juros, liquidez e reserva de emergência: pontos para comparar financiamento parcial e pagamento à vista na compra de imóvel de alto valor.",
+      "persona": "Marcos"
+    },
+    {
+      "palavra": "como conferir a documentação do imóvel antes de comprar",
+      "titulo": "Como conferir a documentação do imóvel antes de comprar",
+      "descricao": "Matrícula, certidões, IPTU e condomínio: o que pedir e conferir antes de assinar a compra de um imóvel em Minas Gerais.",
+      "persona": "Marcos"
+    },
+    {
+      "palavra": "imóvel com entrada independente em BH",
+      "titulo": "Imóvel com entrada independente em BH: vantagens",
+      "descricao": "Área privativa, garden e cobertura com acesso próprio: o que considerar quando privacidade é prioridade na compra em BH.",
+      "persona": "Marcos"
+    },
+    {
+      "palavra": "corretor de imóveis em BH com CRECI",
+      "titulo": "Como escolher corretor de imóveis em BH",
+      "descricao": "CRECI ativo, histórico, clareza na documentação e atendimento: como escolher o corretor certo para comprar ou vender em BH.",
+      "persona": "Marcos"
+    },
+    {
+      "palavra": "como avaliar um imóvel antes de vender",
+      "titulo": "Como saber o valor do meu imóvel antes de vender",
+      "descricao": "Comparação com imóveis parecidos, estado de conservação e documentação: como chegar a um preço de venda realista em BH e Contagem.",
+      "persona": "Camila"
+    },
+    {
+      "palavra": "anunciar imóvel em Contagem",
+      "titulo": "Como anunciar seu imóvel em Contagem com uma imobiliária",
+      "descricao": "Fotos, preço, documentação e divulgação: como a DGA Imóveis anuncia e acompanha a venda ou o aluguel do seu imóvel em Contagem.",
+      "persona": ""
+    },
+    {
+      "palavra": "regularização de imóvel em BH",
+      "titulo": "Regularização de imóvel em BH: por onde começar",
+      "descricao": "Escritura, registro, habite-se e averbação: os primeiros passos para regularizar um imóvel em Belo Horizonte, com apoio de despachante.",
+      "persona": "Marcos"
+    },
+    {
+      "palavra": "lote para construir casa na Grande BH",
+      "titulo": "Lote para construir casa na Grande BH: o que conferir",
+      "descricao": "Topografia, documentação, infraestrutura e regras de construção: o que avaliar antes de comprar lote em BH e região metropolitana.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "chácara perto de BH para morar",
+      "titulo": "Chácara perto de BH para morar: o que observar",
+      "descricao": "Acesso, distância, água, energia e documentação rural: o que conferir antes de comprar chácara ou sítio na região de Belo Horizonte.",
+      "persona": ""
+    },
+    {
+      "palavra": "alugar ou comprar imóvel em Contagem",
+      "titulo": "Alugar ou comprar imóvel em Contagem: como decidir",
+      "descricao": "Compare aluguel, parcela, entrada e custos da compra para decidir entre alugar ou comprar imóvel em Contagem.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "imobiliária no Álvaro Camargos",
+      "titulo": "Imobiliária no Álvaro Camargos, região Noroeste de BH",
+      "descricao": "A DGA Imóveis atende no Álvaro Camargos: compra, venda, aluguel e regularização de imóveis em BH, Contagem e região. CRECI 19.116.",
+      "persona": ""
+    },
+    {
+      "palavra": "imobiliária na região Noroeste de BH",
+      "titulo": "Imobiliária na região Noroeste de Belo Horizonte",
+      "descricao": "Compra, venda e aluguel de imóveis no Padre Eustáquio, Caiçara, Álvaro Camargos e vizinhança, com atendimento pelo WhatsApp da DGA Imóveis.",
+      "persona": ""
+    },
+    {
+      "palavra": "imobiliária em Contagem",
+      "titulo": "Imobiliária para comprar e vender imóveis em Contagem",
+      "descricao": "Apartamentos, casas e lotes em Contagem com fotos, ficha completa e visita agendada pelo WhatsApp. DGA Imóveis, CRECI 19.116.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "custos de mudança e compra de imóvel",
+      "titulo": "Quanto reservar além do preço do imóvel",
+      "descricao": "ITBI, escritura, registro, avaliação do banco e mudança: os custos da compra que entram no planejamento além do valor do imóvel.",
+      "persona": "Rafael"
+    },
+    {
+      "palavra": "visita a imóvel checklist",
+      "titulo": "Checklist da visita ao imóvel: o que olhar",
+      "descricao": "Infiltração, sol, barulho, vagas, armários e documentos: um roteiro simples para aproveitar a visita ao imóvel antes de fazer proposta.",
+      "persona": "Camila"
+    },
+    {
+      "palavra": "proposta de compra de imóvel modelo",
+      "titulo": "Como fazer uma proposta de compra de imóvel",
+      "descricao": "Valor, forma de pagamento, prazos e condições: o que colocar na proposta de compra e como a imobiliária conduz a negociação.",
+      "persona": "Camila"
+    }
+  ],
+  "regioes": {
+    "Barreiro": "no Barreiro",
+    "Venda Nova": "em Venda Nova",
+    "Pampulha": "na Pampulha",
+    "Centro-Sul": "na região Centro-Sul",
+    "Noroeste": "na região Noroeste",
+    "Norte": "na região Norte",
+    "Nordeste": "na região Nordeste",
+    "Leste": "na região Leste",
+    "Oeste": "na região Oeste"
+  }
+}

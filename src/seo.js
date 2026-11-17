@@ -158,6 +158,7 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
     if (f.precoMin && !(p && p >= f.precoMin)) return false;
     if (f.financiamento && !im.aceitaFinanciamento) return false;
     if (f.suite && !(im.suites >= 1)) return false;
+    if (f.vagasMin && !(im.vagas >= f.vagasMin)) return false;
     if (f.termo && !new RegExp(f.termo).test(palheiro(im))) return false;
     return true;
   }

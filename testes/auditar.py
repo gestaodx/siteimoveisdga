@@ -4,7 +4,7 @@ from urllib.parse import urlparse, unquote
 from xml.dom import minidom
 
 R = sys.argv[1] if len(sys.argv) > 1 else '/tmp/auditoria/public_html'
-DADOS = json.load(open('/home/claude/dga-site/data/imoveis.json', encoding='utf-8'))
+DADOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'imoveis.json'), encoding='utf-8'))
 paginas = sorted(os.path.relpath(os.path.join(d, f), R) for d, _, fs in os.walk(R) for f in fs if f.endswith('.html') and not d.startswith(R + '/admin'))
 achados = []; ok = []
 def ach(sev, msg): achados.append((sev, msg))

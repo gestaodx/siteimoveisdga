@@ -1,0 +1,48 @@
+# DGA Imóveis — manutenção diária de SEO/GEO (sem IA).
+# Todo dia às 06:17 (horário de Brasília) libera o conteúdo do dia, monta a lista de palavras-chave
+# (seo/ULTIMO.md), confere o site e publica. A Hostinger publica sozinha cada envio da branch "site".
+# Para rodar na hora: aba Actions > "SEO diário" > Run workflow.
+name: SEO diário
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-diario.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-diario
+  cancel-in-progress: false
+
+jobs:
+  rotina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rotina diária de SEO/GEO
+        env:
+          PUB: ${{ runner.temp }}/publicacao
+          RODAPE_COMMIT: ''
+          TZ: America/Sao_Paulo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash ferramentas/rotina_diaria.sh
+
+      - name: Lista do dia
+        if: always()
+        run: |
+          [ -f seo/ULTIMO.md ] && cat seo/ULTIMO.md >> "$GITHUB_STEP_SUMMARY" || true
