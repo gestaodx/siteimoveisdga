@@ -428,7 +428,7 @@
     var interp = interpretar(texto);
     if (interp.codigo && !interp.q && Object.keys(interp).length <= 2) {
       var im = IMS.filter(function (i) { return codeKey(i.codigo) === codeKey(interp.codigo) || codeKey(i.id) === codeKey(interp.codigo); })[0];
-      if (im) { location.href = ROOT + im.url; return; }
+      if (im) { location.href = ROOT + (im.href || im.url); return; }
     }
     location.href = ROOT + 'imoveis.html' + toQuery(mesclar(base || vazio(), interp));
   }
@@ -493,7 +493,7 @@
         var c = cod.value.trim(); var im = c && IMS.filter(function (i) { return codeKey(i.codigo) === codeKey(c) || codeKey(i.id) === codeKey(c); })[0];
         var res = form.querySelector('[data-cod-res]');
         if (!c) { res.innerHTML = ''; txt = 'Ir para o imóvel'; }
-        else if (im) { res.innerHTML = '<a class="codres" href="' + ROOT + im.url + '"><img src="' + C.esc(C.src(im.fotos[0], ROOT)) + '" alt="" width="72" height="54"><span><strong>' + C.esc(im.titulo) + '</strong><small>' + C.esc(C.local(im)) + ' · ' + C.fmt(C.precoInfo(im).valor) + '</small></span></a>'; txt = 'Ir para o imóvel ' + im.codigo; }
+        else if (im) { res.innerHTML = '<a class="codres" href="' + ROOT + (im.href || im.url) + '"><img src="' + C.esc(C.src(im.fotos[0], ROOT)) + '" alt="" width="72" height="54"><span><strong>' + C.esc(im.titulo) + '</strong><small>' + C.esc(C.local(im)) + ' · ' + C.fmt(C.precoInfo(im).valor) + '</small></span></a>'; txt = 'Ir para o imóvel ' + im.codigo; }
         else { res.innerHTML = '<p class="codres codres--nada">Nenhum imóvel com o código ' + C.esc(c) + '. Confira o número ou use a busca inteligente.</p>'; txt = 'Ir para o imóvel'; }
       }
       btn.querySelector('span').textContent = txt;
@@ -514,7 +514,7 @@
       else {
         var c = cod.value.trim(); if (!c) { cod.focus(); return; }
         var im = IMS.filter(function (i) { return codeKey(i.codigo) === codeKey(c) || codeKey(i.id) === codeKey(c); })[0];
-        location.href = im ? ROOT + im.url : ROOT + 'imoveis.html?codigo=' + encodeURIComponent(c);
+        location.href = im ? ROOT + (im.href || im.url) : ROOT + 'imoveis.html?codigo=' + encodeURIComponent(c);
       }
     });
     opcoesValor(); opcoesBairro(); atualizaContagem();

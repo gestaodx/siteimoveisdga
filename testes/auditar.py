@@ -33,8 +33,10 @@ for p in paginas:
         except Exception as e: ach('ERRO', f'{p}: JSON-LD inválido ({e})')
     for m in re.finditer(r'<img\b[^>]*>', s):
         if ' alt=' not in m.group(0): ach('ERRO', f'{p}: imagem sem alt: {m.group(0)[:80]}')
+    # o nome antigo ("DGA Imóveis BH") só pode aparecer como nome alternativo nos dados estruturados, para quem busca pelo nome antigo
+    visivel = re.sub(r'"alternateName":\[[^\]]*\]', '', s)
     for txt in ['undefined', 'NaN', '>null<', 'TODO', 'lorem', 'Imóveis BH', 'IMÓVEIS BH', '[object']:
-        if txt in s: ach('ERRO', f'{p}: contém "{txt}"')
+        if txt in visivel: ach('ERRO', f'{p}: contém "{txt}"')
     # links internos
     for m in re.finditer(r'(?:href|src)="([^"]+)"', s):
         u = html.unescape(m.group(1))

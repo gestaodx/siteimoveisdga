@@ -11,6 +11,7 @@ const SAIDA = path.join(RAIZ, 'site');
 const S = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/site.json'), 'utf8'));
 const IMS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/imoveis.json'), 'utf8'));
 const DIC = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/dicionario.json'), 'utf8'));
+const SEO = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/seo.json'), 'utf8')); // buscas, guia e textos de SEO/GEO
 const { esc, icon, fmt, fmtCurto, plural } = C;
 // Versão dos arquivos CSS/JS = resumo do conteúdo: só muda quando o estilo, os scripts ou os dados mudam,
 // assim uma publicação sem alteração não reescreve as páginas e o navegador/CDN renovam o cache na hora certa.
@@ -18,6 +19,7 @@ const VERSAO = (() => {
   const h = require('crypto').createHash('sha1');
   const juntar = (d) => fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).forEach((e) => {
     const p = path.join(d, e.name);
+    if (/^seo/.test(e.name)) return; // o banco de SEO muda todo dia e não afeta CSS/JS
     if (e.isDirectory()) juntar(p); else h.update(e.name).update(fs.readFileSync(p));
   });
   ['src/assets/css', 'src/assets/js', 'data'].forEach((d) => juntar(path.join(RAIZ, d)));
@@ -26,6 +28,8 @@ const VERSAO = (() => {
 // Domínio do site. Vazio em data/site.json = o instalar.php grava o domínio definitivo no servidor.
 const MARCADOR = 'dominio-do-site.invalid';
 const DOMINIO = (S.dominio || 'https://' + MARCADOR).replace(/\/$/, '');
+
+const X = require('./src/seo.js')({ S, SEO, DOMINIO }); // títulos, descrições, perguntas e dados estruturados
 
 fs.rmSync(SAIDA, { recursive: true, force: true });
 
@@ -45,6 +49,7 @@ IMS.forEach((im) => {
   im.id = im.id || String(parseInt(im.codigo, 10));
   im.url = `${im.id}/imoveis/${im.slug}.html`;
   im.urlOriginal = `${DOMINIO}/${im.id}/imoveis/${im.slug}`;
+  im.href = `${im.id}/imoveis/${im.slug}`; // links internos iguais ao endereço oficial (sem .html)
   im.fotos = im.fotos.map(foto);
 });
 
@@ -135,8 +140,9 @@ const CATS = ['apartamentos', 'casas', 'comerciais', 'rurais', 'terrenos'];
 function navLinks(r) {
   const comprar = CATS.map((c) => [S.categorias[c].nome, `${r}imoveis.html${qs({ transacao: 'venda', cat: c })}`]);
   const alugar = CATS.concat('temporada').map((c) => [S.categorias[c].nome, `${r}imoveis.html${qs({ transacao: c === 'temporada' ? '' : 'locacao', cat: c })}`]);
-  const inst = [['Quem somos', `${r}quem-somos.html`], ['Serviços', `${r}servicos.html`], ['Equipe', `${r}equipe.html`], ['Trabalhe conosco', `${r}trabalhe-conosco.html`], ['Dicionário imobiliário', `${r}dicionario.html`], ['Links úteis', `${r}links-uteis.html`], ['Notícias', `${r}noticias.html`]];
+  const inst = [['Quem somos', `${r}quem-somos.html`], ['Serviços', `${r}servicos.html`], ['Equipe', `${r}equipe.html`], ['Trabalhe conosco', `${r}trabalhe-conosco.html`], ['Guia do comprador', `${r}guia/`], ['Dicionário imobiliário', `${r}dicionario.html`], ['Links úteis', `${r}links-uteis.html`], ['Notícias', `${r}noticias.html`]];
   const contato = [['Fale conosco', `${r}contato.html#fale-conosco`], ['Ligamos para você', `${r}contato.html#ligamos-para-voce`], ['Anuncie seu imóvel', `${r}anuncie.html`], ['Simule seu financiamento', `${r}financiamento.html`]];
+  comprar.push(['Por cidade, bairro e preço', `${r}venda/`]);
   return { comprar, alugar, inst, contato };
 }
 function sub(id, rotulo, itens, extra) {
@@ -252,12 +258,15 @@ ${leadModal(r)}
 </div>`;
 }
 
-function pagina({ arquivo, titulo, descricao, ativo, corpo, scripts = [], classe = '', og = '', jsonld = null, canonical, raizAbsoluta, dados = '' }) {
+function pagina({ arquivo, titulo, descricao, ativo, corpo, scripts = [], classe = '', og = '', jsonld = null, canonical, raizAbsoluta, dados = '', robots = 'index, follow', trilhaLd = null }) {
   const depth = arquivo.split('/').length - 1;
   const r = raizAbsoluta ? '/' : '../'.repeat(depth);
   const url = canonical || `${DOMINIO}/${arquivo.replace(/index\.html$/, '')}`;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: S.nome, telephone: S.telefoneLink, url: DOMINIO, image: `${DOMINIO}/assets/img/og-dga.png`, slogan: S.slogan, areaServed: S.estado,
-    address: { '@type': 'PostalAddress', streetAddress: S.endereco.logradouro, addressLocality: S.endereco.cidade, addressRegion: S.endereco.uf, addressCountry: 'BR' } }].concat(jsonld || []);
+  const ld = [X.ldImobiliaria()]
+    .concat(arquivo === 'index.html' ? [{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': DOMINIO + '/#site', name: S.nome, alternateName: SEO.nomesAlternativos, url: DOMINIO + '/', inLanguage: 'pt-BR', publisher: { '@id': X.ID_AG },
+      potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: DOMINIO + '/imoveis.html?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } }] : [])
+    .concat(trilhaLd ? [X.ldTrilha([['Início', DOMINIO + '/']].concat(trilhaLd))] : [])
+    .concat(jsonld || []);
   const html = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -266,7 +275,7 @@ function pagina({ arquivo, titulo, descricao, ativo, corpo, scripts = [], classe
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 <link rel="canonical" href="${esc(url)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${robots}">
 <meta name="theme-color" content="#1F3D8F">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -328,6 +337,17 @@ function azulejos(n, semente) {
 }
 
 /* ---------- PÁGINA INICIAL ---------- */
+/* ---------- SEO/GEO: buscas (páginas por cidade, bairro, tipo e preço) e guia do comprador ---------- */
+const BUSCAS = SEO.paginas.filter((e) => e.publicadoEm).map((e) => {
+  const ims = IMS.filter((im) => X.casa(e.filtro, im));
+  return Object.assign({}, e, { ims, n: X.numeros(e, ims), indexar: ims.length >= (e.minimo || 2), href: `${e.grupo}/${e.slug}` });
+});
+const GUIA = SEO.guia.filter((g) => g.publicadoEm);
+const EIXOS = [['cidade', 'Por cidade'], ['tipo', 'Por tipo de imóvel'], ['bairro', 'Por bairro e região'], ['preco', 'Por preço'], ['perfil', 'Por característica']];
+const lk = (r, h) => (/^https?:/.test(h) ? h : r + h.replace(/^((?:venda|aluguel|guia)\/[^?#]+)\.html/, '$1'));
+const linksBuscas = (r, lista) => (lista.length ? `<ul class="buscas-links">${lista.map((e) => `<li><a href="${r}${e.href}">${esc(e.h1)} <small>${e.ims.length}</small></a></li>`).join('')}</ul>` : '');
+const faqHtml = (qs, id) => `<div class="faq">${qs.map((x) => `<div class="faq__item"><h3>${esc(x.p)}</h3><p>${esc(x.r)}</p></div>`).join('')}</div>`;
+
 const destaques = IMS.filter((i) => i.destaque);
 const oportunidades = IMS.filter((i) => i.oportunidade);
 const outros = IMS.filter((i) => !i.destaque);
@@ -352,7 +372,7 @@ function mosaico(r) {
     if (k && k[0] === 'f') {
       const im = fotosHero[Number(k[1])]; if (!im) continue;
       const p = C.precoInfo(im);
-      celulas += `<a class="mos__foto mos__foto--${k}" href="${r}${im.url}" style="--d:${d++}">
+      celulas += `<a class="mos__foto mos__foto--${k}" href="${r}${im.href}" style="--d:${d++}">
         <img src="${esc(C.src(im.fotos[0], r))}" alt="${esc(im.titulo)}" width="480" height="480" data-hd>
         <span class="mos__rot"><strong>${fmtCurto(p.valor)}</strong><span>${esc(im.tipo)} · ${esc(im.bairro || im.cidade)}</span></span></a>`;
     } else {
@@ -365,8 +385,8 @@ function mosaico(r) {
 
 pagina({
   arquivo: 'index.html', ativo: 'inicio', classe: 'pg-home',
-  titulo: S.tituloSEO,
-  descricao: S.descricaoSEO,
+  titulo: SEO.home.titulo,
+  descricao: SEO.home.descricao,
   corpo: (r) => `
 <section class="hero">
   <div class="wrap hero__in">
@@ -472,6 +492,16 @@ pagina({
   </div>
 </section>
 
+<section class="secao" aria-labelledby="t-buscas">
+  <div class="wrap">
+    <div class="secao__cab"><h2 id="t-buscas">Buscas mais procuradas</h2><a class="link-seta" href="${r}venda/">Ver por cidade, bairro e preço${icon('chev-right', 'i--s')}</a></div>
+    ${linksBuscas(r, BUSCAS.filter((e) => e.indexar).slice(0, 12))}
+    <div class="guia-home">
+      <h3>Guia do comprador</h3>
+      <ul>${GUIA.slice(0, 4).map((g) => `<li><a href="${r}guia/${g.slug}">${esc(g.pergunta)}</a></li>`).join('')}<li><a class="link-seta" href="${r}guia/">Todas as respostas${icon('chev-right', 'i--s')}</a></li></ul>
+    </div>
+  </div>
+</section>
 <section class="secao secao--pedra" aria-labelledby="t-equipe">
   <div class="wrap equipe-home">
     <div class="equipe-home__txt">
@@ -521,8 +551,9 @@ function corretorCard(r, nivel = 'h3') {
 /* ---------- LISTAGEM ---------- */
 pagina({
   arquivo: 'imoveis.html', ativo: 'imoveis', classe: 'pg-lista',
-  titulo: 'Imóveis à venda e para alugar | DGA Imóveis',
-  descricao: 'Apartamentos, casas, coberturas, chácaras e lotes à venda e para alugar em Minas Gerais. Filtre por bairro, valor, quartos e características.',
+  titulo: SEO.lista.titulo,
+  descricao: SEO.lista.descricao,
+  trilhaLd: [['Imóveis', DOMINIO + '/imoveis.html']],
   scripts: [],
   corpo: (r) => `
 <section class="lista-cab">
@@ -594,7 +625,7 @@ pagina({
       </div>
     </div>
     <div class="chips" id="chips" hidden></div>
-    <div class="grade-imoveis" id="resultados" aria-live="polite"></div>
+    <div class="grade-imoveis" id="resultados" aria-live="polite">${IMS.map((im) => C.card(im, { root: r })).join('')}</div>
     <button class="btn btn--sec btn--g carregar" id="carregar-mais" type="button" hidden><span>Mostrar mais</span></button>
   </section>
 </div>
@@ -607,8 +638,12 @@ IMS.forEach((im) => {
   const p = C.precoInfo(im);
   const relacionados = IMS.filter((o) => o !== im).map((o) => ({ o, s: (o.tipo === im.tipo ? 3 : 0) + (o.cidade === im.cidade ? 2 : 0) + (o.bairro && o.bairro === im.bairro ? 2 : 0) - Math.abs((o.precoVenda || 0) - (im.precoVenda || 0)) / 1e6 })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.o);
   const localTxt = C.local(im);
-  const tituloSEO = `${im.titulo} - ${im.tipo} à venda${im.bairro ? ' em ' + im.bairro : ''}, ${im.cidade} | Cód. ${im.codigo}`;
-  const descSEO = `${im.tipo} ${C.transacaoLabel(im).toLowerCase()} em ${localTxt}. ${C.specs(im).map((s) => s.t === 'Área' ? s.v : s.t).join(', ')}. ${p.valor ? fmt(p.valor) : ''}. Cód. ${im.codigo}.`;
+  const tituloSEO = X.titulo(im);
+  const descSEO = X.descricao(im);
+  const perguntas = X.faq(im);
+  const fotosAbs = im.fotos.map((f) => (/^https?:/.test(f) ? f : DOMINIO + '/' + f));
+  const buscasDoImovel = BUSCAS.filter((e) => e.indexar && e.ims.includes(im));
+  const altFoto = (k) => `${X.nome(im)} ${X.trans(im)} ${X.onde(im)}: foto ${k + 1} de ${im.fotos.length} (cód. ${im.codigo})`;
   const ficha = [
     ['Código', im.codigo], ['Tipo', im.tipo + (im.subtipo ? ` (${im.subtipo.toLowerCase()})` : '')], ['Finalidade', im.finalidade], ['Transação', C.transacaoLabel(im)],
     ['Cidade', `${im.cidade} - ${im.uf}`], ['Bairro', im.bairro], ['Região', im.regiao], ['Endereço', im.endereco], ['Ponto de referência', im.referencia],
@@ -642,17 +677,15 @@ IMS.forEach((im) => {
     titulo: tituloSEO, descricao: descSEO, scripts: ['imovel.js'],
     canonical: im.urlOriginal,
     og: `<meta property="og:image" content="${esc(!nf ? DOMINIO + '/assets/img/og-dga.png' : /^https?:/.test(im.fotos[0]) ? im.fotos[0] : DOMINIO + '/' + im.fotos[0])}">`,
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: im.titulo, url: im.urlOriginal, datePosted: im.cadastro, image: nf ? im.fotos.slice(0, 5).map((f) => (/^https?:/.test(f) ? f : DOMINIO + '/' + f)) : undefined,
-      offers: { '@type': 'Offer', price: p.valor, priceCurrency: 'BRL', availability: 'https://schema.org/InStock' },
-      about: { '@type': im.tipo === 'Apartamento' || im.tipo === 'Cobertura' ? 'Apartment' : im.tipo === 'Área' ? 'Place' : 'SingleFamilyResidence', numberOfRooms: im.quartos || undefined, floorSize: im.areaPrincipal ? { '@type': 'QuantitativeValue', value: im.areaPrincipal, unitCode: 'MTK' } : undefined,
-        address: { '@type': 'PostalAddress', streetAddress: im.endereco || undefined, addressLocality: im.cidade, addressRegion: im.uf, addressCountry: 'BR' } } }],
+    jsonld: [X.ldImovel(im, fotosAbs), X.ldFaq(perguntas)],
+    trilhaLd: [['Imóveis', DOMINIO + '/imoveis.html'], [`${im.tipo} em ${im.cidade}`, DOMINIO + '/imoveis.html' + qs({ tipo: im.tipo, cidade: im.cidade })], [`Cód. ${im.codigo}`]],
     corpo: (r) => `
 <div class="wrap imovel">
   <nav class="trilha" aria-label="Você está em"><ol><li><a href="${r}index.html">Início</a></li><li><a href="${r}imoveis.html">Imóveis</a></li><li><a href="${r}imoveis.html${qs({ tipo: im.tipo })}">${esc(im.tipo)}</a></li><li aria-current="page">Cód. ${esc(im.codigo)}</li></ol></nav>
   <header class="imovel__cab">
     <div>
       <div class="imovel__tags">${tags.join('')}</div>
-      <h1>${esc(im.titulo)}</h1>
+      <h1>${esc(im.titulo)} <span class="h1__local">${esc(`${X.trans(im)} ${X.onde(im)}`)}</span></h1>
       <p class="imovel__local">${icon('pin')}${esc(localTxt)}<span class="imovel__cod">Cód. ${esc(im.codigo)}</span></p>
     </div>
     <div class="imovel__acoes">
@@ -665,7 +698,7 @@ IMS.forEach((im) => {
   ${nf ? `  <section class="galeria galeria--${Math.min(nf, 5)}" aria-labelledby="t-fotos-${esc(im.codigo)}">
     <h2 class="sr" id="t-fotos-${esc(im.codigo)}">Fotos do imóvel</h2>
     ${im.fotos.slice(0, 5).map((f, k) => `<button type="button" class="galeria__item${k === 0 ? ' galeria__item--prin' : ''}" data-lb="${k}" aria-label="${k === 4 && nf > 5 ? `+${nf - 5} fotos: ver galeria completa` : `Ampliar foto ${k + 1} de ${nf}`}">
-      <img src="${esc(C.src(f, r))}" alt="${esc(im.titulo)} — foto ${k + 1}" ${k === 0 ? 'loading="eager"' : 'loading="lazy"'} decoding="async" width="800" height="600" data-hd>
+      <img src="${esc(C.src(f, r))}" alt="${esc(altFoto(k))}" ${k === 0 ? 'loading="eager"' : 'loading="lazy"'} decoding="async" width="800" height="600" data-hd>
       ${k === 4 && nf > 5 ? `<span class="galeria__mais">+${nf - 5} fotos</span>` : ''}</button>`).join('')}
     <button type="button" class="btn btn--claro btn--p galeria__todas" data-lb="0">${icon('camera')}${nf === 1 ? 'Ver foto' : 'Ver todas as ' + nf + ' fotos'}</button>
   </section>` : `<section class="galeria-vazia" aria-label="Fotos do imóvel">${icon('camera')}<p><strong>Fotos em breve</strong>Peça fotos ou agende uma visita pelo WhatsApp.</p></section>`}
@@ -675,6 +708,7 @@ IMS.forEach((im) => {
       <ul class="destaques-spec">${destaquesSpec.map(([i, v, t]) => `<li>${icon(i)}<strong>${esc(v)}</strong><span>${esc(t)}</span></li>`).join('')}</ul>
 
       <section class="bloco" aria-labelledby="t-desc"><h2 id="t-desc">Descrição</h2>
+        <p class="resumo">${esc(X.resumo(im))}</p>
         ${im.descricao.map((d) => `<p>${esc(d)}</p>`).join('')}
         ${im.extras && im.extras.length ? `<ul class="lista-check">${im.extras.map((e) => `<li>${icon('check', 'i--s')}${esc(e)}</li>`).join('')}</ul>` : ''}
       </section>
@@ -696,6 +730,11 @@ IMS.forEach((im) => {
           <div><dt>Aceita financiamento</dt><dd>${im.aceitaFinanciamento ? 'Sim' : 'Consulte'}</dd></div>
           <div><dt>Estuda permuta</dt><dd>${im.estudaPermuta ? 'Sim' : 'Consulte'}</dd></div>
         </dl>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-faq"><h2 id="t-faq">Perguntas frequentes sobre este imóvel</h2>
+        ${faqHtml(perguntas)}
+        <p class="atualizado">Anúncio atualizado em <time datetime="${X.atualizado(im)}">${X.dataBR(X.atualizado(im))}</time>.</p>
       </section>
 
       <section class="bloco" aria-labelledby="t-mapa"><h2 id="t-mapa">Localização</h2>
@@ -755,6 +794,7 @@ IMS.forEach((im) => {
   <div class="wrap">
     <div class="secao__cab"><h2 id="t-rel">Veja também</h2><a class="link-seta" href="${r}imoveis.html">Todos os imóveis${icon('chev-right', 'i--s')}</a></div>
     <div class="grade-imoveis">${relacionados.map((o) => C.card(o, { root: r })).join('')}</div>
+    ${buscasDoImovel.length ? `<h3 class="buscas-tit">Buscas relacionadas</h3>${linksBuscas(r, buscasDoImovel.slice(0, 8))}` : ''}
   </div>
 </section>
 
@@ -832,7 +872,7 @@ function modalForm(id, titulo, sub, msg, campos, botao, ok) {
 
 /* ---------- INSTITUCIONAIS ---------- */
 pagina({
-  arquivo: 'quem-somos.html', ativo: 'inst', titulo: 'Quem somos | DGA Imóveis', descricao: 'Há 15 anos em compra, venda e aluguel de imóveis urbanos e rurais em Minas Gerais, com regularização e despachante imobiliário.',
+  arquivo: 'quem-somos.html', ativo: 'inst', titulo: 'Imobiliária em Belo Horizonte há 15 anos | DGA Imóveis', descricao: 'A DGA Imóveis atua há 15 anos em compra, venda e aluguel de imóveis urbanos e rurais em Belo Horizonte, Contagem e região, com regularização e despachante.', trilhaLd: [['Quem somos']],
   corpo: (r) => `${cabPagina(r, { titulo: esc(S.quemSomos.titulo), trilha: [['Institucional', ''], ['Quem somos']] })}
 <section class="secao"><div class="wrap duas duas--txt">
   <div class="texto">
@@ -851,7 +891,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'servicos.html', ativo: 'inst', titulo: 'Serviços | DGA Imóveis', descricao: 'Compra e venda de imóveis, aluguel, imóveis rurais, regularização e despachante imobiliário em Belo Horizonte.',
+  arquivo: 'servicos.html', ativo: 'inst', titulo: 'Compra, venda, aluguel e regularização de imóveis | DGA Imóveis', descricao: 'Serviços da DGA Imóveis em Belo Horizonte, Contagem e região: compra e venda, aluguel, imóveis rurais, regularização e despachante imobiliário.', trilhaLd: [['Serviços']],
   corpo: (r) => `${cabPagina(r, { titulo: esc(S.servicos.titulo), sub: esc(S.servicos.resumo), trilha: [['Institucional', ''], ['Serviços']] })}
 <section class="secao"><div class="wrap">
   <ul class="servicos">${S.servicos.lista.map((s) => `<li class="servico">${icon(s.icone)}<h2>${esc(s.nome)}</h2><p>${esc(s.texto)}</p></li>`).join('')}</ul>
@@ -860,7 +900,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'equipe.html', ativo: 'inst', titulo: 'Equipe | DGA Imóveis', descricao: `${S.responsavel}, ${S.cargo}. CRECI ${S.creci}. ${S.bioCorretor}`,
+  arquivo: 'equipe.html', ativo: 'inst', titulo: `Equipe e corretor responsável, CRECI ${S.creci} | DGA Imóveis`, trilhaLd: [['Equipe']], descricao: `${S.responsavel}, ${S.cargo}. CRECI ${S.creci}. ${S.bioCorretor}`,
   corpo: (r) => `${cabPagina(r, { titulo: 'Equipe', sub: 'Quem cuida do seu imóvel', trilha: [['Institucional', ''], ['Equipe']] })}
 <section class="secao"><div class="wrap">
   ${corretorCard(r, 'h2').replace(`<a class="btn btn--linha btn--p" href="${r}equipe.html">Ver imóveis (${IMS.length})</a>`, '')}
@@ -870,7 +910,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'trabalhe-conosco.html', ativo: 'inst', titulo: 'Trabalhe conosco | DGA Imóveis', descricao: 'Trabalhe com a DGA Imóveis. Envie seus dados e sua experiência.',
+  arquivo: 'trabalhe-conosco.html', ativo: 'inst', titulo: 'Trabalhe conosco | DGA Imóveis', descricao: 'Trabalhe com a DGA Imóveis, imobiliária em Belo Horizonte (MG): envie seus dados e sua experiência pelo formulário desta página.',
   corpo: (r) => `${cabPagina(r, { titulo: 'Trabalhe com a DGA Imóveis', sub: 'Preencha seus dados. Entraremos em contato.', trilha: [['Institucional', ''], ['Trabalhe conosco']] })}
 <section class="secao"><div class="wrap estreito">
   <form class="form form--secoes" data-wa="Olá! Quero trabalhar com a DGA Imóveis. Seguem meus dados:" data-ok="Cadastro pronto no WhatsApp. É só enviar.">
@@ -904,7 +944,9 @@ pagina({
 
 const letras = [...new Set(DIC.map(([t]) => t.normalize('NFD').replace(/[̀-ͯ]/g, '')[0].toUpperCase()))];
 pagina({
-  arquivo: 'dicionario.html', ativo: 'inst', titulo: 'Dicionário imobiliário | DGA Imóveis', descricao: `Glossário com ${DIC.length} termos do mercado imobiliário: financiamento, escritura, IPTU, usucapião e mais.`,
+  arquivo: 'dicionario.html', ativo: 'inst', trilhaLd: [['Dicionário imobiliário']],
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', '@id': DOMINIO + '/dicionario.html#termos', name: 'Dicionário imobiliário da DGA Imóveis', inLanguage: 'pt-BR', hasDefinedTerm: DIC.map(([t, d]) => ({ '@type': 'DefinedTerm', name: t, description: d })) }],
+  titulo: 'Dicionário imobiliário: ' + DIC.length + ' termos explicados | DGA Imóveis', descricao: `Glossário com ${DIC.length} termos do mercado imobiliário: financiamento, escritura, IPTU, usucapião e mais.`,
   corpo: (r) => `${cabPagina(r, { titulo: 'Dicionário imobiliário', sub: `${DIC.length} termos do mercado imobiliário explicados de forma simples`, trilha: [['Institucional', ''], ['Dicionário imobiliário']] })}
 <section class="secao secao--curta"><div class="wrap">
   <div class="dic-barra">
@@ -919,7 +961,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'links-uteis.html', ativo: 'inst', titulo: 'Links úteis | DGA Imóveis', descricao: 'Links úteis para quem compra, vende ou aluga imóveis em Minas Gerais.',
+  arquivo: 'links-uteis.html', ativo: 'inst', titulo: 'Links úteis | DGA Imóveis', descricao: 'Links úteis para quem compra, vende ou aluga imóveis em Minas Gerais: cartório 24 horas, consulta de CEP, sindicato da habitação e portal de imóveis.',
   corpo: (r) => `${cabPagina(r, { titulo: 'Links úteis', sub: 'Para quem compra, vende ou aluga imóveis em Minas Gerais', trilha: [['Institucional', ''], ['Links úteis']] })}
 <section class="secao"><div class="wrap estreito">
   <ul class="links">${S.linksUteis.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${icon('link')}<span><strong>${esc(l.nome)}</strong><small>${esc(l.categoria)} · ${esc(l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</small></span>${icon('external', 'i--s')}</a></li>`).join('')}</ul>
@@ -927,7 +969,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'noticias.html', ativo: 'inst', titulo: 'Notícias do mercado imobiliário | DGA Imóveis', descricao: 'Notícias e novidades do mercado imobiliário de Minas Gerais, pela DGA Imóveis: compra, venda, aluguel e financiamento.',
+  arquivo: 'noticias.html', ativo: 'inst', robots: 'noindex, follow', /* sem notícias ainda: fica fora do Google até ter conteúdo */ titulo: 'Notícias do mercado imobiliário | DGA Imóveis', descricao: 'Notícias e novidades do mercado imobiliário de Minas Gerais, pela DGA Imóveis: compra, venda, aluguel e financiamento.',
   corpo: (r) => `${cabPagina(r, { titulo: 'Notícias do mercado imobiliário', trilha: [['Institucional', ''], ['Notícias']] })}
 <section class="secao"><div class="wrap estreito">
   <h2>Últimas notícias</h2>
@@ -937,7 +979,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'contato.html', ativo: 'contato', titulo: 'Contato | DGA Imóveis', descricao: `Entre em contato com a DGA Imóveis: ${S.whatsappExibicao === S.telefone ? 'telefone e WhatsApp ' + S.telefone : 'telefone ' + S.telefone + ', WhatsApp ' + S.whatsappExibicao} e ${endereco}.`,
+  arquivo: 'contato.html', ativo: 'contato', titulo: 'Contato e endereço em Belo Horizonte | DGA Imóveis', trilhaLd: [['Contato']], descricao: `Entre em contato com a DGA Imóveis: ${S.whatsappExibicao === S.telefone ? 'telefone e WhatsApp ' + S.telefone : 'telefone ' + S.telefone + ', WhatsApp ' + S.whatsappExibicao} e ${endereco}.`,
   corpo: (r) => `${cabPagina(r, { titulo: 'Entre em contato com a DGA Imóveis', trilha: [['Contato']] })}
 <section class="secao"><div class="wrap contato">
   <div class="contato__dados">
@@ -979,7 +1021,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'anuncie.html', ativo: 'contato', titulo: 'Anuncie seu imóvel | DGA Imóveis', descricao: 'Quer alugar ou vender seu imóvel? Anuncie com a DGA Imóveis.',
+  arquivo: 'anuncie.html', ativo: 'contato', titulo: 'Anuncie seu imóvel em BH e Contagem | DGA Imóveis', descricao: 'Quer vender ou alugar seu imóvel em Belo Horizonte, Contagem ou região? Anuncie com a DGA Imóveis: envie os dados pelo formulário ou fale pelo WhatsApp.', trilhaLd: [['Anuncie seu imóvel']],
   corpo: (r) => `${cabPagina(r, { titulo: 'Quer alugar ou vender seu imóvel?', sub: 'Escolha o tipo de ficha e conte sobre o imóvel. Retornamos para combinar a avaliação.', trilha: [['Contato', `${r}contato.html`], ['Anuncie seu imóvel']] })}
 <section class="secao"><div class="wrap estreito">
   <form class="form form--secoes" data-wa="Olá! Quero anunciar meu imóvel com a DGA Imóveis:" data-ok="Ficha pronta no WhatsApp. É só enviar.">
@@ -1006,7 +1048,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'financiamento.html', ativo: 'financiamento', titulo: 'Simule seu financiamento | DGA Imóveis', descricao: 'Simule o financiamento do seu imóvel pelos sistemas Price e SAC e acesse os simuladores dos principais bancos.',
+  arquivo: 'financiamento.html', ativo: 'financiamento', titulo: 'Simulador de financiamento imobiliário: SAC e Price | DGA Imóveis', descricao: 'Simule o financiamento do seu imóvel pelos sistemas SAC e Price, veja a parcela e os juros mês a mês e acesse os simuladores dos principais bancos.', trilhaLd: [['Simulador de financiamento']],
   scripts: ['financiamento.js'],
   corpo: (r) => `${cabPagina(r, { titulo: 'Simule seu financiamento', sub: 'Compare os sistemas Price e SAC e veja a parcela estimada.', trilha: [['Simule seu financiamento']] })}
 <section class="secao"><div class="wrap">
@@ -1052,7 +1094,7 @@ pagina({
 });
 
 pagina({
-  arquivo: 'favoritos.html', titulo: 'Meus favoritos | DGA Imóveis', descricao: 'Seus imóveis favoritos salvos na DGA Imóveis. Compare as opções e envie a lista ao corretor pelo WhatsApp.',
+  arquivo: 'favoritos.html', robots: 'noindex, follow', titulo: 'Meus favoritos | DGA Imóveis', descricao: 'Seus imóveis favoritos salvos na DGA Imóveis. Compare as opções e envie a lista ao corretor pelo WhatsApp.',
   corpo: (r) => `${cabPagina(r, { titulo: 'Área do cliente', sub: 'Seus imóveis favoritos ficam salvos neste navegador.', trilha: [['Área do cliente']] })}
 <section class="secao"><div class="wrap">
   <div class="secao__cab"><h2>Meus favoritos <span class="contador" id="fav-total"></span></h2><a class="btn btn--wa btn--p" id="fav-share" href="#" target="_blank" rel="noopener" hidden>${icon('whatsapp')}Enviar lista para o corretor</a></div>
@@ -1061,7 +1103,7 @@ pagina({
 });
 
 pagina({
-  arquivo: '404.html', titulo: 'Página não encontrada | DGA Imóveis', descricao: 'Página não encontrada. Busque o imóvel pelo código ou veja todos os imóveis disponíveis na DGA Imóveis.',
+  arquivo: '404.html', robots: 'noindex, follow', titulo: 'Página não encontrada | DGA Imóveis', descricao: 'Página não encontrada. Busque o imóvel pelo código ou veja todos os imóveis disponíveis na DGA Imóveis.',
   canonical: DOMINIO + '/', raizAbsoluta: true,
   corpo: (r) => `<section class="secao"><div class="wrap estreito vazio">
   <div class="vazio__ic">${icon('search')}</div><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Busque o imóvel pelo código ou veja todos os disponíveis.</p>
@@ -1070,7 +1112,7 @@ pagina({
 
 /* ---------- dados para o navegador ---------- */
 fs.mkdirSync(path.join(SAIDA, 'assets/js'), { recursive: true });
-const publicos = IMS.map((im) => { const o = { ...im }; delete o.fonte; delete o.fotosOrigem; return o; }); // fonte do anúncio fica só no cadastro interno
+const publicos = IMS.map((im) => { const o = { ...im }; delete o.fonte; delete o.fotosOrigem; delete o.seo; return o; }); // fonte do anúncio fica só no cadastro interno
 fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGAicones=${JSON.stringify(ICONES)};\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
 
 /* ---------- copia assets ---------- */
@@ -1083,11 +1125,122 @@ function copia(de, para) {
 }
 copia(path.join(RAIZ, 'src/assets'), path.join(SAIDA, 'assets'));
 
+/* ---------- SEO/GEO: páginas de busca (cidade, bairro, tipo, preço), índices e guia do comprador ---------- */
+const HUBS = { venda: ['Imóveis à venda', 'Imóveis à venda por cidade, bairro, tipo e preço'], aluguel: ['Imóveis para alugar', 'Imóveis para alugar por cidade e tipo'] };
+BUSCAS.forEach((e) => {
+  const n = e.n, url = `${DOMINIO}/${e.href}`, hubNome = HUBS[e.grupo][0], alugar = e.grupo === 'aluguel';
+  const precoDe = (im) => (alugar ? im.precoLocacao : im.precoVenda);
+  const fin = e.ims.filter((im) => im.aceitaFinanciamento);
+  const barato = e.ims.slice().sort((a, b) => (precoDe(a) || 9e12) - (precoDe(b) || 9e12))[0];
+  const perguntas = !e.ims.length ? [] : [
+    { p: e.pergunta, r: `Na ${S.nome}, ${e.ims.length > 1 ? 'são' : 'há'} ${n.opcoes} ${n.faixa} (consulta em ${X.dataBR(n.atualizado)}).${e.ims.length > 1 && precoDe(barato) ? ` A de menor valor é o imóvel cód. ${barato.codigo} (${X.tituloCurto(barato)}), por ${X.brl(precoDe(barato))}.` : ''}` },
+    { p: 'Em quais bairros ficam esses imóveis?', r: `Em ${X.lista(n.bairros)}.` },
+    alugar ? null : { p: 'Esses imóveis aceitam financiamento?', r: !fin.length ? `Os anúncios não informam. Consulte a ${S.nome} pelo WhatsApp ${S.whatsappExibicao}.`
+      : fin.length === e.ims.length ? 'Sim. Todos os anúncios desta lista informam que aceitam financiamento bancário.'
+        : `${fin.length} de ${e.ims.length} informam que aceitam financiamento bancário: ${X.lista(fin.map((im) => 'cód. ' + im.codigo))}. Para os demais, consulte a ${S.nome}.` },
+    { p: 'Como agendar uma visita?', r: `Abra o imóvel e toque em "Agendar visita", ou fale com a ${S.nome} pelo WhatsApp ${S.whatsappExibicao} informando o código do imóvel.` },
+  ].filter(Boolean);
+  pagina({
+    arquivo: `${e.href}.html`, canonical: url, ativo: 'imoveis', classe: 'pg-busca', robots: e.indexar ? 'index, follow' : 'noindex, follow',
+    titulo: X.cabe(e.titulo), descricao: X.descBusca(e, n),
+    trilhaLd: [[hubNome, `${DOMINIO}/${e.grupo}/`], [e.h1]],
+    jsonld: !e.ims.length ? null : [{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#lista', name: e.h1, url, dateModified: n.atualizado, inLanguage: 'pt-BR', about: e.palavra,
+      mainEntity: { '@type': 'ItemList', numberOfItems: e.ims.length, itemListElement: e.ims.map((im, k) => ({ '@type': 'ListItem', position: k + 1, url: im.urlOriginal, name: X.tituloCurto(im) })) } }, X.ldFaq(perguntas)],
+    corpo: (r) => `${cabPagina(r, { titulo: esc(e.h1), sub: esc(e.ims.length ? `${X.cap(n.opcoes)} ${n.faixa}` : 'Sem imóveis com esse perfil no momento'), trilha: [[hubNome, `${r}${e.grupo}/`], [e.h1]] })}
+<section class="secao"><div class="wrap busca">
+  <div class="busca__intro">
+    ${e.ims.length ? `<p>${esc(`A ${S.nome} tem hoje ${n.opcoes} nesta busca, ${n.faixa}${n.quartos ? ', ' + n.quartos : ''}. ${e.ims.length > 1 ? 'Ficam' : 'Fica'} em ${X.lista(n.bairros)}.`)}</p>` : `<p>No momento não temos imóveis com esse perfil. Fale com a ${esc(S.nome)} pelo WhatsApp e avisamos quando entrar uma opção. Enquanto isso, veja outros imóveis disponíveis.</p>`}
+    ${e.texto ? `<p>${esc(e.texto)}</p>` : ''}
+    <p class="atualizado">Lista atualizada em <time datetime="${n.atualizado}">${X.dataBR(n.atualizado)}</time>. <a href="${r}imoveis.html">Ver todos os imóveis com filtros</a></p>
+  </div>
+  <h2 class="sr">${e.ims.length ? 'Imóveis desta busca' : 'Outros imóveis disponíveis'}</h2>
+  <div class="grade-imoveis">${(e.ims.length ? e.ims : IMS.slice(0, 3)).map((im) => C.card(im, { root: r })).join('')}</div>
+  ${e.ims.length ? `<h2>Resumo dos imóveis</h2>
+  <div class="tab-rolagem" tabindex="0" role="region" aria-label="Resumo dos imóveis"><table class="tab-busca"><thead><tr><th scope="col">Imóvel</th><th scope="col">Local</th><th scope="col">Quartos</th><th scope="col">Área</th><th scope="col">${alugar ? 'Aluguel' : 'Preço'}</th></tr></thead><tbody>
+  ${e.ims.map((im) => `<tr><th scope="row"><a href="${r}${im.href}">${esc(X.nome(im))}, cód. ${esc(im.codigo)}</a></th><td>${esc(im.bairro ? `${im.bairro}, ${im.cidade}` : im.cidade)}</td><td>${im.quartos || 'Não se aplica'}</td><td>${im.areaPrincipal ? X.m2(im.areaPrincipal) : 'Não informada'}</td><td>${precoDe(im) ? X.brl(precoDe(im)) : 'Sob consulta'}</td></tr>`).join('\n  ')}
+  </tbody></table></div>
+  <h2>Perguntas frequentes</h2>
+  ${faqHtml(perguntas)}` : ''}
+  <h2>Outras buscas</h2>
+  ${linksBuscas(r, BUSCAS.filter((o) => o !== e && o.indexar).slice(0, 10))}
+  <div class="cta-linha"><p>Não achou o que procura?</p><a class="btn btn--wa" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}Fale com um corretor</a></div>
+</div></section>`,
+  });
+});
+Object.keys(HUBS).forEach((gp) => {
+  const doGrupo = BUSCAS.filter((e) => e.grupo === gp && e.indexar);
+  if (!doGrupo.length) return;
+  const [nomeHub, h1] = HUBS[gp];
+  pagina({
+    arquivo: `${gp}/index.html`, canonical: `${DOMINIO}/${gp}/`, ativo: 'imoveis', titulo: `${h1} | ${S.nome}`, trilhaLd: [[nomeHub]],
+    descricao: `${nomeHub} em Belo Horizonte, Contagem e região: escolha a cidade, o bairro, o tipo ou a faixa de preço e veja as opções da ${S.nome}.`,
+    corpo: (r) => `${cabPagina(r, { titulo: esc(h1), sub: 'Belo Horizonte, Contagem e região metropolitana', trilha: [[nomeHub]] })}
+<section class="secao"><div class="wrap busca">
+  ${EIXOS.map(([k, t]) => { const l = doGrupo.filter((e) => e.eixo === k); return l.length ? `<h2>${t}</h2>${linksBuscas(r, l)}` : ''; }).join('\n  ')}
+  <p class="atualizado"><a href="${r}imoveis.html">Ver todos os ${IMS.length} imóveis com filtros</a></p>
+</div></section>`,
+  });
+});
+
+const PUBLICADOS = new Set(BUSCAS.filter((e) => e.indexar).map((e) => e.href).concat(GUIA.map((g) => `guia/${g.slug}`)));
+const linkValido = (h) => !/^(venda|aluguel|guia)\//.test(h) || PUBLICADOS.has(h.replace(/\.html.*$/, ''));
+const modGuia = (g) => g.atualizadoEm || g.publicadoEm;
+GUIA.forEach((g) => {
+  const url = `${DOMINIO}/guia/${g.slug}`;
+  const desc = g.descricao || (g.resposta[0].length > 158 ? g.resposta[0].slice(0, 155).replace(/\s+\S*$/, '') + '…' : g.resposta[0]);
+  const tag = g.lista && g.lista.ordenada ? 'ol' : 'ul';
+  pagina({
+    arquivo: `guia/${g.slug}.html`, canonical: url, ativo: 'inst', classe: 'pg-guia', titulo: X.cabe(g.titulo), descricao: desc,
+    trilhaLd: [['Guia do comprador', `${DOMINIO}/guia/`], [g.pergunta]],
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', '@id': url + '#artigo', headline: g.pergunta, description: desc, url, mainEntityOfPage: url, inLanguage: 'pt-BR', datePublished: g.publicadoEm, dateModified: modGuia(g),
+      author: { '@id': X.ID_AG }, publisher: { '@id': X.ID_AG }, image: `${DOMINIO}/assets/img/og-dga.png`, about: g.palavra }, X.ldFaq([{ p: g.pergunta, r: g.resposta.join(' ') }])],
+    corpo: (r) => `${cabPagina(r, { titulo: esc(g.pergunta), trilha: [['Guia do comprador', `${r}guia/`], [g.pergunta]] })}
+<section class="secao"><div class="wrap estreito"><article class="guia">
+  <p class="guia__resposta">${esc(g.resposta[0])}</p>
+  ${g.lista ? `<h2>${esc(g.lista.titulo)}</h2><${tag} class="guia__lista">${g.lista.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>` : ''}
+  ${g.resposta.slice(1).map((t) => `<p>${esc(t)}</p>`).join('\n  ')}
+  ${g.fontes.length ? `<p class="guia__fontes">Fontes: ${g.fontes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(', ')}.</p>` : ''}
+  <p class="atualizado">Atualizado em <time datetime="${modGuia(g)}">${X.dataBR(modGuia(g))}</time> pela ${esc(S.nome)}, CRECI ${esc(S.creci)}. Conteúdo informativo: confirme as regras na fonte oficial antes de decidir.</p>
+  <div class="guia__acoes">${g.links.filter(([, h]) => linkValido(h)).map(([t, h]) => `<a class="btn btn--sec" href="${esc(lk(r, h))}">${esc(t)}</a>`).join('')}<a class="btn btn--wa" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}Falar com um corretor</a></div>
+</article>
+<h2 class="guia-outras">Outras dúvidas de quem está comprando</h2>
+<ul class="guia-lista">${GUIA.filter((o) => o !== g).slice(0, 6).map((o) => `<li><a href="${r}guia/${o.slug}">${esc(o.pergunta)}</a></li>`).join('')}</ul>
+</div></section>`,
+  });
+});
+if (GUIA.length) pagina({
+  arquivo: 'guia/index.html', canonical: `${DOMINIO}/guia/`, ativo: 'inst', classe: 'pg-guia', trilhaLd: [['Guia do comprador']],
+  titulo: `Guia do comprador de imóveis em BH e Contagem | ${S.nome}`,
+  descricao: 'Respostas diretas para quem vai comprar imóvel em Belo Horizonte, Contagem e região: entrada, FGTS, parcela, ITBI, documentos e visita.',
+  jsonld: [X.ldFaq(GUIA.map((g) => ({ p: g.pergunta, r: g.resposta[0] })))],
+  corpo: (r) => `${cabPagina(r, { titulo: 'Guia do comprador', sub: 'Respostas diretas para quem vai comprar imóvel em Belo Horizonte, Contagem e região', trilha: [['Guia do comprador']] })}
+<section class="secao"><div class="wrap estreito">
+  <div class="faq faq--guia">${GUIA.map((g) => `<div class="faq__item"><h2><a href="${r}guia/${g.slug}">${esc(g.pergunta)}</a></h2><p>${esc(g.resposta[0])}</p><a class="link-seta" href="${r}guia/${g.slug}" aria-label="Ler a resposta completa: ${esc(g.pergunta)}">Resposta completa${icon('chev-right', 'i--s')}</a></div>`).join('\n  ')}</div>
+  <div class="cta-linha"><p>Tem outra dúvida?</p><a class="btn btn--wa" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}Pergunte a um corretor</a></div>
+</div></section>`,
+});
+
 /* ---------- SEO e servidor ---------- */
-const urls = ['', 'imoveis.html', 'quem-somos.html', 'servicos.html', 'equipe.html', 'trabalhe-conosco.html', 'dicionario.html', 'links-uteis.html', 'noticias.html', 'contato.html', 'anuncie.html', 'financiamento.html', 'privacidade.html']
-  .map((u) => `${DOMINIO}/${u}`).concat(IMS.map((im) => im.urlOriginal));
-fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /instalar-\nSitemap: ${DOMINIO}/sitemap.xml\n`);
+const ultimaMudanca = IMS.map(X.atualizado).concat(BUSCAS.map((e) => e.publicadoEm), GUIA.map(modGuia)).filter(Boolean).sort().pop();
+const SM = [[`${DOMINIO}/`, ultimaMudanca], [`${DOMINIO}/imoveis.html`, IMS.map(X.atualizado).sort().pop()]]
+  .concat(['quem-somos.html', 'servicos.html', 'equipe.html', 'trabalhe-conosco.html', 'dicionario.html', 'links-uteis.html', 'contato.html', 'anuncie.html', 'financiamento.html', 'privacidade.html'].map((u) => [`${DOMINIO}/${u}`]))
+  .concat(IMS.map((im) => [im.urlOriginal, X.atualizado(im), im.fotos.slice(0, 30).map((f) => (/^https?:/.test(f) ? f : DOMINIO + '/' + f))]))
+  .concat(Object.keys(HUBS).filter((gp) => BUSCAS.some((e) => e.grupo === gp && e.indexar)).map((gp) => [`${DOMINIO}/${gp}/`, BUSCAS.filter((e) => e.grupo === gp).map((e) => e.publicadoEm).sort().pop()]))
+  .concat(BUSCAS.filter((e) => e.indexar).map((e) => [`${DOMINIO}/${e.href}`, e.n.atualizado]))
+  .concat(GUIA.length ? [[`${DOMINIO}/guia/`, GUIA.map(modGuia).sort().pop()]] : [], GUIA.map((g) => [`${DOMINIO}/guia/${g.slug}`, modGuia(g)]));
+fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${SM.map(([u, d, fotos]) => `  <url><loc>${esc(u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}${(fotos || []).map((f) => `<image:image><image:loc>${esc(f)}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
+// Buscadores e assistentes de IA liberados por nome (OAI-SearchBot é o que leva o site às respostas do ChatGPT)
+const ROBOS_IA = ['Googlebot', 'Google-Extended', 'bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Applebot', 'Applebot-Extended', 'DuckDuckBot'];
+const REGRAS = 'Allow: /\nDisallow: /lead.php'; // favoritos fica fora do Google pelo noindex da própria página
+fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\n${REGRAS}\n\n${ROBOS_IA.map((b) => `User-agent: ${b}`).join('\n')}\n${REGRAS}\n\nSitemap: ${DOMINIO}/sitemap.xml\n`);
+// Resumo do site em texto simples para assistentes de IA (o Google não usa este arquivo; custa nada manter)
+fs.writeFileSync(path.join(SAIDA, 'llms.txt'), `# ${S.nome}\n\n> ${SEO.descricaoMarca} CRECI ${S.creci}. Telefone e WhatsApp: ${S.whatsappExibicao}. Endereço: ${endereco}.\n\n## Imóveis disponíveis (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${IMS.map((im) => `- [${X.tituloCurto(im)}](${im.urlOriginal}): ${X.resumo(im)}`).join('\n')}\n\n## Buscas por cidade, bairro, tipo e preço\n\n${BUSCAS.filter((e) => e.indexar).map((e) => `- [${e.h1}](${DOMINIO}/${e.href}): ${e.n.opcoes} ${e.n.faixa}`).join('\n')}\n\n## Guia do comprador\n\n${GUIA.map((g) => `- [${g.pergunta}](${DOMINIO}/guia/${g.slug}): ${g.resposta[0]}`).join('\n')}\n\n## Outras páginas\n\n- [Todos os imóveis](${DOMINIO}/imoveis.html)\n- [Simulador de financiamento](${DOMINIO}/financiamento.html)\n- [Dicionário imobiliário](${DOMINIO}/dicionario.html)\n- [Contato](${DOMINIO}/contato.html)\n`);
+// IndexNow: avisa o Bing (base do Copilot e de outros assistentes) quando uma página entra ou muda
+{
+  const chave = fs.readFileSync(path.join(RAIZ, 'src/chave-indexnow.txt'), 'utf8').trim();
+  fs.writeFileSync(path.join(SAIDA, `${chave}.txt`), chave);
+  fs.writeFileSync(path.join(SAIDA, 'seo-ping.php'), fs.readFileSync(path.join(RAIZ, 'src/seo-ping.php'), 'utf8').replace('__CHAVE__', chave).replace('__HOST__', DOMINIO.replace(/^https?:\/\//, '')));
+}
 fs.writeFileSync(path.join(SAIDA, '.htaccess'), `# DGA Imóveis — Apache / LiteSpeed (Hostinger)
 Options -MultiViews -Indexes
 AddDefaultCharset UTF-8
@@ -1120,6 +1273,11 @@ Redirect 301 /client-area/register /favoritos.html
 # Fotos dos imóveis: ficam fora da pasta publicada (fotos-dga/) e são entregues pelo foto.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^admin/imovel/(mini|original)/([A-Za-z0-9._-]+\\.(jpe?g|png|webp))$ foto.php?d=$1&f=$2 [L,QSA,NC]
+
+# Endereço oficial sem .html (imóveis, buscas e guia): quem chega pelo .html é levado para ele
+RewriteCond %{THE_REQUEST} \\s/+((?:[0-9]+/imoveis|venda|aluguel|guia)/[^\\s?]+)\\.html[\\s?] [NC]
+RewriteCond %{REQUEST_URI} !/index\\.html$
+RewriteRule ^ /%1 [R=301,L]
 
 # Páginas dos imóveis sem a extensão .html (mesmo endereço do site antigo)
 RewriteCond %{REQUEST_FILENAME} !-f

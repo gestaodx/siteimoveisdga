@@ -1,0 +1,2112 @@
+{
+  "nota": "Banco de SEO/GEO do site. \"publicadoEm\" vazio = na fila; o ferramentas/seo_diario.js libera um pouco por dia: respostas do guia na ordem da fila e páginas de busca só quando há imóveis suficientes (\"minimo\"), até o limite de \"limiteBuscasPorImovel\" páginas por imóvel cadastrado. Regras em ferramentas/SEO-DIARIO.md.",
+  "inicio": "2026-11-16",
+  "ultimaExecucao": "2026-11-16",
+  "porDia": {
+    "paginas": 2,
+    "guia": 1
+  },
+  "limiteBuscasPorImovel": 1.5,
+  "reabastecerQuando": 7,
+  "nomesAlternativos": [
+    "DGA Imóveis BH",
+    "DGA Imobiliária"
+  ],
+  "descricaoMarca": "Imobiliária em Belo Horizonte (MG), no bairro Álvaro Camargos, com 15 anos de atuação em compra, venda e aluguel de imóveis urbanos e rurais em Belo Horizonte, Contagem e região metropolitana, além de regularização e despachante imobiliário.",
+  "areaAtendida": [
+    "Belo Horizonte",
+    "Contagem",
+    "Região Metropolitana de Belo Horizonte",
+    "Minas Gerais"
+  ],
+  "preposicoes": {
+    "Álvaro Camargos": "no",
+    "Padre Eustáquio": "no",
+    "Arpoador": "no",
+    "Cabral": "no",
+    "Parque das Borboletas": "no",
+    "Santa Rita": "no bairro"
+  },
+  "home": {
+    "titulo": "DGA Imóveis | Imobiliária em Belo Horizonte, Contagem e região",
+    "descricao": "Casas, apartamentos, coberturas e lotes à venda e para alugar em Belo Horizonte, Contagem e região. WhatsApp (31) 98367-0976. CRECI 19.116."
+  },
+  "lista": {
+    "titulo": "Imóveis à venda e para alugar em BH e Contagem | DGA Imóveis",
+    "descricao": "Todos os imóveis da DGA Imóveis em Belo Horizonte, Contagem e região: filtre por bairro, valor, quartos e características e agende a visita pelo WhatsApp."
+  },
+  "paginas": [
+    {
+      "slug": "imoveis-em-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Belo Horizonte",
+      "variantes": [
+        "casas à venda em Belo Horizonte",
+        "apartamentos à venda em Belo Horizonte",
+        "imobiliária em Belo Horizonte"
+      ],
+      "h1": "Imóveis à venda em Belo Horizonte",
+      "titulo": "Imóveis à venda em Belo Horizonte (BH) | DGA Imóveis",
+      "descricao": "Imóveis à venda em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Belo Horizonte?",
+      "texto": "A DGA Imóveis fica no bairro Álvaro Camargos, na região Noroeste de Belo Horizonte, e atende compradores em toda a capital.",
+      "filtro": {
+        "cidades": [
+          "Belo Horizonte"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "imoveis-em-contagem",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Contagem",
+      "variantes": [
+        "casas à venda em Contagem",
+        "apartamentos à venda em Contagem",
+        "imobiliária em Contagem"
+      ],
+      "h1": "Imóveis à venda em Contagem",
+      "titulo": "Imóveis à venda em Contagem | DGA Imóveis",
+      "descricao": "Imóveis à venda em Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Contagem?",
+      "texto": "Contagem faz parte da Região Metropolitana de Belo Horizonte. A DGA Imóveis atende a cidade a partir da loja no Álvaro Camargos, em BH.",
+      "filtro": {
+        "cidades": [
+          "Contagem"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "apartamentos-em-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "tipo",
+      "palavra": "apartamento à venda em Belo Horizonte",
+      "variantes": [
+        "apartamento à venda em BH",
+        "comprar apartamento em Belo Horizonte",
+        "cobertura à venda em BH"
+      ],
+      "h1": "Apartamentos à venda em Belo Horizonte",
+      "titulo": "Apartamentos à venda em Belo Horizonte (BH) | DGA Imóveis",
+      "descricao": "Apartamentos à venda em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um apartamento em Belo Horizonte?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Apartamento",
+          "Cobertura"
+        ],
+        "cidades": [
+          "Belo Horizonte"
+        ]
+      },
+      "minimo": 2,
+      "persona": "Camila",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "casas-em-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "tipo",
+      "palavra": "casa à venda em Belo Horizonte",
+      "variantes": [
+        "casa à venda em BH",
+        "comprar casa em Belo Horizonte",
+        "casa com quintal em BH"
+      ],
+      "h1": "Casas à venda em Belo Horizonte",
+      "titulo": "Casas à venda em Belo Horizonte (BH) | DGA Imóveis",
+      "descricao": "Casas à venda em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa uma casa em Belo Horizonte?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Casa"
+        ],
+        "cidades": [
+          "Belo Horizonte"
+        ]
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "apartamentos-em-contagem",
+      "grupo": "venda",
+      "eixo": "tipo",
+      "palavra": "apartamento à venda em Contagem",
+      "variantes": [
+        "comprar apartamento em Contagem MG",
+        "apartamento 2 quartos Contagem",
+        "apartamento 3 quartos Contagem"
+      ],
+      "h1": "Apartamentos à venda em Contagem",
+      "titulo": "Apartamentos à venda em Contagem | DGA Imóveis",
+      "descricao": "Apartamentos à venda em Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um apartamento em Contagem?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Apartamento",
+          "Cobertura"
+        ],
+        "cidades": [
+          "Contagem"
+        ]
+      },
+      "minimo": 2,
+      "persona": "Rafael",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "imoveis-no-alvaro-camargos",
+      "grupo": "venda",
+      "eixo": "bairro",
+      "palavra": "imóveis à venda no Álvaro Camargos",
+      "variantes": [
+        "casa à venda Álvaro Camargos BH",
+        "apartamento Álvaro Camargos",
+        "imobiliária no Álvaro Camargos"
+      ],
+      "h1": "Imóveis à venda no Álvaro Camargos, Belo Horizonte",
+      "titulo": "Imóveis à venda no Álvaro Camargos, BH | DGA Imóveis",
+      "descricao": "Imóveis à venda no Álvaro Camargos, Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel no Álvaro Camargos?",
+      "texto": "O Álvaro Camargos fica na região Noroeste de Belo Horizonte. É o bairro da loja da DGA Imóveis, na Rua Nicanor Carvalho, 350.",
+      "filtro": {
+        "bairro": "Álvaro Camargos",
+        "cidades": [
+          "Belo Horizonte"
+        ]
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "imoveis-ate-350-mil",
+      "grupo": "venda",
+      "eixo": "preco",
+      "palavra": "imóveis até 350 mil em Belo Horizonte",
+      "variantes": [
+        "apartamento até 350 mil BH",
+        "casa até 350 mil Contagem",
+        "imóvel barato Grande BH",
+        "primeiro imóvel BH"
+      ],
+      "h1": "Imóveis até R$ 350 mil em BH, Contagem e região",
+      "titulo": "Imóveis até R$ 350 mil em BH, Contagem e região | DGA Imóveis",
+      "descricao": "Imóveis até R$ 350 mil em BH, Contagem e região: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "O que dá para comprar com até R$ 350 mil na Grande BH?",
+      "texto": "Faixa procurada por quem quer sair do aluguel e financiar o primeiro imóvel. Simule a parcela antes da visita: os bancos costumam limitar a parcela a cerca de 30% da renda familiar.",
+      "filtro": {
+        "precoMax": 350000
+      },
+      "minimo": 2,
+      "persona": "Rafael",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "imoveis-de-500-mil-a-1-milhao",
+      "grupo": "venda",
+      "eixo": "preco",
+      "palavra": "imóveis de 500 mil a 1 milhão em Belo Horizonte",
+      "variantes": [
+        "casa 4 quartos BH",
+        "apartamento 3 quartos BH",
+        "cobertura BH até 1 milhão"
+      ],
+      "h1": "Imóveis de R$ 500 mil a R$ 1 milhão em Belo Horizonte",
+      "titulo": "Imóveis de R$ 500 mil a R$ 1 milhão em BH | DGA Imóveis",
+      "descricao": "Imóveis de R$ 500 mil a R$ 1 milhão em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "O que dá para comprar com R$ 500 mil a R$ 1 milhão em BH?",
+      "texto": "Nesta faixa estão casas, coberturas e apartamentos maiores, opção comum para quem troca de imóvel e usa o atual como parte do pagamento.",
+      "filtro": {
+        "precoMin": 500000,
+        "precoMax": 1000000,
+        "cidades": [
+          "Belo Horizonte"
+        ]
+      },
+      "minimo": 2,
+      "persona": "Camila e Marcos",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "apartamentos-com-area-privativa-em-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "apartamento com área privativa em Belo Horizonte",
+      "variantes": [
+        "área privativa BH",
+        "apartamento garden BH",
+        "apartamento com quintal BH",
+        "apartamento com jardim BH"
+      ],
+      "h1": "Apartamentos com área privativa em Belo Horizonte",
+      "titulo": "Apartamentos com área privativa (garden) em BH | DGA Imóveis",
+      "descricao": "Apartamentos com área privativa em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um apartamento com área privativa em BH?",
+      "texto": "Área privativa, ou garden, é o apartamento com espaço externo de uso exclusivo, como quintal ou terraço: o ar livre de uma casa com a segurança do prédio.",
+      "filtro": {
+        "tipos": [
+          "Apartamento",
+          "Cobertura"
+        ],
+        "cidades": [
+          "Belo Horizonte"
+        ],
+        "termo": "privativa|garden"
+      },
+      "minimo": 2,
+      "persona": "Camila e Marcos",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "imoveis-para-alugar-em-contagem",
+      "grupo": "aluguel",
+      "eixo": "cidade",
+      "palavra": "imóveis para alugar em Contagem",
+      "variantes": [
+        "apartamento para alugar em Contagem",
+        "aluguel Contagem MG",
+        "casa para alugar em Contagem"
+      ],
+      "h1": "Imóveis para alugar em Contagem",
+      "titulo": "Imóveis para alugar em Contagem | DGA Imóveis",
+      "descricao": "Imóveis para alugar em Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa alugar um imóvel em Contagem?",
+      "texto": "",
+      "filtro": {
+        "transacao": "locacao",
+        "cidades": [
+          "Contagem"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": "2026-11-16"
+    },
+    {
+      "slug": "apartamentos-2-quartos-em-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "apartamento 2 quartos à venda em Belo Horizonte",
+      "variantes": [
+        "apartamento 2 quartos BH",
+        "apartamento 2 quartos com vaga BH"
+      ],
+      "h1": "Apartamentos de 2 quartos à venda em Belo Horizonte",
+      "titulo": "Apartamentos de 2 quartos à venda em BH | DGA Imóveis",
+      "descricao": "Apartamentos de 2 quartos à venda em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um apartamento de 2 quartos em BH?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Apartamento",
+          "Cobertura"
+        ],
+        "cidades": [
+          "Belo Horizonte"
+        ],
+        "quartos": 2
+      },
+      "minimo": 3,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-4-quartos-em-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "casa 4 quartos à venda em Belo Horizonte",
+      "variantes": [
+        "casa 4 quartos BH",
+        "cobertura 4 quartos BH",
+        "imóvel 4 quartos Belo Horizonte"
+      ],
+      "h1": "Casas e coberturas de 4 quartos em Belo Horizonte",
+      "titulo": "Casas e coberturas de 4 quartos em BH | DGA Imóveis",
+      "descricao": "Casas e coberturas de 4 quartos em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel de 4 quartos em BH?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Belo Horizonte"
+        ],
+        "quartosMin": 4
+      },
+      "minimo": 3,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "apartamentos-3-quartos-em-bh-e-contagem",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "apartamento 3 quartos à venda em BH e Contagem",
+      "variantes": [
+        "apartamento 3 quartos BH",
+        "apartamento 3 quartos Contagem",
+        "apartamento 3 quartos com suíte"
+      ],
+      "h1": "Apartamentos de 3 quartos em BH e Contagem",
+      "titulo": "Apartamentos de 3 quartos em BH e Contagem | DGA Imóveis",
+      "descricao": "Apartamentos de 3 quartos em BH e Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um apartamento de 3 quartos em BH ou Contagem?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Apartamento",
+          "Cobertura"
+        ],
+        "cidades": [
+          "Belo Horizonte",
+          "Contagem"
+        ],
+        "quartos": 3
+      },
+      "minimo": 3,
+      "persona": "Camila",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-na-regiao-noroeste-de-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "bairro",
+      "palavra": "imóveis à venda na região Noroeste de BH",
+      "variantes": [
+        "casa região Noroeste BH",
+        "apartamento Padre Eustáquio",
+        "imóveis Álvaro Camargos"
+      ],
+      "h1": "Imóveis à venda na região Noroeste de Belo Horizonte",
+      "titulo": "Imóveis à venda na região Noroeste de BH | DGA Imóveis",
+      "descricao": "Imóveis à venda na região Noroeste de Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel na região Noroeste de BH?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Belo Horizonte"
+        ],
+        "regiao": "Noroeste"
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-que-aceitam-financiamento",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "imóveis que aceitam financiamento em Belo Horizonte",
+      "variantes": [
+        "casa financiada BH",
+        "apartamento financiamento Caixa BH",
+        "imóvel aceita FGTS"
+      ],
+      "h1": "Imóveis que aceitam financiamento em BH e região",
+      "titulo": "Imóveis que aceitam financiamento em BH e região | DGA Imóveis",
+      "descricao": "Imóveis que aceitam financiamento em BH e região: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quais imóveis da DGA aceitam financiamento?",
+      "texto": "Estes anúncios informam que o imóvel aceita financiamento bancário. A aprovação depende da análise do banco e da documentação do imóvel.",
+      "filtro": {
+        "financiamento": true
+      },
+      "minimo": 3,
+      "persona": "Rafael",
+      "publicadoEm": null
+    },
+    {
+      "slug": "apartamentos-ate-300-mil",
+      "grupo": "venda",
+      "eixo": "preco",
+      "palavra": "apartamento até 300 mil em Belo Horizonte",
+      "variantes": [
+        "apartamento até 300 mil Contagem",
+        "apartamento barato BH",
+        "apartamento 2 quartos até 300 mil"
+      ],
+      "h1": "Apartamentos até R$ 300 mil em BH e Contagem",
+      "titulo": "Apartamentos até R$ 300 mil em BH e Contagem | DGA Imóveis",
+      "descricao": "Apartamentos até R$ 300 mil em BH e Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Dá para comprar apartamento com até R$ 300 mil em BH ou Contagem?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Apartamento",
+          "Cobertura"
+        ],
+        "precoMax": 300000
+      },
+      "minimo": 2,
+      "persona": "Rafael",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-lagoa-santa",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Lagoa Santa",
+      "variantes": [
+        "casas à venda em Lagoa Santa",
+        "apartamentos à venda em Lagoa Santa",
+        "imobiliária em Lagoa Santa"
+      ],
+      "h1": "Imóveis à venda em Lagoa Santa",
+      "titulo": "Imóveis à venda em Lagoa Santa | DGA Imóveis",
+      "descricao": "Imóveis à venda em Lagoa Santa: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Lagoa Santa?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Lagoa Santa"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-funilandia",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Funilândia",
+      "variantes": [
+        "casas à venda em Funilândia",
+        "apartamentos à venda em Funilândia",
+        "imobiliária em Funilândia"
+      ],
+      "h1": "Imóveis à venda em Funilândia",
+      "titulo": "Imóveis à venda em Funilândia | DGA Imóveis",
+      "descricao": "Imóveis à venda em Funilândia: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Funilândia?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Funilândia"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-com-suite",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "imóveis com suíte à venda em Belo Horizonte",
+      "variantes": [
+        "apartamento com suíte BH",
+        "casa com suíte BH"
+      ],
+      "h1": "Imóveis com suíte em BH e região",
+      "titulo": "Imóveis com suíte em BH e região | DGA Imóveis",
+      "descricao": "Imóveis com suíte em BH e região: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel com suíte na Grande BH?",
+      "texto": "",
+      "filtro": {
+        "suite": true
+      },
+      "minimo": 3,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-com-churrasqueira",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "imóveis com churrasqueira à venda em Belo Horizonte",
+      "variantes": [
+        "casa com churrasqueira BH",
+        "apartamento com churrasqueira BH",
+        "área gourmet"
+      ],
+      "h1": "Imóveis com churrasqueira em BH e região",
+      "titulo": "Imóveis com churrasqueira em BH e região | DGA Imóveis",
+      "descricao": "Imóveis com churrasqueira em BH e região: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel com churrasqueira na Grande BH?",
+      "texto": "",
+      "filtro": {
+        "termo": "churrasqueira"
+      },
+      "minimo": 3,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-com-elevador",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "apartamento com elevador em Belo Horizonte",
+      "variantes": [
+        "prédio com elevador BH",
+        "apartamento com elevador e vaga"
+      ],
+      "h1": "Apartamentos com elevador em Belo Horizonte",
+      "titulo": "Apartamentos com elevador em Belo Horizonte | DGA Imóveis",
+      "descricao": "Apartamentos com elevador em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um apartamento com elevador em BH?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Apartamento",
+          "Cobertura"
+        ],
+        "termo": "elevador"
+      },
+      "minimo": 3,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-que-aceitam-pet",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "imóveis que aceitam pet em Belo Horizonte",
+      "variantes": [
+        "apartamento aceita pet BH",
+        "casa para quem tem cachorro BH"
+      ],
+      "h1": "Imóveis que aceitam pets em Belo Horizonte",
+      "titulo": "Imóveis que aceitam pets em Belo Horizonte | DGA Imóveis",
+      "descricao": "Imóveis que aceitam pets em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quais imóveis aceitam animais de estimação?",
+      "texto": "",
+      "filtro": {
+        "termo": "aceita pet"
+      },
+      "minimo": 3,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "casas-em-contagem",
+      "grupo": "venda",
+      "eixo": "tipo",
+      "palavra": "casa à venda em Contagem",
+      "variantes": [
+        "comprar casa em Contagem MG",
+        "casa com quintal Contagem",
+        "casa 2 quartos Contagem"
+      ],
+      "h1": "Casas à venda em Contagem",
+      "titulo": "Casas à venda em Contagem | DGA Imóveis",
+      "descricao": "Casas à venda em Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa uma casa em Contagem?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Casa"
+        ],
+        "cidades": [
+          "Contagem"
+        ]
+      },
+      "minimo": 1,
+      "persona": "Rafael",
+      "publicadoEm": null
+    },
+    {
+      "slug": "casas-2-quartos-em-contagem",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "casa 2 quartos à venda em Contagem",
+      "variantes": [
+        "casa 2 quartos com quintal Contagem",
+        "casa até 380 mil Contagem"
+      ],
+      "h1": "Casas de 2 quartos à venda em Contagem",
+      "titulo": "Casas de 2 quartos à venda em Contagem | DGA Imóveis",
+      "descricao": "Casas de 2 quartos à venda em Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa uma casa de 2 quartos em Contagem?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Casa"
+        ],
+        "cidades": [
+          "Contagem"
+        ],
+        "quartos": 2
+      },
+      "minimo": 3,
+      "persona": "Rafael",
+      "publicadoEm": null
+    },
+    {
+      "slug": "casas-com-quintal",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "casa com quintal à venda em Belo Horizonte",
+      "variantes": [
+        "casa com quintal Contagem",
+        "casa com jardim BH"
+      ],
+      "h1": "Casas com quintal em BH e Contagem",
+      "titulo": "Casas com quintal em BH e Contagem | DGA Imóveis",
+      "descricao": "Casas com quintal em BH e Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa uma casa com quintal na Grande BH?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Casa"
+        ],
+        "termo": "quintal|jardim"
+      },
+      "minimo": 3,
+      "persona": "Rafael",
+      "publicadoEm": null
+    },
+    {
+      "slug": "coberturas-em-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "tipo",
+      "palavra": "cobertura à venda em Belo Horizonte",
+      "variantes": [
+        "cobertura BH",
+        "cobertura 3 quartos BH",
+        "cobertura com terraço BH"
+      ],
+      "h1": "Coberturas à venda em Belo Horizonte",
+      "titulo": "Coberturas à venda em Belo Horizonte (BH) | DGA Imóveis",
+      "descricao": "Coberturas à venda em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa uma cobertura em Belo Horizonte?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Cobertura"
+        ],
+        "cidades": [
+          "Belo Horizonte"
+        ]
+      },
+      "minimo": 2,
+      "persona": "Marcos",
+      "publicadoEm": null
+    },
+    {
+      "slug": "apartamentos-3-quartos-em-belo-horizonte",
+      "grupo": "venda",
+      "eixo": "perfil",
+      "palavra": "apartamento 3 quartos à venda em Belo Horizonte",
+      "variantes": [
+        "apartamento 3 quartos BH",
+        "apartamento 3 quartos com varanda BH"
+      ],
+      "h1": "Apartamentos de 3 quartos à venda em Belo Horizonte",
+      "titulo": "Apartamentos de 3 quartos à venda em BH | DGA Imóveis",
+      "descricao": "Apartamentos de 3 quartos à venda em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um apartamento de 3 quartos em BH?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Apartamento",
+          "Cobertura"
+        ],
+        "cidades": [
+          "Belo Horizonte"
+        ],
+        "quartos": 3
+      },
+      "minimo": 3,
+      "persona": "Camila",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-no-barreiro",
+      "grupo": "venda",
+      "eixo": "bairro",
+      "palavra": "imóveis à venda no Barreiro",
+      "variantes": [
+        "apartamento à venda no Barreiro BH",
+        "casa à venda no Barreiro",
+        "apartamento Santa Rita Barreiro"
+      ],
+      "h1": "Imóveis à venda no Barreiro, Belo Horizonte",
+      "titulo": "Imóveis à venda no Barreiro, BH | DGA Imóveis",
+      "descricao": "Imóveis à venda no Barreiro, Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel no Barreiro?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Belo Horizonte"
+        ],
+        "regiao": "Barreiro"
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-no-padre-eustaquio",
+      "grupo": "venda",
+      "eixo": "bairro",
+      "palavra": "imóveis à venda no Padre Eustáquio",
+      "variantes": [
+        "casa à venda Padre Eustáquio",
+        "apartamento Padre Eustáquio BH"
+      ],
+      "h1": "Imóveis à venda no Padre Eustáquio, Belo Horizonte",
+      "titulo": "Imóveis à venda no Padre Eustáquio, BH | DGA Imóveis",
+      "descricao": "Imóveis à venda no Padre Eustáquio, Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel no Padre Eustáquio?",
+      "texto": "",
+      "filtro": {
+        "bairro": "Padre Eustáquio",
+        "cidades": [
+          "Belo Horizonte"
+        ]
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-no-arpoador-contagem",
+      "grupo": "venda",
+      "eixo": "bairro",
+      "palavra": "imóveis à venda no Arpoador em Contagem",
+      "variantes": [
+        "apartamento Arpoador Contagem"
+      ],
+      "h1": "Imóveis à venda no Arpoador, Contagem",
+      "titulo": "Imóveis à venda no Arpoador, Contagem | DGA Imóveis",
+      "descricao": "Imóveis à venda no Arpoador, Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel no Arpoador, em Contagem?",
+      "texto": "",
+      "filtro": {
+        "bairro": "Arpoador",
+        "cidades": [
+          "Contagem"
+        ]
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-no-cabral-contagem",
+      "grupo": "venda",
+      "eixo": "bairro",
+      "palavra": "imóveis à venda no Cabral em Contagem",
+      "variantes": [
+        "apartamento Cabral Contagem"
+      ],
+      "h1": "Imóveis à venda no Cabral, Contagem",
+      "titulo": "Imóveis à venda no Cabral, Contagem | DGA Imóveis",
+      "descricao": "Imóveis à venda no Cabral, Contagem: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel no Cabral, em Contagem?",
+      "texto": "",
+      "filtro": {
+        "bairro": "Cabral",
+        "cidades": [
+          "Contagem"
+        ]
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "lotes-e-terrenos-na-grande-bh",
+      "grupo": "venda",
+      "eixo": "tipo",
+      "palavra": "lote à venda na Grande BH",
+      "variantes": [
+        "terreno à venda Lagoa Santa",
+        "lote em condomínio Grande BH",
+        "lote para construir"
+      ],
+      "h1": "Lotes e terrenos à venda na Grande BH",
+      "titulo": "Lotes e terrenos à venda na Grande BH | DGA Imóveis",
+      "descricao": "Lotes e terrenos à venda na Grande BH: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um lote na Grande BH?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Área"
+        ]
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "chacaras-e-sitios-em-minas-gerais",
+      "grupo": "venda",
+      "eixo": "tipo",
+      "palavra": "chácara à venda perto de Belo Horizonte",
+      "variantes": [
+        "sítio à venda Grande BH",
+        "chácara em condomínio MG",
+        "imóvel rural Minas Gerais"
+      ],
+      "h1": "Chácaras e sítios à venda perto de Belo Horizonte",
+      "titulo": "Chácaras e sítios à venda perto de Belo Horizonte | DGA Imóveis",
+      "descricao": "Chácaras e sítios à venda perto de Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa uma chácara perto de BH?",
+      "texto": "",
+      "filtro": {
+        "tipos": [
+          "Chácara",
+          "Sítio",
+          "Fazenda"
+        ]
+      },
+      "minimo": 2,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-betim",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Betim",
+      "variantes": [
+        "casas à venda em Betim",
+        "apartamentos à venda em Betim",
+        "imobiliária em Betim"
+      ],
+      "h1": "Imóveis à venda em Betim",
+      "titulo": "Imóveis à venda em Betim | DGA Imóveis",
+      "descricao": "Imóveis à venda em Betim: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Betim?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Betim"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-nova-lima",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Nova Lima",
+      "variantes": [
+        "casas à venda em Nova Lima",
+        "apartamentos à venda em Nova Lima",
+        "imobiliária em Nova Lima"
+      ],
+      "h1": "Imóveis à venda em Nova Lima",
+      "titulo": "Imóveis à venda em Nova Lima | DGA Imóveis",
+      "descricao": "Imóveis à venda em Nova Lima: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Nova Lima?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Nova Lima"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-ribeirao-das-neves",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Ribeirão das Neves",
+      "variantes": [
+        "casas à venda em Ribeirão das Neves",
+        "apartamentos à venda em Ribeirão das Neves",
+        "imobiliária em Ribeirão das Neves"
+      ],
+      "h1": "Imóveis à venda em Ribeirão das Neves",
+      "titulo": "Imóveis à venda em Ribeirão das Neves | DGA Imóveis",
+      "descricao": "Imóveis à venda em Ribeirão das Neves: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Ribeirão das Neves?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Ribeirão das Neves"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-santa-luzia",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Santa Luzia",
+      "variantes": [
+        "casas à venda em Santa Luzia",
+        "apartamentos à venda em Santa Luzia",
+        "imobiliária em Santa Luzia"
+      ],
+      "h1": "Imóveis à venda em Santa Luzia",
+      "titulo": "Imóveis à venda em Santa Luzia | DGA Imóveis",
+      "descricao": "Imóveis à venda em Santa Luzia: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Santa Luzia?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Santa Luzia"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-sabara",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Sabará",
+      "variantes": [
+        "casas à venda em Sabará",
+        "apartamentos à venda em Sabará",
+        "imobiliária em Sabará"
+      ],
+      "h1": "Imóveis à venda em Sabará",
+      "titulo": "Imóveis à venda em Sabará | DGA Imóveis",
+      "descricao": "Imóveis à venda em Sabará: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Sabará?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Sabará"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-vespasiano",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Vespasiano",
+      "variantes": [
+        "casas à venda em Vespasiano",
+        "apartamentos à venda em Vespasiano",
+        "imobiliária em Vespasiano"
+      ],
+      "h1": "Imóveis à venda em Vespasiano",
+      "titulo": "Imóveis à venda em Vespasiano | DGA Imóveis",
+      "descricao": "Imóveis à venda em Vespasiano: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Vespasiano?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Vespasiano"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-ibirite",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Ibirité",
+      "variantes": [
+        "casas à venda em Ibirité",
+        "apartamentos à venda em Ibirité",
+        "imobiliária em Ibirité"
+      ],
+      "h1": "Imóveis à venda em Ibirité",
+      "titulo": "Imóveis à venda em Ibirité | DGA Imóveis",
+      "descricao": "Imóveis à venda em Ibirité: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Ibirité?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Ibirité"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-em-pedro-leopoldo",
+      "grupo": "venda",
+      "eixo": "cidade",
+      "palavra": "imóveis à venda em Pedro Leopoldo",
+      "variantes": [
+        "casas à venda em Pedro Leopoldo",
+        "apartamentos à venda em Pedro Leopoldo",
+        "imobiliária em Pedro Leopoldo"
+      ],
+      "h1": "Imóveis à venda em Pedro Leopoldo",
+      "titulo": "Imóveis à venda em Pedro Leopoldo | DGA Imóveis",
+      "descricao": "Imóveis à venda em Pedro Leopoldo: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa um imóvel em Pedro Leopoldo?",
+      "texto": "",
+      "filtro": {
+        "cidades": [
+          "Pedro Leopoldo"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    },
+    {
+      "slug": "imoveis-para-alugar-em-belo-horizonte",
+      "grupo": "aluguel",
+      "eixo": "cidade",
+      "palavra": "imóveis para alugar em Belo Horizonte",
+      "variantes": [
+        "apartamento para alugar em BH",
+        "casa para alugar em BH",
+        "aluguel BH"
+      ],
+      "h1": "Imóveis para alugar em Belo Horizonte",
+      "titulo": "Imóveis para alugar em Belo Horizonte (BH) | DGA Imóveis",
+      "descricao": "Imóveis para alugar em Belo Horizonte: {opcoes} na DGA Imóveis, {faixa}. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+      "pergunta": "Quanto custa alugar um imóvel em Belo Horizonte?",
+      "texto": "",
+      "filtro": {
+        "transacao": "locacao",
+        "cidades": [
+          "Belo Horizonte"
+        ]
+      },
+      "minimo": 1,
+      "persona": "",
+      "publicadoEm": null
+    }
+  ],
+  "guia": [
+    {
+      "slug": "usar-fgts-para-comprar-imovel",
+      "pergunta": "Posso usar o FGTS para comprar um imóvel?",
+      "palavra": "usar FGTS para comprar imóvel",
+      "variantes": [
+        "FGTS na entrada do imóvel",
+        "regras do FGTS para casa própria",
+        "FGTS financiamento imobiliário"
+      ],
+      "titulo": "Posso usar o FGTS para comprar um imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Sim. O saldo do FGTS pode ser usado para dar a entrada, amortizar ou quitar o financiamento e reduzir o valor das parcelas de um imóvel residencial urbano destinado à sua moradia.",
+        "Em geral, é preciso ter pelo menos três anos de trabalho com FGTS (somando todos os períodos), não ter outro financiamento ativo no Sistema Financeiro da Habitação e não ser dono de imóvel residencial na cidade onde mora ou trabalha. O imóvel também precisa estar dentro do limite de valor do sistema.",
+        "As regras são definidas pela Caixa e pelo Conselho Curador do FGTS e podem mudar. Confirme a sua situação no aplicativo FGTS ou em uma agência antes de fechar negócio. Nos anúncios da DGA Imóveis, o selo \"Aceita financiamento\" mostra os imóveis aptos a esse tipo de compra."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Caixa Econômica Federal",
+          "url": "https://www.caixa.gov.br"
+        },
+        {
+          "nome": "Portal do FGTS",
+          "url": "https://www.fgts.gov.br"
+        }
+      ],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ],
+        [
+          "Imóveis que aceitam financiamento",
+          "imoveis.html?financiamento=1"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": "2026-11-16",
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "quanto-de-entrada-para-financiar-imovel",
+      "pergunta": "Quanto preciso ter de entrada para financiar um imóvel?",
+      "palavra": "entrada para financiar imóvel",
+      "variantes": [
+        "quanto dar de entrada em um apartamento",
+        "entrada mínima financiamento imobiliário",
+        "financiar imóvel com entrada pequena"
+      ],
+      "titulo": "Quanto preciso ter de entrada para financiar um imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Na maioria dos financiamentos, a entrada fica entre 20% e 30% do valor do imóvel, porque os bancos financiam só uma parte do preço. Em um imóvel de R$ 300 mil, isso representa de R$ 60 mil a R$ 90 mil.",
+        "O percentual muda conforme o banco, a linha de crédito e o sistema de amortização. Em programas habitacionais como o Minha Casa, Minha Vida, a entrada pode ser menor, e o saldo do FGTS pode entrar como parte dela.",
+        "Além da entrada, reserve dinheiro para o ITBI e o cartório. Para chegar ao seu número, simule com o valor do imóvel e a renda da família."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ],
+        [
+          "Imóveis até R$ 350 mil",
+          "venda/imoveis-ate-350-mil.html"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": "2026-11-16",
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "parcela-do-financiamento-e-renda",
+      "pergunta": "Quanto da renda a parcela do financiamento pode comprometer?",
+      "palavra": "parcela do financiamento e renda",
+      "variantes": [
+        "30% da renda financiamento",
+        "quanto posso financiar com minha renda",
+        "renda mínima para financiar imóvel"
+      ],
+      "titulo": "Quanto da renda a parcela do financiamento pode comprometer?",
+      "descricao": "",
+      "resposta": [
+        "Os bancos costumam limitar a parcela a cerca de 30% da renda bruta familiar. Com renda de R$ 8 mil por mês, por exemplo, a primeira parcela aprovada fica perto de R$ 2.400.",
+        "A renda pode ser somada com a do cônjuge ou de outro familiar, o que aumenta o valor financiável. Dívidas que você já tem entram na análise e reduzem esse limite.",
+        "Antes de visitar imóveis, compare os sistemas SAC e Price: no SAC a parcela começa mais alta e diminui com o tempo; na Price ela começa menor e se mantém."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ],
+        [
+          "Imóveis até R$ 350 mil",
+          "venda/imoveis-ate-350-mil.html"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": "2026-11-16",
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "itbi-em-belo-horizonte",
+      "pergunta": "O que é ITBI e quanto custa em Belo Horizonte?",
+      "palavra": "ITBI em Belo Horizonte",
+      "variantes": [
+        "alíquota ITBI BH",
+        "quem paga o ITBI",
+        "imposto na compra de imóvel BH"
+      ],
+      "titulo": "O que é ITBI e quanto custa em Belo Horizonte? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "O ITBI é o imposto municipal cobrado na compra e venda de imóveis. Em Belo Horizonte, a alíquota é de 3%: em uma compra de R$ 400 mil, o imposto fica em R$ 12 mil.",
+        "Em regra, quem paga é o comprador, antes de registrar o imóvel no cartório. O cálculo parte do valor da compra, e a Prefeitura pode avaliar o imóvel antes de emitir a guia. Cada município define a sua alíquota e as suas isenções; em Contagem e nas outras cidades da região metropolitana vale a regra da prefeitura local.",
+        "A Prefeitura de BH prevê isenção para imóveis residenciais de menor valor e desconto na primeira compra de imóvel residencial dentro de um limite de preço. Os limites são reajustados: consulte as condições e emita a guia no portal da Prefeitura antes de assinar. Informação conferida em novembro de 2026."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Prefeitura de Belo Horizonte, ITBI",
+          "url": "https://prefeitura.pbh.gov.br/fazenda/tributos/ITBI"
+        }
+      ],
+      "links": [],
+      "persona": "Camila e Marcos",
+      "publicadoEm": "2026-11-16",
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "documentos-para-comprar-imovel",
+      "pergunta": "Quais documentos conferir antes de comprar um imóvel?",
+      "palavra": "documentos para comprar imóvel",
+      "variantes": [
+        "matrícula atualizada do imóvel",
+        "certidões para compra de imóvel",
+        "como saber se o imóvel está regular"
+      ],
+      "titulo": "Quais documentos conferir antes de comprar um imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Peça a matrícula atualizada do imóvel no cartório de registro: ela mostra quem é o dono e se existe hipoteca, penhora ou outra pendência. Confira também as certidões do vendedor e os comprovantes de IPTU e de condomínio em dia.",
+        "A DGA Imóveis trabalha com regularização e despachante imobiliário e pode cuidar dessa conferência para você."
+      ],
+      "lista": {
+        "titulo": "Lista de conferência",
+        "itens": [
+          "Matrícula atualizada, com certidão de ônus reais",
+          "Certidões negativas do vendedor: cíveis, trabalhistas, fiscais e de protesto",
+          "IPTU quitado e, em apartamentos, declaração de quitação do condomínio",
+          "Habite-se ou certidão de baixa de construção, quando houver obra",
+          "Documentos pessoais e estado civil do vendedor (o cônjuge também assina)"
+        ]
+      },
+      "fontes": [],
+      "links": [
+        [
+          "Serviços de regularização",
+          "servicos.html"
+        ]
+      ],
+      "persona": "Marcos",
+      "publicadoEm": "2026-11-16",
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "o-que-e-area-privativa-garden",
+      "pergunta": "O que é um apartamento com área privativa (garden)?",
+      "palavra": "apartamento com área privativa",
+      "variantes": [
+        "o que é área privativa",
+        "apartamento garden",
+        "diferença entre área privativa e cobertura"
+      ],
+      "titulo": "O que é um apartamento com área privativa (garden)? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "É um apartamento, quase sempre no térreo ou no primeiro andar, com uma área externa de uso exclusivo do morador, como quintal, terraço ou jardim. Em Belo Horizonte, o nome mais usado é \"área privativa\"; em outras cidades, \"garden\".",
+        "Ele junta o espaço ao ar livre de uma casa com a segurança e os serviços do prédio. Costuma agradar famílias com crianças e quem tem animais de estimação.",
+        "Na visita, pergunte quem responde pela manutenção e pela impermeabilização da área externa, se a taxa de condomínio é diferente e se há regras para cobertura e churrasqueira."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Apartamentos com área privativa em BH",
+          "venda/apartamentos-com-area-privativa-em-belo-horizonte.html"
+        ]
+      ],
+      "persona": "Camila e Marcos",
+      "publicadoEm": "2026-11-16",
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "custos-para-comprar-imovel",
+      "pergunta": "Quais são os custos de comprar um imóvel além do preço?",
+      "palavra": "custos para comprar imóvel",
+      "variantes": [
+        "gastos com escritura e registro",
+        "taxas na compra de imóvel",
+        "quanto custa a documentação do imóvel"
+      ],
+      "titulo": "Quais são os custos de comprar um imóvel além do preço? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Além do preço, conte com o ITBI, a escritura e o registro em cartório e, se houver financiamento, as tarifas do banco, como a avaliação do imóvel. Como referência, é comum reservar de 4% a 5% do valor do imóvel para essas despesas.",
+        "O ITBI é municipal: em Belo Horizonte, a alíquota é de 3%. Os valores de cartório seguem a tabela de emolumentos de Minas Gerais e variam conforme o preço. Em compras financiadas, o contrato do banco substitui a escritura pública.",
+        "Inclua também a mudança, pequenos reparos e, em apartamentos, a primeira taxa de condomínio."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "ITBI em Belo Horizonte",
+          "guia/itbi-em-belo-horizonte.html"
+        ],
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "financiar-imovel-usado",
+      "pergunta": "Posso financiar um imóvel usado?",
+      "palavra": "financiar imóvel usado",
+      "variantes": [
+        "financiamento de imóvel usado",
+        "FGTS em imóvel usado",
+        "documentos para financiar imóvel usado"
+      ],
+      "titulo": "Posso financiar um imóvel usado? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Sim. Os bancos financiam imóveis usados, e o saldo do FGTS também pode entrar na compra, desde que você e o imóvel atendam às regras do fundo.",
+        "O banco exige documentação regular: matrícula atualizada e sem pendências, construção averbada (o habite-se registrado na matrícula) e IPTU em dia. Um engenheiro do banco vistoria e avalia o imóvel, e o crédito é calculado sobre o menor valor entre o preço de compra e a avaliação.",
+        "O percentual financiado varia conforme o banco e a linha de crédito, então simule antes de fechar negócio. Nos anúncios da DGA Imóveis, o selo \"Aceita financiamento\" indica os imóveis em que o proprietário aceita essa forma de pagamento."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ],
+        [
+          "Imóveis que aceitam financiamento",
+          "imoveis.html?financiamento=1"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "minha-casa-minha-vida-2026",
+      "pergunta": "Quem pode financiar pelo Minha Casa, Minha Vida em 2026?",
+      "palavra": "Minha Casa Minha Vida 2026",
+      "variantes": [
+        "faixas de renda Minha Casa Minha Vida",
+        "teto do imóvel MCMV 2026",
+        "MCMV Faixa 4"
+      ],
+      "titulo": "Quem pode financiar pelo Minha Casa, Minha Vida em 2026? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Desde abril de 2026, o programa atende famílias com renda bruta de até R$ 13 mil por mês, em quatro faixas: até R$ 3.200 (Faixa 1), até R$ 5 mil (Faixa 2), até R$ 9.600 (Faixa 3) e até R$ 13 mil (Faixa 4).",
+        "O teto do imóvel é de até R$ 275 mil nas faixas 1 e 2 (varia conforme a cidade), R$ 400 mil na Faixa 3 e R$ 600 mil na Faixa 4. Quanto menor a faixa, menores os juros.",
+        "As condições mudam por faixa, cidade e tipo de imóvel (novo ou usado). Antes de escolher, confirme na Caixa ou no seu banco se você e o imóvel se enquadram."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Agência Gov, 24/03/2026",
+          "url": "https://agenciagov.ebc.com.br/noticias/202603/mcmv-tera-aumento-dos-limites-de-faixas-e-de-valor-dos-imoveis"
+        },
+        {
+          "nome": "Caixa Econômica Federal",
+          "url": "https://www.caixa.gov.br"
+        }
+      ],
+      "links": [
+        [
+          "Imóveis até R$ 350 mil",
+          "venda/imoveis-ate-350-mil.html"
+        ],
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "fgts-para-comprar-lote-ou-terreno",
+      "pergunta": "Posso usar o FGTS para comprar um lote ou terreno?",
+      "palavra": "FGTS para comprar terreno",
+      "variantes": [
+        "usar FGTS para comprar lote",
+        "FGTS terreno e construção",
+        "FGTS construção em terreno próprio"
+      ],
+      "titulo": "Posso usar o FGTS para comprar um lote ou terreno? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Para comprar só o lote, não. Pelas regras da Caixa, o FGTS não pode ser usado na compra de terreno sem construção ao mesmo tempo.",
+        "O saldo pode entrar quando a compra do terreno e a construção da casa são contratadas juntas, em uma linha de aquisição de terreno e construção, ou na construção em um terreno que já é seu. Nos dois casos valem as demais regras do fundo: imóvel residencial, urbano e destinado à sua moradia.",
+        "Existe projeto de lei em discussão para liberar o FGTS na compra de lotes; enquanto ele não virar lei, vale a regra atual. Lotes também podem ser comprados à vista ou com crédito sem FGTS. Informação conferida em novembro de 2026."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Caixa, utilização do FGTS na moradia",
+          "url": "https://www.caixa.gov.br/voce/habitacao/paginas/utilizacao-fgts.aspx"
+        }
+      ],
+      "links": [
+        [
+          "Lotes e terrenos na Grande BH",
+          "venda/lotes-e-terrenos-na-grande-bh.html"
+        ],
+        [
+          "FGTS na compra de imóvel",
+          "guia/usar-fgts-para-comprar-imovel.html"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "como-sair-do-aluguel",
+      "pergunta": "Como sair do aluguel e comprar o primeiro imóvel?",
+      "palavra": "como sair do aluguel",
+      "variantes": [
+        "comprar o primeiro imóvel",
+        "passo a passo para comprar casa",
+        "primeiro apartamento financiado"
+      ],
+      "titulo": "Como sair do aluguel e comprar o primeiro imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Comece pelo orçamento: descubra quanto cabe por mês e quanto você tem para a entrada, somando poupança e FGTS. Com esses dois números, uma simulação mostra a faixa de preço que faz sentido procurar.",
+        "Na DGA Imóveis você filtra os imóveis por preço e vê quais aceitam financiamento."
+      ],
+      "lista": {
+        "titulo": "Passo a passo",
+        "ordenada": true,
+        "itens": [
+          "Some a renda da família e calcule cerca de 30% dela: é a parcela que os bancos costumam aprovar",
+          "Junte a entrada (poupança e FGTS) e reserve o dinheiro do ITBI e do cartório",
+          "Simule o financiamento e peça ao banco a pré-aprovação do crédito",
+          "Visite imóveis dentro da faixa e compare rua, espaço e custos fixos",
+          "Confira a documentação do imóvel e do vendedor antes de assinar",
+          "Assine o contrato e registre o imóvel no cartório"
+        ]
+      },
+      "fontes": [],
+      "links": [
+        [
+          "Imóveis até R$ 350 mil",
+          "venda/imoveis-ate-350-mil.html"
+        ],
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "imposto-de-renda-ao-vender-imovel-para-comprar-outro",
+      "pergunta": "Vou vender meu imóvel para comprar outro: pago Imposto de Renda?",
+      "palavra": "imposto de renda na venda de imóvel",
+      "variantes": [
+        "ganho de capital na venda de imóvel",
+        "isenção de 180 dias na venda de imóvel",
+        "vender imóvel para comprar outro"
+      ],
+      "titulo": "Vender imóvel para comprar outro paga Imposto de Renda? | DGA",
+      "descricao": "",
+      "resposta": [
+        "Depende. O Imposto de Renda incide sobre o lucro da venda, chamado ganho de capital, com alíquota a partir de 15%. A lei prevê isenções, e a mais usada por quem troca de imóvel é a do reinvestimento: o ganho fica isento quando o valor da venda de um imóvel residencial é usado na compra de outro imóvel residencial no Brasil em até 180 dias.",
+        "Se só uma parte do valor for reinvestida, a isenção vale apenas para essa parte, e o benefício pode ser usado uma vez a cada cinco anos. Há também isenção na venda do único imóvel por até R$ 440 mil, para quem não vendeu outro imóvel nos cinco anos anteriores.",
+        "Mesmo isenta, a venda precisa ser informada à Receita Federal no programa de ganhos de capital e na declaração anual. As condições têm detalhes: confirme o seu caso com um contador antes de assinar. Informação conferida em novembro de 2026."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Receita Federal",
+          "url": "https://www.gov.br/receitafederal/pt-br"
+        }
+      ],
+      "links": [
+        [
+          "Trocar de imóvel usando o atual",
+          "guia/comprar-imovel-maior-com-o-atual.html"
+        ],
+        [
+          "Anunciar meu imóvel",
+          "anuncie.html"
+        ]
+      ],
+      "persona": "Camila",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "tabela-sac-ou-price",
+      "pergunta": "Tabela SAC ou Price: qual é a diferença?",
+      "palavra": "tabela SAC ou Price",
+      "variantes": [
+        "diferença entre SAC e Price",
+        "qual o melhor sistema de amortização",
+        "parcelas decrescentes financiamento"
+      ],
+      "titulo": "Tabela SAC ou Price: qual é a diferença? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "No SAC, a amortização é constante: as parcelas começam mais altas e diminuem ao longo do contrato. Na Price, as parcelas são iguais do início ao fim, antes da correção, e por isso começam menores.",
+        "No total, o SAC costuma somar menos juros, porque a dívida cai mais rápido. A Price exige menos renda para aprovar o mesmo valor, já que a primeira parcela é menor.",
+        "Use o simulador da DGA Imóveis para comparar os dois sistemas com o valor do imóvel, a entrada e o prazo que você pretende."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ]
+      ],
+      "persona": "Rafael e Marcos",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "avaliacao-do-imovel-pelo-banco",
+      "pergunta": "Como funciona a avaliação do imóvel pelo banco?",
+      "palavra": "avaliação do imóvel pelo banco",
+      "variantes": [
+        "vistoria do banco no financiamento",
+        "laudo de avaliação do imóvel",
+        "avaliação abaixo do preço"
+      ],
+      "titulo": "Como funciona a avaliação do imóvel pelo banco? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "No financiamento, o banco envia um engenheiro ou arquiteto para vistoriar o imóvel e emitir um laudo com o valor de mercado. O crédito é calculado sobre esse valor ou sobre o preço de compra, o que for menor.",
+        "A vistoria confere o estado de conservação, as medidas, a localização e se o que existe no local corresponde ao que está na matrícula. Ampliações não averbadas e problemas de estrutura podem reduzir o valor ou travar o financiamento.",
+        "A tarifa de avaliação é paga pelo comprador e varia conforme o banco. Se o laudo vier abaixo do preço combinado, dá para renegociar com o vendedor, aumentar a entrada ou pedir a revisão do laudo."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ],
+        [
+          "O que é habite-se",
+          "guia/o-que-e-habite-se.html"
+        ]
+      ],
+      "persona": "Rafael e Camila",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "o-que-observar-na-visita-ao-imovel",
+      "pergunta": "O que observar na visita a um imóvel?",
+      "palavra": "o que observar na visita ao imóvel",
+      "variantes": [
+        "checklist visita apartamento",
+        "como avaliar um imóvel antes de comprar",
+        "como saber se a rua é tranquila"
+      ],
+      "titulo": "O que observar na visita a um imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Visite em horários diferentes, incluindo a noite e o fim de semana, para sentir o movimento e o barulho da rua. Dentro do imóvel, procure sinais de infiltração, teste torneiras e descargas e veja a posição do sol nos quartos.",
+        "Anote o código do imóvel e fotografe os pontos de dúvida. Um corretor da DGA Imóveis acompanha a visita e responde sobre documentação e condições."
+      ],
+      "lista": {
+        "titulo": "O que olhar",
+        "itens": [
+          "Rua: barulho, iluminação, movimento e vagas para visitas",
+          "Estrutura: manchas de umidade, trincas, pisos e esquadrias",
+          "Instalações: pressão da água, quadro de energia, tomadas e gás",
+          "Garagem: tamanho da vaga e espaço de manobra",
+          "Condomínio: valor da taxa, regras e obras previstas",
+          "Entorno: mercado, farmácia, escola e ponto de ônibus"
+        ]
+      },
+      "fontes": [],
+      "links": [],
+      "persona": "Rafael e Camila",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "divida-de-condominio-na-compra",
+      "pergunta": "Dívida de condomínio fica para quem compra o apartamento?",
+      "palavra": "dívida de condomínio na compra de imóvel",
+      "variantes": [
+        "comprar apartamento com dívida de condomínio",
+        "quem paga condomínio atrasado",
+        "certidão de quitação de condomínio"
+      ],
+      "titulo": "Dívida de condomínio fica para quem compra o apartamento? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Sim. A dívida de condomínio acompanha o imóvel: pelo Código Civil, quem compra responde pelos débitos do vendedor com o condomínio, incluindo multas e juros. O IPTU atrasado também fica vinculado ao imóvel.",
+        "Por isso, antes de assinar, peça a declaração de quitação emitida pelo síndico ou pela administradora e a certidão negativa de débitos de IPTU na prefeitura. Se houver dívida, ela pode ser quitada pelo vendedor antes da escritura ou descontada do preço, com tudo registrado no contrato.",
+        "Pergunte também se há obras ou taxas extras aprovadas em assembleia: as parcelas que vencerem depois da compra passam a ser suas."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Código Civil (Lei 10.406/2002)",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+        }
+      ],
+      "links": [
+        [
+          "Documentos para conferir antes de comprar",
+          "guia/documentos-para-comprar-imovel.html"
+        ]
+      ],
+      "persona": "Camila e Marcos",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "comprar-imovel-maior-com-o-atual",
+      "pergunta": "Como comprar um imóvel maior usando o atual como parte do pagamento?",
+      "palavra": "trocar de imóvel usando o atual como entrada",
+      "variantes": [
+        "permuta de imóveis",
+        "vender apartamento para comprar outro",
+        "imóvel como parte do pagamento"
+      ],
+      "titulo": "Como comprar um imóvel maior usando o atual no pagamento | DGA",
+      "descricao": "",
+      "resposta": [
+        "Há dois caminhos: vender o imóvel atual e usar o dinheiro como entrada, ou propor uma permuta, em que o seu imóvel entra como parte do pagamento do novo. Nos dois casos, o primeiro passo é uma avaliação realista do imóvel que você tem hoje.",
+        "Se for vender primeiro, combine os prazos em contrato para não ficar sem moradia entre uma operação e outra. Na permuta, a diferença de valor pode ser paga com recursos próprios ou com financiamento.",
+        "Na DGA Imóveis, o selo \"Estuda permuta\" indica proprietários abertos a essa negociação. A equipe também avalia e anuncia o seu imóvel atual."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Anunciar meu imóvel",
+          "anuncie.html"
+        ]
+      ],
+      "persona": "Camila",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "quanto-tempo-demora-o-financiamento",
+      "pergunta": "Quanto tempo demora um financiamento imobiliário?",
+      "palavra": "quanto tempo demora o financiamento imobiliário",
+      "variantes": [
+        "prazo para aprovar financiamento de imóvel",
+        "etapas do financiamento imobiliário",
+        "quando o vendedor recebe no financiamento"
+      ],
+      "titulo": "Quanto tempo demora um financiamento imobiliário? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Da entrega dos documentos à liberação do dinheiro para o vendedor, o processo costuma levar de 30 a 60 dias. O prazo varia conforme o banco, a documentação e o cartório.",
+        "O que mais atrasa é documento pendente: certidão vencida, construção não averbada ou dados divergentes na matrícula. Separar a documentação antes de fazer a proposta encurta o prazo."
+      ],
+      "lista": {
+        "titulo": "Etapas",
+        "ordenada": true,
+        "itens": [
+          "Análise de crédito do comprador",
+          "Vistoria e avaliação do imóvel",
+          "Análise dos documentos do imóvel e do vendedor",
+          "Assinatura do contrato com o banco",
+          "Pagamento do ITBI e registro do contrato no cartório de imóveis",
+          "Liberação do valor ao vendedor, depois do registro"
+        ]
+      },
+      "fontes": [],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ],
+        [
+          "Avaliação do imóvel pelo banco",
+          "guia/avaliacao-do-imovel-pelo-banco.html"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "diferenca-entre-escritura-e-registro",
+      "pergunta": "Qual é a diferença entre escritura e registro do imóvel?",
+      "palavra": "diferença entre escritura e registro",
+      "variantes": [
+        "escritura ou registro",
+        "registro de imóvel no cartório",
+        "matrícula do imóvel"
+      ],
+      "titulo": "Qual é a diferença entre escritura e registro do imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "A escritura é o documento, feito em cartório de notas, que formaliza a compra e venda. O registro é a anotação dessa compra na matrícula, no cartório de registro de imóveis. É o registro que transfere a propriedade para o seu nome.",
+        "Sem o registro, quem aparece como dono na matrícula continua sendo o vendedor, mesmo com a escritura assinada. Em compras financiadas, o contrato do banco tem força de escritura pública e também precisa ser registrado.",
+        "Depois do registro, guarde uma cópia atualizada da matrícula: é ela que comprova a propriedade."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Dicionário imobiliário",
+          "dicionario.html"
+        ]
+      ],
+      "persona": "Marcos",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "sinal-na-compra-de-imovel",
+      "pergunta": "O que é o sinal (arras) na compra de um imóvel?",
+      "palavra": "sinal na compra de imóvel",
+      "variantes": [
+        "arras na compra de imóvel",
+        "desistir da compra de imóvel sinal",
+        "quanto dar de sinal no imóvel"
+      ],
+      "titulo": "O que é o sinal (arras) na compra de um imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "O sinal, ou arras, é o valor pago na assinatura do contrato para confirmar o negócio. Ele entra como parte do preço e mostra que comprador e vendedor estão comprometidos.",
+        "Pelo Código Civil, em regra, se o comprador desistir, perde o sinal; se o vendedor desistir, devolve o sinal e paga mais o equivalente. O contrato pode prever outras condições, como o direito de arrependimento, então leia essa cláusula com atenção.",
+        "Antes de pagar, confira a matrícula do imóvel e os documentos do vendedor e combine por escrito o que acontece se o financiamento não for aprovado. Pague por transferência identificada e guarde o comprovante."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Código Civil (Lei 10.406/2002)",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+        }
+      ],
+      "links": [
+        [
+          "Documentos para conferir antes de comprar",
+          "guia/documentos-para-comprar-imovel.html"
+        ]
+      ],
+      "persona": "Rafael e Camila",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "o-que-e-habite-se",
+      "pergunta": "O que é habite-se e por que ele importa na compra?",
+      "palavra": "o que é habite-se",
+      "variantes": [
+        "certidão de baixa de construção BH",
+        "imóvel sem habite-se",
+        "averbação da construção"
+      ],
+      "titulo": "O que é habite-se e por que ele importa na compra? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "O habite-se é o documento da prefeitura que atesta que a construção foi concluída conforme o projeto aprovado e pode ser ocupada. Em Belo Horizonte, ele é emitido como certidão de baixa de construção.",
+        "Sem ele, a construção pode não estar averbada na matrícula, o que costuma impedir o financiamento bancário e dificultar a venda no futuro.",
+        "Ao comprar uma casa ou um imóvel reformado, confira se a área construída da matrícula corresponde à área real. A DGA Imóveis trabalha com regularização e orienta nos casos pendentes."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Prefeitura de Belo Horizonte",
+          "url": "https://prefeitura.pbh.gov.br"
+        }
+      ],
+      "links": [
+        [
+          "Serviços de regularização",
+          "servicos.html"
+        ]
+      ],
+      "persona": "Marcos",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "matricula-do-imovel",
+      "pergunta": "O que é a matrícula do imóvel e como consultar?",
+      "palavra": "matrícula do imóvel",
+      "variantes": [
+        "certidão de matrícula atualizada",
+        "como consultar matrícula de imóvel",
+        "certidão de ônus reais"
+      ],
+      "titulo": "O que é a matrícula do imóvel e como consultar? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "A matrícula é o registro oficial do imóvel no cartório de registro de imóveis. Ela reúne o histórico completo: quem é o dono, as medidas, as construções averbadas e as pendências, como hipoteca, penhora ou alienação fiduciária.",
+        "Qualquer pessoa pode pedir a certidão de matrícula atualizada, no cartório da região do imóvel ou pela internet, na central eletrônica dos cartórios de registro de imóveis. Basta ter o número da matrícula ou o endereço. A certidão é paga e, para fechar negócio, costuma ser aceita por 30 dias.",
+        "Antes de comprar, confira se o vendedor é quem aparece como proprietário, se a área construída corresponde à realidade e se não há ônus registrados. A DGA Imóveis trabalha com regularização e pode fazer essa conferência."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Documentos para conferir antes de comprar",
+          "guia/documentos-para-comprar-imovel.html"
+        ],
+        [
+          "Serviços de regularização",
+          "servicos.html"
+        ]
+      ],
+      "persona": "Marcos",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "como-escolher-imobiliaria",
+      "pergunta": "Como escolher uma imobiliária ou um corretor de confiança?",
+      "palavra": "como escolher imobiliária",
+      "variantes": [
+        "consultar CRECI do corretor",
+        "imobiliária confiável em BH",
+        "corretor de imóveis de confiança"
+      ],
+      "titulo": "Como escolher uma imobiliária ou um corretor de confiança? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Confira o registro no CRECI: todo corretor e toda imobiliária precisam ter inscrição ativa no Conselho Regional de Corretores de Imóveis, e a consulta é pública no site do conselho do estado.",
+        "Observe também se o anúncio traz informações completas, como preço, taxas, localização e fotos reais, se existe contrato de intermediação e se as respostas sobre documentação são claras.",
+        "A DGA Imóveis atua há 15 anos em Minas Gerais, sob o CRECI 19.116, com loja na Rua Nicanor Carvalho, 350, no Álvaro Camargos, em Belo Horizonte."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "CRECI-MG",
+          "url": "https://www.crecimg.gov.br"
+        }
+      ],
+      "links": [
+        [
+          "Quem somos",
+          "quem-somos.html"
+        ]
+      ],
+      "persona": "Marcos",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "somar-renda-para-financiar",
+      "pergunta": "Posso somar a minha renda com a de outra pessoa para financiar?",
+      "palavra": "somar renda para financiar imóvel",
+      "variantes": [
+        "composição de renda no financiamento",
+        "financiar imóvel com outra pessoa",
+        "financiamento com renda do casal"
+      ],
+      "titulo": "Posso somar a minha renda com a de outra pessoa para financiar? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Sim. Os bancos permitem compor a renda com cônjuge ou companheiro e, conforme a instituição, com pais, filhos, irmãos ou outras pessoas. Com as rendas somadas, o valor de crédito aprovado aumenta.",
+        "Quem entra na composição assina o contrato e responde pela dívida; em geral, também entra como comprador do imóvel. As dívidas e o histórico de crédito de cada pessoa fazem parte da análise.",
+        "Atenção ao FGTS: para usar o saldo, cada participante precisa atender às regras do fundo. Combinem por escrito como ficam as parcelas e a parte de cada um se alguém quiser sair do negócio."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ],
+        [
+          "Parcela e renda",
+          "guia/parcela-do-financiamento-e-renda.html"
+        ]
+      ],
+      "persona": "Rafael",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "comprar-agora-ou-esperar-os-juros",
+      "pergunta": "Comprar imóvel agora ou esperar os juros caírem?",
+      "palavra": "comprar imóvel agora ou esperar",
+      "variantes": [
+        "juros do financiamento imobiliário",
+        "portabilidade de crédito imobiliário",
+        "melhor momento para comprar imóvel"
+      ],
+      "titulo": "Comprar imóvel agora ou esperar os juros caírem? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Não há como prever os juros, então a decisão depende mais da sua situação do que do mercado: estabilidade da renda, tamanho da entrada, urgência da mudança e quanto você paga hoje de aluguel.",
+        "Dois pontos ajudam a comparar. Enquanto você espera, o preço dos imóveis e o aluguel também podem subir. E quem financia agora pode pedir a portabilidade do crédito para outro banco se as taxas caírem.",
+        "Faça as contas nos dois cenários com o simulador e converse com o seu banco. Este texto é informativo e não substitui orientação financeira individual."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Simular financiamento",
+          "financiamento.html"
+        ]
+      ],
+      "persona": "Marcos",
+      "publicadoEm": null,
+      "atualizadoEm": "2026-11-16"
+    },
+    {
+      "slug": "casa-ou-apartamento",
+      "pergunta": "Casa ou apartamento: o que pesa na decisão?",
+      "palavra": "casa ou apartamento",
+      "variantes": [
+        "comprar casa ou apartamento",
+        "vantagens de morar em casa",
+        "apartamento com área privativa ou casa"
+      ],
+      "titulo": "Casa ou apartamento: o que pesa na decisão? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "A casa costuma oferecer mais espaço, quintal e liberdade para reformar, sem taxa de condomínio. O apartamento reúne controle de acesso, portaria e áreas comuns, com a manutenção dividida entre os moradores.",
+        "Quem quer quintal com a segurança de um prédio pode olhar os apartamentos com área privativa. Na DGA Imóveis você filtra por tipo de imóvel e salva as opções nos favoritos para comparar."
+      ],
+      "lista": {
+        "titulo": "Compare antes de escolher",
+        "itens": [
+          "Custo mensal: condomínio no apartamento; manutenção de telhado, muro e portão na casa",
+          "Segurança: controle de acesso do prédio ou as condições da rua e da vizinhança",
+          "Espaço externo: quintal na casa; varanda ou área privativa no apartamento",
+          "Rotina: distância até trabalho, escola, comércio e ponto de ônibus",
+          "Futuro: possibilidade de ampliar a casa e facilidade de revender"
+        ]
+      },
+      "fontes": [],
+      "links": [
+        [
+          "Casas à venda em BH",
+          "venda/casas-em-belo-horizonte.html"
+        ],
+        [
+          "Apartamentos à venda em BH",
+          "venda/apartamentos-em-belo-horizonte.html"
+        ],
+        [
+          "O que é área privativa",
+          "guia/o-que-e-area-privativa-garden.html"
+        ]
+      ],
+      "persona": "Rafael e Camila",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "o-que-e-alienacao-fiduciaria",
+      "pergunta": "O que é alienação fiduciária no financiamento de imóvel?",
+      "palavra": "alienação fiduciária de imóvel",
+      "variantes": [
+        "o que é alienação fiduciária",
+        "imóvel alienado ao banco",
+        "baixa da alienação fiduciária"
+      ],
+      "titulo": "O que é alienação fiduciária no financiamento de imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "É a garantia usada na maioria dos financiamentos imobiliários no Brasil. Você fica com a posse e o uso do imóvel, e o banco fica com a propriedade em garantia até a dívida ser quitada.",
+        "Quitado o financiamento, o banco emite o termo de quitação, e você registra o cancelamento da alienação na matrícula. A partir daí, o imóvel fica livre no seu nome.",
+        "Se as parcelas atrasarem e a dívida não for regularizada no prazo da notificação, a lei permite que o banco retome o imóvel e o leve a leilão, sem processo judicial. Por isso vale escolher uma parcela com folga no orçamento."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Lei 9.514/1997",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm"
+        }
+      ],
+      "links": [
+        [
+          "Parcela e renda",
+          "guia/parcela-do-financiamento-e-renda.html"
+        ],
+        [
+          "Dicionário imobiliário",
+          "dicionario.html"
+        ]
+      ],
+      "persona": "Rafael e Marcos",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "iptu-na-compra-do-imovel",
+      "pergunta": "Quem paga o IPTU na compra de um imóvel?",
+      "palavra": "IPTU na compra de imóvel",
+      "variantes": [
+        "quem paga o IPTU na venda do imóvel",
+        "IPTU atrasado na compra",
+        "certidão negativa de IPTU"
+      ],
+      "titulo": "Quem paga o IPTU na compra de um imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "O IPTU do ano costuma ser dividido: o vendedor paga até a entrega das chaves ou a escritura, e o comprador assume dali em diante. Essa divisão não é automática; ela precisa estar escrita no contrato.",
+        "O IPTU atrasado acompanha o imóvel. Se houver dívida de anos anteriores e ela não for quitada na venda, a prefeitura pode cobrar do novo dono. Por isso, peça a certidão negativa de débitos do imóvel antes de assinar.",
+        "Em Belo Horizonte, a certidão e as guias são emitidas no portal da Prefeitura. Ao ver um anúncio, pergunte ao corretor se o valor de IPTU informado é anual ou mensal."
+      ],
+      "lista": null,
+      "fontes": [
+        {
+          "nome": "Prefeitura de Belo Horizonte",
+          "url": "https://prefeitura.pbh.gov.br"
+        }
+      ],
+      "links": [
+        [
+          "Custos de comprar um imóvel",
+          "guia/custos-para-comprar-imovel.html"
+        ],
+        [
+          "ITBI em Belo Horizonte",
+          "guia/itbi-em-belo-horizonte.html"
+        ]
+      ],
+      "persona": "Rafael e Camila",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "como-saber-se-o-preco-do-imovel-esta-justo",
+      "pergunta": "Como saber se o preço de um imóvel está justo?",
+      "palavra": "preço justo de imóvel",
+      "variantes": [
+        "como avaliar o preço de um imóvel",
+        "preço do metro quadrado no bairro",
+        "como negociar preço de imóvel"
+      ],
+      "titulo": "Como saber se o preço de um imóvel está justo? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "Compare o preço por metro quadrado com o de imóveis parecidos no mesmo bairro: mesmo tipo, idade, estado de conservação e número de vagas. A diferença entre anúncios semelhantes mostra a margem de negociação.",
+        "Considere também o que não aparece na foto: documentação regular, valor do condomínio e do IPTU, posição do sol, barulho da rua e necessidade de reforma. Um imóvel mais barato pode sair caro se precisar de obra ou de regularização.",
+        "No financiamento, a avaliação do banco serve de segunda opinião. Um corretor que conhece a região também sabe por quanto imóveis parecidos foram vendidos de fato, o que é diferente do preço anunciado."
+      ],
+      "lista": null,
+      "fontes": [],
+      "links": [
+        [
+          "Avaliação do imóvel pelo banco",
+          "guia/avaliacao-do-imovel-pelo-banco.html"
+        ],
+        [
+          "O que observar na visita",
+          "guia/o-que-observar-na-visita-ao-imovel.html"
+        ]
+      ],
+      "persona": "Camila",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    },
+    {
+      "slug": "garantias-para-alugar-imovel",
+      "pergunta": "Quais garantias posso usar para alugar um imóvel?",
+      "palavra": "garantias para alugar imóvel",
+      "variantes": [
+        "alugar sem fiador",
+        "caução de aluguel",
+        "seguro-fiança para aluguel"
+      ],
+      "titulo": "Quais garantias posso usar para alugar um imóvel? | DGA Imóveis",
+      "descricao": "",
+      "resposta": [
+        "A Lei do Inquilinato prevê quatro garantias: caução, fiador, seguro-fiança e cessão de quotas de fundo de investimento. O contrato só pode exigir uma delas.",
+        "No mercado, o título de capitalização também é usado como forma de caução. A modalidade aceita depende do proprietário e da imobiliária: pergunte à DGA Imóveis pelo WhatsApp quais garantias valem para o imóvel que você quer alugar."
+      ],
+      "lista": {
+        "titulo": "Como funciona cada uma",
+        "itens": [
+          "Caução em dinheiro: depósito de até três meses de aluguel, devolvido ao fim do contrato",
+          "Fiador: uma pessoa que responde pela dívida se o inquilino não pagar",
+          "Seguro-fiança: apólice contratada pelo inquilino em uma seguradora",
+          "Quotas de fundo de investimento: ficam cedidas ao proprietário como garantia"
+        ]
+      },
+      "fontes": [
+        {
+          "nome": "Lei do Inquilinato (Lei 8.245/1991)",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm"
+        }
+      ],
+      "links": [
+        [
+          "Imóveis para alugar",
+          "imoveis.html?transacao=locacao"
+        ]
+      ],
+      "persona": "",
+      "publicadoEm": "",
+      "atualizadoEm": ""
+    }
+  ]
+}
