@@ -68,7 +68,7 @@
   function card(im, o) {
     o = o || {};
     var r = o.root || '';
-    var url = r + im.url;
+    var url = r + (im.href || im.url);
     var fotos = (im.fotos || []).slice(0, o.maxFotos || 12);
     var p = precoInfo(im, o.transacao);
     var sp = specs(im);

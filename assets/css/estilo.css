@@ -854,3 +854,46 @@ a.cdado:hover { border-color: var(--cobalto); }
   .caixa-preco { box-shadow: none; }
   .bloco { break-inside: avoid; padding-block: 14px; }
 }
+
+/* ---------- SEO/GEO: resumo, perguntas frequentes, buscas e guia do comprador ---------- */
+.h1__local { display: block; margin-top: .35em; font-size: .5em; font-weight: 500; letter-spacing: 0; line-height: 1.3; color: var(--suave); }
+.resumo { padding: 14px 16px; border-left: 3px solid var(--ipe); border-radius: 0 var(--raio-s) var(--raio-s) 0; background: var(--pedra-50); color: var(--tinta); }
+.atualizado { margin-top: 14px; color: var(--suave); font-size: .875rem; }
+.faq { display: grid; gap: 0; }
+.faq__item { padding: 16px 0; border-top: 1px solid var(--linha); }
+.faq__item:first-child { border-top: 0; padding-top: 4px; }
+.faq__item h3, .faq__item h2 { margin: 0 0 6px; font-size: 1.0625rem; line-height: 1.35; }
+.faq__item h2 a { color: var(--tinta); text-decoration: none; }
+.faq__item h2 a:hover { color: var(--cobalto); text-decoration: underline; }
+.faq__item p { margin: 0; color: var(--texto); }
+.faq--guia .faq__item { padding: 22px 0; }
+.faq--guia .faq__item h2 { font-size: 1.25rem; }
+.faq--guia .link-seta { display: inline-flex; margin-top: 10px; }
+.buscas-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.buscas-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--linha); border-radius: 999px; background: var(--branco); color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.buscas-links a:hover { border-color: var(--cobalto); color: var(--cobalto); }
+.buscas-links small { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--cobalto-50); color: var(--cobalto-900); font-size: .75rem; font-weight: 700; text-align: center; }
+.buscas-tit { margin: 32px 0 14px; font-size: 1.125rem; }
+.guia-home { margin-top: 28px; padding: 22px 24px; border-radius: var(--raio-l); background: var(--pedra-50); }
+.guia-home h3 { margin: 0 0 10px; font-size: 1.125rem; }
+.guia-home ul, .guia-lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guia-home a, .guia-lista a { color: var(--cobalto); font-weight: 600; }
+.busca h2 { margin: 40px 0 16px; font-size: 1.375rem; }
+.busca__intro { max-width: 78ch; margin-bottom: 24px; }
+.busca__intro p { margin: 0 0 10px; }
+.busca .cta-linha { margin-top: 40px; }
+.tab-rolagem { overflow-x: auto; border: 1px solid var(--linha); border-radius: var(--raio); }
+.tab-busca { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9375rem; }
+.tab-busca th, .tab-busca td { padding: 12px 14px; border-top: 1px solid var(--linha); text-align: left; vertical-align: top; }
+.tab-busca thead th { border-top: 0; background: var(--pedra-50); color: var(--suave); font-size: .8125rem; font-weight: 600; }
+.tab-busca tbody th { font-weight: 600; }
+.tab-busca td:last-child { font-weight: 700; white-space: nowrap; }
+.guia { font-size: 1.0625rem; line-height: 1.7; }
+.guia p { max-width: 70ch; }
+.guia__resposta { padding: 18px 20px; border-left: 3px solid var(--ipe); border-radius: 0 var(--raio-s) var(--raio-s) 0; background: var(--pedra-50); color: var(--tinta); font-size: 1.125rem; }
+.guia h2 { margin: 28px 0 10px; font-size: 1.25rem; }
+.guia__lista { margin: 0 0 16px; padding-left: 1.3em; }
+.guia__lista li { margin-bottom: 6px; }
+.guia__fontes { color: var(--suave); font-size: .9375rem; }
+.guia__acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.guia-outras { margin: 44px 0 14px; font-size: 1.25rem; }

@@ -31,6 +31,11 @@ Redirect 301 /client-area/register /favoritos.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^admin/imovel/(mini|original)/([A-Za-z0-9._-]+\.(jpe?g|png|webp))$ foto.php?d=$1&f=$2 [L,QSA,NC]
 
+# Endereço oficial sem .html (imóveis, buscas e guia): quem chega pelo .html é levado para ele
+RewriteCond %{THE_REQUEST} \s/+((?:[0-9]+/imoveis|venda|aluguel|guia)/[^\s?]+)\.html[\s?] [NC]
+RewriteCond %{REQUEST_URI} !/index\.html$
+RewriteRule ^ /%1 [R=301,L]
+
 # Páginas dos imóveis sem a extensão .html (mesmo endereço do site antigo)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
