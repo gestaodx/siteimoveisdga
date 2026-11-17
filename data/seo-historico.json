@@ -1,0 +1,54 @@
+[
+  {
+    "data": "2026-11-17",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/custos-para-comprar-imovel",
+        "palavrasChave": [
+          "custos para comprar imóvel",
+          "gastos com escritura e registro",
+          "taxas na compra de imóvel",
+          "quanto custa a documentação do imóvel"
+        ],
+        "titulo": "Quais são os custos de comprar um imóvel além do preço? | DGA",
+        "descricao": "Além do preço, conte com o ITBI, a escritura e o registro em cartório e, se houver financiamento, as tarifas do banco, como a avaliação do imóvel. Como…",
+        "persona": "Rafael"
+      },
+      {
+        "tipo": "busca",
+        "endereco": "https://dgaimoveis.com/venda/imoveis-4-quartos-em-belo-horizonte",
+        "palavrasChave": [
+          "casa 4 quartos à venda em Belo Horizonte",
+          "casa 4 quartos BH",
+          "cobertura 4 quartos BH",
+          "imóvel 4 quartos Belo Horizonte"
+        ],
+        "titulo": "Casas e coberturas de 4 quartos em BH | DGA Imóveis",
+        "descricao": "Casas e coberturas de 4 quartos em Belo Horizonte: 3 opções na DGA Imóveis, de R$ 580.000 a R$ 800.000. Veja fotos e agende a visita.",
+        "imoveis": 3
+      },
+      {
+        "tipo": "busca",
+        "endereco": "https://dgaimoveis.com/venda/imoveis-na-regiao-noroeste-de-belo-horizonte",
+        "palavrasChave": [
+          "imóveis à venda na região Noroeste de BH",
+          "casa região Noroeste BH",
+          "apartamento Padre Eustáquio",
+          "imóveis Álvaro Camargos"
+        ],
+        "titulo": "Imóveis à venda na região Noroeste de BH | DGA Imóveis",
+        "descricao": "Imóveis à venda na região Noroeste de Belo Horizonte: 4 opções na DGA Imóveis, de R$ 520.000 a R$ 830.000. Veja fotos e agende a visita.",
+        "imoveis": 4
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 23,
+      "buscasProntas": 7,
+      "buscasAguardandoImoveis": 23,
+      "guiaPublicado": 7,
+      "buscasPublicadas": 12,
+      "imoveis": 10
+    }
+  }
+]

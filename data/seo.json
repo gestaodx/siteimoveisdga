@@ -1,7 +1,7 @@
 {
   "nota": "Banco de SEO/GEO do site. \"publicadoEm\" vazio = na fila; o ferramentas/seo_diario.js libera um pouco por dia: respostas do guia na ordem da fila e páginas de busca só quando há imóveis suficientes (\"minimo\"), até o limite de \"limiteBuscasPorImovel\" páginas por imóvel cadastrado. Regras em ferramentas/SEO-DIARIO.md.",
   "inicio": "2026-11-16",
-  "ultimaExecucao": "2026-11-16",
+  "ultimaExecucao": "2026-11-17",
   "porDia": {
     "paginas": 2,
     "guia": 1
@@ -347,7 +347,7 @@
       },
       "minimo": 3,
       "persona": "",
-      "publicadoEm": null
+      "publicadoEm": "2026-11-17"
     },
     {
       "slug": "apartamentos-3-quartos-em-bh-e-contagem",
@@ -402,7 +402,7 @@
       },
       "minimo": 2,
       "persona": "",
-      "publicadoEm": null
+      "publicadoEm": "2026-11-17"
     },
     {
       "slug": "imoveis-que-aceitam-financiamento",
@@ -1312,8 +1312,8 @@
         ]
       ],
       "persona": "Rafael",
-      "publicadoEm": null,
-      "atualizadoEm": "2026-11-16"
+      "publicadoEm": "2026-11-17",
+      "atualizadoEm": "2026-11-17"
     },
     {
       "slug": "financiar-imovel-usado",
