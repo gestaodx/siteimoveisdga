@@ -16,21 +16,33 @@ no Gemini e no ChatGPT, e a pessoa chegar ao WhatsApp da DGA.
   OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot e outros), `llms.txt` e a chave do IndexNow.
 - **IndexNow**: o `seo-ping.php` roda na Hostinger a cada hora e avisa o Bing quando uma página entra ou muda.
 
-## Rotina diária (leve, sem escrever conteúdo)
+## Rotina diária automática (sem IA)
 
-```
-ferramentas/rotina_diaria.sh
-```
+Roda sozinha todo dia às 06:17 (Brasília) pelo GitHub Actions (`.github/workflows/seo-diario.yml`).
+Para rodar na hora: no GitHub, aba **Actions** → **SEO diário** → **Run workflow**. À mão, numa cópia do
+repositório: `ferramentas/rotina_diaria.sh`.
 
-O script libera os itens do dia que já estão escritos na fila, confere o site e publica:
+1. `seo_diario.js` libera 1 resposta do guia e até 2 páginas de busca que tenham imóveis, e grava o que
+   entrou no ar em `data/seo-historico.json`.
+2. `seo_ideias.js` monta a **lista do dia**: 12 palavras-chave novas, cada uma com título (até 66
+   caracteres) e descrição (até 155), estoque correspondente, persona, prioridade e onde usar.
+   Combina o banco fixo `data/seo-banco.json` (23 cidades da Grande BH, 70 bairros de BH e Contagem, tipos,
+   características e faixas de preço das personas, temas do guia) com o estoque do dia. Não repete
+   palavras dos dias anteriores (`data/seo-ideias.json`) nem as que já têm página no site.
+   - `seo/ULTIMO.md`: a lista de hoje (no GitHub e no resumo de cada execução em Actions).
+   - `seo/diario/AAAA-MM-DD.md`: a lista de cada dia.
+   - `seo/palavras-chave.csv`: todas as listas, para abrir no Excel ou no Google Planilhas.
+3. Gera o site e roda `testes/auditar.py`. Com erro, nada é publicado e a execução fica vermelha em Actions.
+4. `publicar.sh` envia para o GitHub; a Hostinger publica sozinha em cerca de 1 minuto. O `seo-ping.php`
+   avisa o Bing (IndexNow) na hora seguinte.
 
-1. `seo_diario.js` libera 1 resposta do guia e até 2 páginas de busca que tenham imóveis, e grava a lista
-   do dia (palavras-chave, títulos e descrições) em `data/seo-historico.json`.
-2. Gera o site e roda `testes/auditar.py`. Com erro, nada é publicado.
-3. `publicar.sh` envia para o GitHub; a Hostinger publica sozinha em cerca de 1 minuto.
+Rodar duas vezes no mesmo dia não libera nada de novo. O `publicar.sh` sempre traz antes o que já está no
+GitHub, então publicar à mão e a rotina automática não brigam.
 
-Depois de publicar, limpar o cache da Hostinger (`hosting_cache_clear`, domínio `dgaimoveis.com`).
-Rodar duas vezes no mesmo dia não libera nada de novo.
+Como usar a lista do dia: prioridade **alta** tem imóvel no estoque (usar no texto do anúncio, nas
+legendas das fotos, nos portais e em posts no Perfil da Empresa no Google); "pode virar página de busca"
+indica combinação com 2 ou mais imóveis ainda sem página; prioridade **baixa** sem estoque é pista de
+captação. Os temas do guia precisam de fatos conferidos em fonte oficial antes de virar resposta.
 
 ## Reabastecimento (só quando o script mostrar `REABASTECER=sim`)
 
