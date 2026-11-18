@@ -35,6 +35,8 @@ foreach (glob("$PASTA/bloqueados/*.json") ?: [] as $x) {
 }
 echo 'Bloqueios ativos: ' . count($ativos) . "\n";
 foreach ($ativos as $a) echo "  $a\n";
+if (is_file("$PASTA/liberacao.txt")) echo 'Link do dono para liberar o próprio acesso: https://dgaimoveis.com/?liberar=' . trim((string) file_get_contents("$PASTA/liberacao.txt")) . "\n";
+if (is_file("$PASTA/liberados.txt")) echo 'Sempre liberados: ' . implode(', ', array_filter(array_map(function ($l) { return trim(preg_replace('/#.*$/', '', $l)); }, file("$PASTA/liberados.txt") ?: []))) . "\n";
 
 if (is_file("$PASTA/registro.csv")) {
   $reg = array_slice(file("$PASTA/registro.csv", FILE_IGNORE_NEW_LINES) ?: [], -10);

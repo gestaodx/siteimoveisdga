@@ -279,7 +279,7 @@
   "estado": "Minas Gerais",
   "logoModo": "texto",
   "seguranca": {
-    "modo": "observar",
+    "modo": "bloquear",
     "proxies": []
   }
 }

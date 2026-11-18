@@ -15,8 +15,11 @@
  * buscadores, não bloqueia. IPs internos e os da lista de liberados também nunca são bloqueados.
  *
  * Os registros ficam FORA da pasta publicada (../seguranca-dga/), não podem ser baixados pela internet e
- * duram 7 dias. Para liberar um IP antes do prazo: apagar o arquivo dele em seguranca-dga/bloqueados/
- * (o nome do arquivo está no registro.csv) ou incluir o IP em seguranca-dga/liberados.txt (um por linha).
+ * duram 7 dias. Para liberar um IP antes do prazo:
+ *   - o dono abre https://dgaimoveis.com/?liberar=CÓDIGO no aparelho bloqueado (o código aparece no relatório
+ *     do agendador da Hostinger); o IP ou a rede passa a ficar sempre liberado;
+ *   - ou apaga o arquivo do IP em seguranca-dga/bloqueados/ (o nome está no registro.csv);
+ *   - ou inclui o IP ou a faixa em seguranca-dga/liberados.txt (um por linha).
  */
 declare(strict_types=1);
 
@@ -73,6 +76,13 @@ function ip_cliente(): string {
   $real = (string) ($_SERVER['HTTP_X_REAL_IP'] ?? '');
   return filter_var($real, FILTER_VALIDATE_IP) ? $real : $ip;
 }
+// endereço que fica marcado: o próprio IP (IPv4) ou a rede /64 (IPv6), porque no IPv6 o aparelho troca
+// de endereço todo dia dentro da mesma rede e o bloqueio precisa valer os 7 dias
+function alvo_bloqueio(string $ip): string {
+  if (strpos($ip, ':') === false) return $ip;
+  $b = @inet_pton($ip);
+  return $b === false ? $ip : inet_ntop(substr($b, 0, 8) . str_repeat(chr(0), 8)) . '/64';
+}
 function ip_publico(string $ip): bool {
   return (bool) filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
 }
@@ -81,7 +91,7 @@ function ip_publico(string $ip): bool {
 const PLATAFORMAS = '#googlebot|google-inspectiontool|googleother|google-extended|google-cloudvertexbot|storebot-google|adsbot-google|mediapartners-google|apis-google|feedfetcher-google|google-read-aloud|google-safety|googleproducer|google-site-verification|google favicon|chrome-lighthouse|gsa-crawler'
   . '|bingbot|bingpreview|msnbot|adidxbot|microsoftpreview|applebot|duckduckbot|duckassistbot|yandex|baiduspider|petalbot|sogou|seznambot|naver|yeti/'
   . '|oai-searchbot|chatgpt-user|gptbot|perplexitybot|perplexity-user|claudebot|claude-user|claude-searchbot|anthropic-ai|ccbot|amazonbot|meta-externalagent|meta-externalfetcher|mistralai-user|cohere-ai|youbot'
-  . '|facebookexternalhit|facebot|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|skypeuripreview|iframely|embedly|redditbot|viber|snapchat|tumblr|mastodon#i';
+  . '|hostingerselfie|facebookexternalhit|facebot|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|skypeuripreview|iframely|embedly|redditbot|viber|snapchat|tumblr|mastodon#i';
 
 function identidade(string $ua): string {
   if ($ua === '') return 'sem-identificacao';
@@ -138,7 +148,8 @@ if (is_dir($PASTA) || @mkdir($PASTA . '/bloqueados', 0750, true)) {
   @mkdir($PASTA . '/recentes', 0750, true);
   @mkdir($PASTA . '/bloqueados', 0750, true);
   if (!is_file("$PASTA/.htaccess")) @file_put_contents("$PASTA/.htaccess", "Require all denied\n");
-  $chave = hash('sha256', $ip);
+  $alvo = alvo_bloqueio($ip);
+  $chave = hash('sha256', $alvo);
   $arqBloqueio = "$PASTA/bloqueados/$chave.json";
   $liberado = false;
   if (is_file("$PASTA/liberados.txt")) {
@@ -146,6 +157,18 @@ if (is_dir($PASTA) || @mkdir($PASTA . '/bloqueados', 0750, true)) {
       $l = trim(preg_replace('/#.*$/', '', $l));
       if ($l !== '' && ip_na_faixa($ip, $l)) { $liberado = true; break; }
     }
+  }
+
+  // 0. link de liberação do dono do site (https://dgaimoveis.com/?liberar=CÓDIGO, o código está no relatório da Hostinger):
+  //    libera este IP ou rede para sempre e apaga um bloqueio que exista
+  if (!is_file("$PASTA/liberacao.txt")) @file_put_contents("$PASTA/liberacao.txt", bin2hex(random_bytes(12)));
+  parse_str((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_QUERY), $q);
+  $codigo = trim((string) @file_get_contents("$PASTA/liberacao.txt"));
+  if (isset($q['liberar']) && $codigo !== '' && hash_equals($codigo, (string) $q['liberar'])) {
+    if (!$liberado) @file_put_contents("$PASTA/liberados.txt", "$alvo  # liberado pelo link em " . date('d/m/Y H:i') . "\n", FILE_APPEND | LOCK_EX);
+    @unlink($arqBloqueio);
+    $liberado = true;
+    registra($PASTA, 'registro.csv', [date('Y-m-d H:i:s', (int) $agora), $alvo, 'liberado pelo link do dono', '', $id, substr($ua, 0, 200), $chave . '.json']);
   }
 
   // 1. IP já marcado: vai para o Google até o prazo acabar
@@ -157,7 +180,7 @@ if (is_dir($PASTA) || @mkdir($PASTA . '/bloqueados', 0750, true)) {
 
   // 2. conta os navegadores diferentes deste IP nos últimos 10 segundos
   if ($decisao === 'exibir' && !$plataforma && !$prefetch && !$liberado && $arquivo !== '') {
-    $f = @fopen("$PASTA/recentes/$chave.json", 'c+');
+    $f = @fopen("$PASTA/recentes/" . hash('sha256', $ip) . '.json', 'c+');
     if ($f && flock($f, LOCK_EX)) {
       $lista = json_decode((string) stream_get_contents($f), true) ?: [];
       $lista = array_values(array_filter($lista, function ($x) use ($agora) { return $agora - $x[0] <= JANELA; }));
@@ -175,12 +198,12 @@ if (is_dir($PASTA) || @mkdir($PASTA . '/bloqueados', 0750, true)) {
         }
         if ($motivo === '') {
           if (MODO === 'bloquear') {
-            @file_put_contents($arqBloqueio, json_encode(['ip' => $ip, 'desde' => date('c', (int) $agora), 'ate' => $agora + BLOQUEIO, 'navegadores' => $ids], JSON_UNESCAPED_UNICODE), LOCK_EX);
+            @file_put_contents($arqBloqueio, json_encode(['ip' => $alvo, 'desde' => date('c', (int) $agora), 'ate' => $agora + BLOQUEIO, 'navegadores' => $ids], JSON_UNESCAPED_UNICODE), LOCK_EX);
             $decisao = 'bloqueado';
           } else $decisao = 'bloquearia';
         } else $decisao = "nao bloqueado: $motivo";
         $uas = array_values(array_unique(array_column($lista, 2)));
-        registra($PASTA, 'registro.csv', [date('Y-m-d H:i:s', (int) $agora), $ip, $decisao, MODO === 'bloquear' && $decisao === 'bloqueado' ? date('Y-m-d H:i', (int) ($agora + BLOQUEIO)) : '', implode(' + ', $ids), implode(' || ', $uas), $chave . '.json']);
+        registra($PASTA, 'registro.csv', [date('Y-m-d H:i:s', (int) $agora), $alvo, $decisao, MODO === 'bloquear' && $decisao === 'bloqueado' ? date('Y-m-d H:i', (int) ($agora + BLOQUEIO)) : '', implode(' + ', $ids), implode(' || ', $uas), $chave . '.json']);
         $lista = [];
       }
       ftruncate($f, 0); rewind($f); fwrite($f, json_encode($lista)); fflush($f); flock($f, LOCK_UN);
