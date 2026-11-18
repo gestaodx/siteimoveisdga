@@ -1,5 +1,59 @@
 [
   {
+    "data": "2026-11-18",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/financiar-imovel-usado",
+        "palavrasChave": [
+          "financiar imóvel usado",
+          "financiamento de imóvel usado",
+          "FGTS em imóvel usado",
+          "documentos para financiar imóvel usado"
+        ],
+        "titulo": "Posso financiar um imóvel usado? | DGA Imóveis",
+        "descricao": "Sim. Os bancos financiam imóveis usados, e o saldo do FGTS também pode entrar na compra, desde que você e o imóvel atendam às regras do fundo.",
+        "persona": "Rafael"
+      },
+      {
+        "tipo": "busca",
+        "endereco": "https://dgaimoveis.com/venda/imoveis-que-aceitam-financiamento",
+        "palavrasChave": [
+          "imóveis que aceitam financiamento em Belo Horizonte",
+          "casa financiada BH",
+          "apartamento financiamento Caixa BH",
+          "imóvel aceita FGTS"
+        ],
+        "titulo": "Imóveis que aceitam financiamento em BH e região | DGA Imóveis",
+        "descricao": "Imóveis que aceitam financiamento em BH e região: 4 opções na DGA Imóveis, de R$ 264.357 a R$ 830.000. Veja fotos e agende a visita.",
+        "imoveis": 4,
+        "persona": "Rafael"
+      },
+      {
+        "tipo": "busca",
+        "endereco": "https://dgaimoveis.com/venda/apartamentos-ate-300-mil",
+        "palavrasChave": [
+          "apartamento até 300 mil em Belo Horizonte",
+          "apartamento até 300 mil Contagem",
+          "apartamento barato BH",
+          "apartamento 2 quartos até 300 mil"
+        ],
+        "titulo": "Apartamentos até R$ 300 mil em BH e Contagem | DGA Imóveis",
+        "descricao": "Apartamentos até R$ 300 mil em BH e Contagem: 3 opções na DGA Imóveis, de R$ 225.000 a R$ 298.000. Veja fotos e agende a visita.",
+        "imoveis": 3,
+        "persona": "Rafael"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 22,
+      "buscasProntas": 5,
+      "buscasAguardandoImoveis": 23,
+      "guiaPublicado": 8,
+      "buscasPublicadas": 14,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-17",
     "itens": [
       {

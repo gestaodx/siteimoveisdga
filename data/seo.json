@@ -1,7 +1,7 @@
 {
   "nota": "Banco de SEO/GEO do site. \"publicadoEm\" vazio = na fila; o ferramentas/seo_diario.js libera um pouco por dia: respostas do guia na ordem da fila e páginas de busca só quando há imóveis suficientes (\"minimo\"), até o limite de \"limiteBuscasPorImovel\" páginas por imóvel cadastrado. Regras em ferramentas/SEO-DIARIO.md.",
   "inicio": "2026-11-16",
-  "ultimaExecucao": "2026-11-17",
+  "ultimaExecucao": "2026-11-18",
   "porDia": {
     "paginas": 2,
     "guia": 1
@@ -424,7 +424,7 @@
       },
       "minimo": 3,
       "persona": "Rafael",
-      "publicadoEm": null
+      "publicadoEm": "2026-11-18"
     },
     {
       "slug": "apartamentos-ate-300-mil",
@@ -450,7 +450,7 @@
       },
       "minimo": 2,
       "persona": "Rafael",
-      "publicadoEm": null
+      "publicadoEm": "2026-11-18"
     },
     {
       "slug": "imoveis-em-lagoa-santa",
@@ -1344,8 +1344,8 @@
         ]
       ],
       "persona": "Rafael",
-      "publicadoEm": "",
-      "atualizadoEm": ""
+      "publicadoEm": "2026-11-18",
+      "atualizadoEm": "2026-11-18"
     },
     {
       "slug": "minha-casa-minha-vida-2026",
