@@ -878,6 +878,7 @@ a.cdado:hover { border-color: var(--cobalto); }
 .guia-home h3 { margin: 0 0 10px; font-size: 1.125rem; }
 .guia-home ul, .guia-lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .guia-home a, .guia-lista a { color: var(--cobalto); font-weight: 600; }
+.guia-home__data { margin-left: 6px; color: var(--suave); font-size: .875rem; white-space: nowrap; }
 .busca h2 { margin: 40px 0 16px; font-size: 1.375rem; }
 .busca__intro { max-width: 78ch; margin-bottom: 24px; }
 .busca__intro p { margin: 0 0 10px; }

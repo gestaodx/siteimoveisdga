@@ -343,6 +343,9 @@ const BUSCAS = SEO.paginas.filter((e) => e.publicadoEm).map((e) => {
   return Object.assign({}, e, { ims, n: X.numeros(e, ims), indexar: ims.length >= (e.minimo || 2), href: `${e.grupo}/${e.slug}` });
 });
 const GUIA = SEO.guia.filter((g) => g.publicadoEm);
+// as mais novas primeiro (no mesmo dia, a que saiu por último na fila): é o que a página inicial e as outras respostas destacam
+const recentes = (lista) => lista.map((x, i) => [x, i]).sort((a, b) => String(b[0].publicadoEm || '').localeCompare(String(a[0].publicadoEm || '')) || b[1] - a[1]).map(([x]) => x);
+const GUIA_NOVAS = recentes(GUIA);
 const EIXOS = [['cidade', 'Por cidade'], ['tipo', 'Por tipo de imóvel'], ['bairro', 'Por bairro e região'], ['preco', 'Por preço'], ['perfil', 'Por característica']];
 const lk = (r, h) => (/^https?:/.test(h) ? h : r + h.replace(/^((?:venda|aluguel|guia)\/[^?#]+)\.html/, '$1'));
 const linksBuscas = (r, lista) => (lista.length ? `<ul class="buscas-links">${lista.map((e) => `<li><a href="${r}${e.href}">${esc(e.h1)} <small>${e.ims.length}</small></a></li>`).join('')}</ul>` : '');
@@ -495,10 +498,10 @@ pagina({
 <section class="secao" aria-labelledby="t-buscas">
   <div class="wrap">
     <div class="secao__cab"><h2 id="t-buscas">Buscas mais procuradas</h2><a class="link-seta" href="${r}venda/">Ver por cidade, bairro e preço${icon('chev-right', 'i--s')}</a></div>
-    ${linksBuscas(r, BUSCAS.filter((e) => e.indexar).slice(0, 12))}
+    ${linksBuscas(r, (() => { const no = BUSCAS.filter((e) => e.indexar), base = no.slice(0, 8); return base.concat(recentes(no).filter((e) => !base.includes(e)).slice(0, 4)); })())}
     <div class="guia-home">
-      <h3>Guia do comprador</h3>
-      <ul>${GUIA.slice(0, 4).map((g) => `<li><a href="${r}guia/${g.slug}">${esc(g.pergunta)}</a></li>`).join('')}<li><a class="link-seta" href="${r}guia/">Todas as respostas${icon('chev-right', 'i--s')}</a></li></ul>
+      <h3>Guia do comprador: respostas mais recentes</h3>
+      <ul>${GUIA_NOVAS.slice(0, 4).map((g) => `<li><a href="${r}guia/${g.slug}">${esc(g.pergunta)}</a> <time class="guia-home__data" datetime="${g.publicadoEm}">${X.dataBR(g.publicadoEm).slice(0, 5)}</time></li>`).join('')}<li><a class="link-seta" href="${r}guia/">Todas as respostas${icon('chev-right', 'i--s')}</a></li></ul>
     </div>
   </div>
 </section>
@@ -1204,7 +1207,7 @@ GUIA.forEach((g) => {
   <div class="guia__acoes">${g.links.filter(([, h]) => linkValido(h)).map(([t, h]) => `<a class="btn btn--sec" href="${esc(lk(r, h))}">${esc(t)}</a>`).join('')}<a class="btn btn--wa" href="${waLink('Olá! Vim pelo site da DGA Imóveis.')}" target="_blank" rel="noopener">${icon('whatsapp')}Falar com um corretor</a></div>
 </article>
 <h2 class="guia-outras">Outras dúvidas de quem está comprando</h2>
-<ul class="guia-lista">${GUIA.filter((o) => o !== g).slice(0, 6).map((o) => `<li><a href="${r}guia/${o.slug}">${esc(o.pergunta)}</a></li>`).join('')}</ul>
+<ul class="guia-lista">${GUIA_NOVAS.filter((o) => o !== g).slice(0, 6).map((o) => `<li><a href="${r}guia/${o.slug}">${esc(o.pergunta)}</a></li>`).join('')}</ul>
 </div></section>`,
   });
 });
