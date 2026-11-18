@@ -1,0 +1,47 @@
+<?php
+/*
+ * DGA Imóveis — relatório do porteiro (só pela linha de comando / agendador da Hostinger).
+ * Uso:  php seguranca-relatorio.php          resumo das últimas 24 horas e bloqueios ativos
+ *       php seguranca-relatorio.php acessos  também as últimas 40 visitas, com os cabeçalhos de IP
+ */
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+$PASTA = dirname(__DIR__) . '/seguranca-dga';
+$agora = time();
+date_default_timezone_set('America/Sao_Paulo');
+echo 'PORTEIRO ' . date('Y-m-d H:i') . ' modo=__MODO__' . "\n";
+if (!is_dir($PASTA)) { echo "Sem registros ainda (nenhuma página visitada desde a instalação).\n"; exit; }
+
+$linhas = [];
+foreach ([date('Y-m-d', $agora - 86400), date('Y-m-d', $agora)] as $d) {
+  $arq = "$PASTA/acessos-$d.csv";
+  if (is_file($arq)) foreach (file($arq, FILE_IGNORE_NEW_LINES) ?: [] as $l) $linhas[] = [$d, $l];
+}
+$ips = []; $plat = 0; $paginas = 0; $redir = 0;
+foreach ($linhas as [$d, $l]) {
+  $c = explode(';', $l);
+  if (count($c) < 9) continue;
+  if (strtotime("$d {$c[0]}") < $agora - 86400) continue;
+  $paginas++;
+  $ips[$c[1]] = true;
+  if ($c[6] === 'plataforma') $plat++;
+  if (strpos($c[8], 'redireciona') === 0) $redir++;
+}
+echo "Últimas 24 h: $paginas páginas vistas, " . count($ips) . " IPs, $plat de robôs de busca/IA/prévias, $redir levadas ao Google por bloqueio.\n";
+
+$ativos = [];
+foreach (glob("$PASTA/bloqueados/*.json") ?: [] as $x) {
+  $b = json_decode((string) file_get_contents($x), true) ?: [];
+  if (($b['ate'] ?? 0) > $agora) $ativos[] = sprintf('%s até %s (%s) arquivo %s', $b['ip'] ?? '?', date('d/m H:i', (int) $b['ate']), implode(' + ', $b['navegadores'] ?? []), basename($x));
+}
+echo 'Bloqueios ativos: ' . count($ativos) . "\n";
+foreach ($ativos as $a) echo "  $a\n";
+
+if (is_file("$PASTA/registro.csv")) {
+  $reg = array_slice(file("$PASTA/registro.csv", FILE_IGNORE_NEW_LINES) ?: [], -10);
+  echo "Últimas ocorrências (3 navegadores em 10 s):\n";
+  foreach ($reg as $r) { $c = explode(';', $r); echo '  ' . implode(' | ', array_slice($c, 0, 5)) . "\n"; }
+}
+if (($argv[1] ?? '') === 'acessos') {
+  echo "Últimas visitas (hora;ip usado;REMOTE_ADDR;X-Forwarded-For;X-Real-IP;CF/True-Client;navegador;página;decisão;UA):\n";
+  foreach (array_slice($linhas, -40) as [$d, $l]) echo "  $l\n";
+}

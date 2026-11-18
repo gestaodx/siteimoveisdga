@@ -3,3 +3,4 @@ site/
 node_modules/
 __pycache__/
 *.zip
+seguranca-dga/

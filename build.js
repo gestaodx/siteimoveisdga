@@ -1282,10 +1282,23 @@ RewriteCond %{THE_REQUEST} \\s/+((?:[0-9]+/imoveis|venda|aluguel|guia)/[^\\s?]+)
 RewriteCond %{REQUEST_URI} !/index\\.html$
 RewriteRule ^ /%1 [R=301,L]
 
-# Páginas dos imóveis sem a extensão .html (mesmo endereço do site antigo)
+# Arquivos internos: não abrem pelo navegador
+<Files "seguranca-relatorio.php">
+  Require all denied
+</Files>
+
+# Porteiro: toda página passa pelo porteiro.php, que bloqueia por 7 dias o IP que abrir o site
+# em 3 navegadores diferentes em até 10 segundos (robôs de busca, de IA e prévias de link não contam)
+# - página inicial e índices das pastas (venda/, aluguel/, guia/)
+RewriteRule ^((?:[A-Za-z0-9_-]+/)*)$ porteiro.php?p=$1index.html [L]
+# - páginas .html que existem (menos a página de erro, que o próprio servidor usa)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_URI} !^/404\\.html$
+RewriteRule ^(.+\\.html)$ porteiro.php?p=$1 [L]
+# - páginas sem a extensão .html (imóveis, buscas e guia; mesmo endereço do site antigo)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+)$ $1.html [L]
+RewriteRule ^(.+)$ porteiro.php?p=$1.html [L]
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
@@ -1335,6 +1348,11 @@ if (!S.dominio) {
   const php = fs.readFileSync(path.join(RAIZ, 'src/importar-fotos.php'), 'utf8').replace('__LISTA__', JSON.stringify(lista, null, 1));
   fs.writeFileSync(path.join(SAIDA, 'importar-fotos.php'), php);
   fs.copyFileSync(path.join(RAIZ, 'src/foto.php'), path.join(SAIDA, 'foto.php'));
+  // porteiro (bloqueio de robôs e invasões) e o relatório dele, lido pelo agendador da Hostinger
+  const SEG = Object.assign({ modo: 'observar', proxies: [] }, S.seguranca || {});
+  const proxies = '[' + SEG.proxies.map((x) => `'${String(x).replace(/[^0-9a-fA-F.:/]/g, '')}'`).join(', ') + ']';
+  fs.writeFileSync(path.join(SAIDA, 'porteiro.php'), fs.readFileSync(path.join(RAIZ, 'src/porteiro.php'), 'utf8').replace("'__MODO__'", `'${SEG.modo === 'bloquear' ? 'bloquear' : 'observar'}'`).replace('__PROXIES__', proxies));
+  fs.writeFileSync(path.join(SAIDA, 'seguranca-relatorio.php'), fs.readFileSync(path.join(RAIZ, 'src/seguranca-relatorio.php'), 'utf8').replace('__MODO__', SEG.modo === 'bloquear' ? 'bloquear' : 'observar'));
   fs.writeFileSync(path.join(SAIDA, 'lead.php'), fs.readFileSync(path.join(RAIZ, 'src/lead.php'), 'utf8').replace('__EMAIL_LEADS__', (S.emailLeads || '').replace(/'/g, '')));
   console.log(`Importador de fotos: ${lista.length} fotos na lista`);
 }

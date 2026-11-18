@@ -250,6 +250,13 @@
       ]
     },
     {
+      "titulo": "Segurança do site",
+      "texto": [
+        "Para proteger o site contra robôs e tentativas de invasão, registramos a cada página visitada o endereço IP, o tipo de navegador, o horário e a página, com base no legítimo interesse de manter o site seguro (LGPD, art. 7º, IX). Esses registros ficam em ambiente restrito da nossa hospedagem e são apagados em 7 dias.",
+        "Se o mesmo endereço IP abrir o site em três navegadores diferentes em até 10 segundos, o acesso desse endereço fica suspenso por 7 dias. Se isso acontecer com você por engano, fale com a gente pelo WhatsApp ou pelo telefone informado no site para liberar o acesso."
+      ]
+    },
+    {
       "titulo": "Anúncios",
       "texto": [
         "Como outros sites, coletamos e utilizamos informações contidas nos anúncios e na navegação, como endereço IP, navegador utilizado, horário da visita e páginas visitadas."
@@ -270,5 +277,9 @@
     }
   ],
   "estado": "Minas Gerais",
-  "logoModo": "texto"
+  "logoModo": "texto",
+  "seguranca": {
+    "modo": "observar",
+    "proxies": []
+  }
 }
