@@ -284,6 +284,7 @@
   },
   "googleAds": {
     "nota": "Conversão do Google Ads disparada quando alguém envia o pop-up do WhatsApp ou um formulário (visita, proposta, contato). Formato: AW-17927346762/RÓTULO (o rótulo vem do Google Ads, em Metas > Conversões > a ação > Configuração da tag). Vazio = não envia.",
-    "conversao": ""
+    "conversao": "AW-17927346762/mDsyCNC3jbsdEMq0tuRC",
+    "acao": "Lead DGA Imóveis {Formulário + WhatsApp} — conta CA: Dx Solutions Brasil Ltda (181-517-1499), categoria Enviar formulário de lead, contagem Uma, valor R$ 1, criada em 18/11/2026"
   }
 }
