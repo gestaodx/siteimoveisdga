@@ -281,5 +281,9 @@
   "seguranca": {
     "modo": "bloquear",
     "proxies": []
+  },
+  "googleAds": {
+    "nota": "Conversão do Google Ads disparada quando alguém envia o pop-up do WhatsApp ou um formulário (visita, proposta, contato). Formato: AW-17927346762/RÓTULO (o rótulo vem do Google Ads, em Metas > Conversões > a ação > Configuração da tag). Vazio = não envia.",
+    "conversao": ""
   }
 }

@@ -188,6 +188,14 @@
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
 
+  /* ---------- conversão do Google Ads: cada contato enviado (pop-up do WhatsApp ou formulário) ---------- */
+  function conversao(origem) {
+    try {
+      if (!S.conversaoAds || typeof window.gtag !== 'function') return;
+      window.gtag('event', 'conversion', { send_to: S.conversaoAds, transport_type: 'beacon' });
+    } catch (er) { /* a medição nunca atrapalha o contato */ }
+  }
+
   /* ---------- formulários enviados pelo WhatsApp ---------- */
   document.addEventListener('submit', function (e) {
     var f = e.target.closest('form[data-wa]'); if (!f) return;
@@ -204,6 +212,7 @@
     });
     linhas.push('', 'Enviado pelo site ' + location.href.split('?')[0]);
     var url = wa(linhas.join('\n'));
+    conversao('formulario');
     var w = window.open(url, '_blank');
     if (w) { try { w.opener = null; } catch (er) { /* ok */ } } else location.href = url;
     var ok = f.parentNode.querySelector('.form-ok');
@@ -277,6 +286,7 @@
       if (!enviou) { try { fetch(destino, { method: 'POST', body: fd, keepalive: true }); } catch (er) { /* segue */ } }
       store.set('dga-lead', { nome: fd.get('nome'), whatsapp: fd.get('whatsapp'), email: fd.get('email'), interesse: fd.get('interesse') });
       var url = wa(LEAD_MSG + '\n' + urls.join('\n'));
+      conversao('whatsapp');
       var w = window.open(url, '_blank');
       if (w) { try { w.opener = null; } catch (er) { /* ok */ } } else location.href = url;
       leadDlg.querySelector('[data-lead-link]').href = url;

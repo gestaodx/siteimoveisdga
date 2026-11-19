@@ -32,6 +32,9 @@ const DOMINIO = (S.dominio || 'https://' + MARCADOR).replace(/\/$/, '');
 const X = require('./src/seo.js')({ S, SEO, DOMINIO }); // títulos, descrições, perguntas e dados estruturados
 // tag do Google (Google Ads, contêiner AW-17927346762), enviada pelo cliente em 18/11: logo após o <head> de cada página, uma vez só
 const TAG_GOOGLE = fs.readFileSync(path.join(RAIZ, 'src/tag-google.html'), 'utf8');
+// conversão do Google Ads (lead): só vale no formato AW-<id>/<rótulo>
+const CONVERSAO_ADS = /^AW-\d+\/[\w-]+$/.test(((S.googleAds || {}).conversao || '').trim()) ? S.googleAds.conversao.trim() : '';
+if ((S.googleAds || {}).conversao && !CONVERSAO_ADS) console.warn('AVISO: googleAds.conversao fora do formato AW-<id>/<rótulo>; conversão desligada.');
 
 fs.rmSync(SAIDA, { recursive: true, force: true });
 
@@ -1118,7 +1121,7 @@ pagina({
 /* ---------- dados para o navegador ---------- */
 fs.mkdirSync(path.join(SAIDA, 'assets/js'), { recursive: true });
 const publicos = IMS.map((im) => { const o = { ...im }; delete o.fonte; delete o.fotosOrigem; delete o.seo; return o; }); // fonte do anúncio fica só no cadastro interno
-fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGAicones=${JSON.stringify(ICONES)};\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
+fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGAicones=${JSON.stringify(ICONES)};\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, conversaoAds: CONVERSAO_ADS, whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
 
 /* ---------- copia assets ---------- */
 function copia(de, para) {
