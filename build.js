@@ -30,6 +30,8 @@ const MARCADOR = 'dominio-do-site.invalid';
 const DOMINIO = (S.dominio || 'https://' + MARCADOR).replace(/\/$/, '');
 
 const X = require('./src/seo.js')({ S, SEO, DOMINIO }); // títulos, descrições, perguntas e dados estruturados
+// tag do Google (Google Ads, contêiner AW-17927346762), enviada pelo cliente em 18/11: logo após o <head> de cada página, uma vez só
+const TAG_GOOGLE = fs.readFileSync(path.join(RAIZ, 'src/tag-google.html'), 'utf8');
 
 fs.rmSync(SAIDA, { recursive: true, force: true });
 
@@ -270,7 +272,7 @@ function pagina({ arquivo, titulo, descricao, ativo, corpo, scripts = [], classe
   const html = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+${TAG_GOOGLE}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
