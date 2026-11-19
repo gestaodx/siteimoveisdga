@@ -11,6 +11,11 @@ ErrorDocument 404 /404.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
+# Outros endereços da marca (dgaimoveis.com.br e www) -> endereço oficial, na mesma página
+RewriteCond %{HTTP_HOST} ^(www\.)?dgaimoveis\.com\.br\.?$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\.dgaimoveis\.com\.?$ [NC]
+RewriteRule ^ https://dgaimoveis.com%{REQUEST_URI} [R=301,L,NE]
+
 # Endereços do site antigo -> novas páginas (mantém o posicionamento no Google)
 Redirect 301 /imoveis.php /imoveis.html
 Redirect 301 /quem-somos.php /quem-somos.html
