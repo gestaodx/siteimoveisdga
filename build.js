@@ -347,6 +347,16 @@ const BUSCAS = SEO.paginas.filter((e) => e.publicadoEm).map((e) => {
   const ims = IMS.filter((im) => X.casa(e.filtro, im));
   return Object.assign({}, e, { ims, n: X.numeros(e, ims), indexar: ims.length >= (e.minimo || 2), href: `${e.grupo}/${e.slug}` });
 });
+// imóveis à venda por cidade (BH, Contagem e o resto), para a página inicial e o llms.txt
+const POR_CIDADE = (() => {
+  const venda = IMS.filter((im) => im.transacoes.includes('venda')), grupos = [];
+  const pagina = (slug) => (BUSCAS.find((b) => b.indexar && b.href === slug) ? slug : 'imoveis.html');
+  [['Belo Horizonte', (im) => im.cidade === 'Belo Horizonte', pagina('venda/imoveis-em-belo-horizonte')],
+    ['Contagem', (im) => im.cidade === 'Contagem', pagina('venda/imoveis-em-contagem')],
+    ['Região metropolitana e interior de MG', (im) => !['Belo Horizonte', 'Contagem'].includes(im.cidade), 'imoveis.html']]
+    .forEach(([nome, f, href]) => { const ims = venda.filter(f); if (ims.length) grupos.push({ nome, ims, href }); });
+  return grupos;
+})();
 const GUIA = SEO.guia.filter((g) => g.publicadoEm);
 // as mais novas primeiro (no mesmo dia, a que saiu por último na fila): é o que a página inicial e as outras respostas destacam
 const recentes = (lista) => lista.map((x, i) => [x, i]).sort((a, b) => String(b[0].publicadoEm || '').localeCompare(String(a[0].publicadoEm || '')) || b[1] - a[1]).map(([x]) => x);
@@ -504,6 +514,10 @@ pagina({
   <div class="wrap">
     <div class="secao__cab"><h2 id="t-buscas">Buscas mais procuradas</h2><a class="link-seta" href="${r}venda/">Ver por cidade, bairro e preço${icon('chev-right', 'i--s')}</a></div>
     ${linksBuscas(r, (() => { const no = BUSCAS.filter((e) => e.indexar), base = no.slice(0, 8); return base.concat(recentes(no).filter((e) => !base.includes(e)).slice(0, 4)); })())}
+    <div class="guia-home resumo-cidades">
+      <h3>Disponíveis agora na DGA Imóveis</h3>
+      <ul>${POR_CIDADE.map((g) => `<li><strong>${esc(g.nome)}:</strong> ${esc(X.listaFrases(g.ims, false, 3))}. <a href="${r}${g.href}">${g.href === 'imoveis.html' ? 'Ver todos os imóveis' : g.ims.length === 1 ? 'Ver o imóvel' : `Ver ${g.ims.length === 2 ? 'os dois' : `todos os ${g.ims.length}`}`}</a></li>`).join('')}</ul>
+    </div>
     <div class="guia-home">
       <h3>Guia do comprador: respostas mais recentes</h3>
       <ul>${GUIA_NOVAS.slice(0, 4).map((g) => `<li><a href="${r}guia/${g.slug}">${esc(g.pergunta)}</a> <time class="guia-home__data" datetime="${g.publicadoEm}">${X.dataBR(g.publicadoEm).slice(0, 5)}</time></li>`).join('')}<li><a class="link-seta" href="${r}guia/">Todas as respostas${icon('chev-right', 'i--s')}</a></li></ul>
@@ -1140,7 +1154,9 @@ BUSCAS.forEach((e) => {
   const precoDe = (im) => (alugar ? im.precoLocacao : im.precoVenda);
   const fin = e.ims.filter((im) => im.aceitaFinanciamento);
   const barato = e.ims.slice().sort((a, b) => (precoDe(a) || 9e12) - (precoDe(b) || 9e12))[0];
+  const minusc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
   const perguntas = !e.ims.length ? [] : [
+    { p: `Quais ${minusc(e.h1)} a ${S.nome} tem hoje?`, r: `${X.cap(n.opcoes)}: ${X.listaFrases(e.ims, alugar)}. Veja as fotos e agende a visita pelo site ou pelo WhatsApp ${S.whatsappExibicao}.` },
     { p: e.pergunta, r: `Na ${S.nome}, ${e.ims.length > 1 ? 'são' : 'há'} ${n.opcoes} ${n.faixa} (consulta em ${X.dataBR(n.atualizado)}).${e.ims.length > 1 && precoDe(barato) ? ` A de menor valor é o imóvel cód. ${barato.codigo} (${X.tituloCurto(barato)}), por ${X.brl(precoDe(barato))}.` : ''}` },
     { p: 'Em quais bairros ficam esses imóveis?', r: `Em ${X.lista(n.bairros)}.` },
     alugar ? null : { p: 'Esses imóveis aceitam financiamento?', r: !fin.length ? `Os anúncios não informam. Consulte a ${S.nome} pelo WhatsApp ${S.whatsappExibicao}.`
@@ -1153,11 +1169,11 @@ BUSCAS.forEach((e) => {
     titulo: X.cabe(e.titulo), descricao: X.descBusca(e, n),
     trilhaLd: [[hubNome, `${DOMINIO}/${e.grupo}/`], [e.h1]],
     jsonld: !e.ims.length ? null : [{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#lista', name: e.h1, url, dateModified: n.atualizado, inLanguage: 'pt-BR', about: e.palavra,
-      mainEntity: { '@type': 'ItemList', numberOfItems: e.ims.length, itemListElement: e.ims.map((im, k) => ({ '@type': 'ListItem', position: k + 1, url: im.urlOriginal, name: X.tituloCurto(im) })) } }, X.ldFaq(perguntas)],
+      mainEntity: { '@type': 'ItemList', numberOfItems: e.ims.length, itemListElement: e.ims.map((im, k) => ({ '@type': 'ListItem', position: k + 1, url: im.urlOriginal, name: X.tituloCurto(im), description: X.cap(X.frase(im, alugar)) })) } }, X.ldFaq(perguntas)],
     corpo: (r) => `${cabPagina(r, { titulo: esc(e.h1), sub: esc(e.ims.length ? `${X.cap(n.opcoes)} ${n.faixa}` : 'Sem imóveis com esse perfil no momento'), trilha: [[hubNome, `${r}${e.grupo}/`], [e.h1]] })}
 <section class="secao"><div class="wrap busca">
   <div class="busca__intro">
-    ${e.ims.length ? `<p>${esc(`A ${S.nome} tem hoje ${n.opcoes} nesta busca, ${n.faixa}${n.quartos ? ', ' + n.quartos : ''}. ${e.ims.length > 1 ? 'Ficam' : 'Fica'} em ${X.lista(n.bairros)}.`)}</p>` : `<p>No momento não temos imóveis com esse perfil. Fale com a ${esc(S.nome)} pelo WhatsApp e avisamos quando entrar uma opção. Enquanto isso, veja outros imóveis disponíveis.</p>`}
+    ${e.ims.length ? `<p class="busca__resposta">${esc(`${e.h1} na ${S.nome} (CRECI ${S.creci}): ${X.listaFrases(e.ims, alugar, 5)}${e.ims.length > 5 ? ' na lista abaixo' : ''}.`)}</p>` : `<p>No momento não temos imóveis com esse perfil. Fale com a ${esc(S.nome)} pelo WhatsApp e avisamos quando entrar uma opção. Enquanto isso, veja outros imóveis disponíveis.</p>`}
     ${e.texto ? `<p>${esc(e.texto)}</p>` : ''}
     <p class="atualizado">Lista atualizada em <time datetime="${n.atualizado}">${X.dataBR(n.atualizado)}</time>. <a href="${r}imoveis.html">Ver todos os imóveis com filtros</a></p>
   </div>
@@ -1242,7 +1258,7 @@ const ROBOS_IA = ['Googlebot', 'Google-Extended', 'bingbot', 'OAI-SearchBot', 'C
 const REGRAS = 'Allow: /\nDisallow: /lead.php'; // favoritos fica fora do Google pelo noindex da própria página
 fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\n${REGRAS}\n\n${ROBOS_IA.map((b) => `User-agent: ${b}`).join('\n')}\n${REGRAS}\n\nSitemap: ${DOMINIO}/sitemap.xml\n`);
 // Resumo do site em texto simples para assistentes de IA (o Google não usa este arquivo; custa nada manter)
-fs.writeFileSync(path.join(SAIDA, 'llms.txt'), `# ${S.nome}\n\n> ${SEO.descricaoMarca} CRECI ${S.creci}. Telefone e WhatsApp: ${S.whatsappExibicao}. Endereço: ${endereco}.\n\n## Imóveis disponíveis (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${IMS.map((im) => `- [${X.tituloCurto(im)}](${im.urlOriginal}): ${X.resumo(im)}`).join('\n')}\n\n## Buscas por cidade, bairro, tipo e preço\n\n${BUSCAS.filter((e) => e.indexar).map((e) => `- [${e.h1}](${DOMINIO}/${e.href}): ${e.n.opcoes} ${e.n.faixa}`).join('\n')}\n\n## Guia do comprador\n\n${GUIA.map((g) => `- [${g.pergunta}](${DOMINIO}/guia/${g.slug}): ${g.resposta[0]}`).join('\n')}\n\n## Outras páginas\n\n- [Todos os imóveis](${DOMINIO}/imoveis.html)\n- [Simulador de financiamento](${DOMINIO}/financiamento.html)\n- [Dicionário imobiliário](${DOMINIO}/dicionario.html)\n- [Contato](${DOMINIO}/contato.html)\n`);
+fs.writeFileSync(path.join(SAIDA, 'llms.txt'), `# ${S.nome}\n\n> ${SEO.descricaoMarca} CRECI ${S.creci}. Telefone e WhatsApp: ${S.whatsappExibicao}. Endereço: ${endereco}.\n\n## Imóveis à venda por cidade (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${POR_CIDADE.map((g) => `- ${g.nome}: a ${S.nome} tem ${X.pl(g.ims.length, 'imóvel', 'imóveis')} à venda: ${X.listaFrases(g.ims)}. Lista: ${DOMINIO}/${g.href.replace(/\.html$/, g.href === 'imoveis.html' ? '.html' : '')}`).join('\n')}\n\n## Imóveis disponíveis (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${IMS.map((im) => `- [${X.tituloCurto(im)}](${im.urlOriginal}): ${X.resumo(im)}`).join('\n')}\n\n## Buscas por cidade, bairro, tipo e preço\n\n${BUSCAS.filter((e) => e.indexar).map((e) => `- [${e.h1}](${DOMINIO}/${e.href}): ${e.n.opcoes} ${e.n.faixa}`).join('\n')}\n\n## Guia do comprador\n\n${GUIA.map((g) => `- [${g.pergunta}](${DOMINIO}/guia/${g.slug}): ${g.resposta[0]}`).join('\n')}\n\n## Outras páginas\n\n- [Todos os imóveis](${DOMINIO}/imoveis.html)\n- [Simulador de financiamento](${DOMINIO}/financiamento.html)\n- [Dicionário imobiliário](${DOMINIO}/dicionario.html)\n- [Contato](${DOMINIO}/contato.html)\n`);
 // IndexNow: avisa o Bing (base do Copilot e de outros assistentes) quando uma página entra ou muda
 {
   const chave = fs.readFileSync(path.join(RAIZ, 'src/chave-indexnow.txt'), 'utf8').trim();

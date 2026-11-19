@@ -87,6 +87,27 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
     return s + ` Código ${im.codigo}, anunciado pela ${S.nome} (CRECI ${S.creci}).`;
   }
 
+  // frase curta com as características do imóvel, para listas que buscadores e IAs citam
+  // ex.: "apartamento de 3 quartos (1 suíte) no Arpoador, Contagem, 59 m², 1 vaga, por R$ 298.000 (cód. 6)"
+  function frase(im, alugar) {
+    const p = alugar ? im.precoLocacao : (im.precoVenda || im.precoLocacao);
+    let t = nome(im).toLowerCase().replace(/^apartamento com área privativa/, 'área privativa');
+    if (im.quartos) t += ` de ${pl(im.quartos, 'quarto', 'quartos')}${im.suites ? ` (${pl(im.suites, 'suíte', 'suítes')})` : ''}`;
+    t += ` ${onde(im, true)}`;
+    if (im.areaPrincipal) t += `, ${m2(im.areaPrincipal)}`;
+    if (im.vagas) t += `, ${pl(im.vagas, 'vaga', 'vagas')}`;
+    if (p) t += `, por ${brl(p)}${alugar || !im.precoVenda ? ' por mês' : ''}`;
+    if (!alugar && im.aceitaFinanciamento) t += ', aceita financiamento';
+    // espaço fixo para "59 m²" e "R$ 298.000" não quebrarem de linha
+    return `${t} (cód. ${im.codigo})`.replace(/ m²/g, '\u00a0m²').replace(/R\$ /g, 'R$\u00a0');
+  }
+  // lista as frases; com "max", mostra só os primeiros e diz quantos faltam
+  const listaFrases = (ims, alugar, max) => {
+    const f = ims.slice(0, max || ims.length).map((im) => frase(im, alugar)), resto = ims.length - f.length;
+    if (resto > 0) return `${f.join('; ')}; e mais ${pl(resto, 'opção', 'opções')}`;
+    return f.length < 2 ? f.join('') : `${f.slice(0, -1).join('; ')}; e ${f[f.length - 1]}`;
+  };
+
   function faq(im) {
     const p = preco(im), a = art(im) === 'a', N = nome(im).toLowerCase(), q = [];
     const dO = a ? 'da' : 'do', este = a ? 'esta' : 'este', oA = a ? 'a' : 'o';
@@ -182,6 +203,6 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
     return [t.replace(' Veja fotos e ficha completa e agende a visita pelo WhatsApp.', ' Veja fotos e agende a visita.'), t.replace(/ Veja fotos e ficha completa.*$/, '')].find((x) => x.length <= 158) || t;
   }
 
-  return { brl, m2, pl, cap, lista, dataBR, semAcento, nome, art, trans, preco, onde, prep, atualizado, specs, titulo, tituloCurto, descricao, resumo, faq,
+  return { brl, m2, pl, cap, lista, dataBR, semAcento, nome, art, trans, preco, onde, prep, atualizado, specs, titulo, tituloCurto, descricao, resumo, faq, frase, listaFrases,
     ldFaq, ldTrilha, ldImobiliaria, ldImovel, casa, numeros, preenche, cabe, descBusca, ID_AG };
 };
