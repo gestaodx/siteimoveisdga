@@ -1,5 +1,44 @@
 [
   {
+    "data": "2026-11-19",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/minha-casa-minha-vida-2026",
+        "palavrasChave": [
+          "Minha Casa Minha Vida 2026",
+          "faixas de renda Minha Casa Minha Vida",
+          "teto do imóvel MCMV 2026",
+          "MCMV Faixa 4"
+        ],
+        "titulo": "Quem pode financiar pelo Minha Casa, Minha Vida em 2026? | DGA",
+        "descricao": "Desde abril de 2026, o programa atende famílias com renda bruta de até R$ 13 mil por mês, em quatro faixas: até R$ 3.200 (Faixa 1), até R$ 5 mil (Faixa…",
+        "persona": "Rafael"
+      },
+      {
+        "tipo": "busca",
+        "endereco": "https://dgaimoveis.com/venda/imoveis-em-lagoa-santa",
+        "palavrasChave": [
+          "imóveis à venda em Lagoa Santa",
+          "casas à venda em Lagoa Santa",
+          "apartamentos à venda em Lagoa Santa",
+          "imobiliária em Lagoa Santa"
+        ],
+        "titulo": "Imóveis à venda em Lagoa Santa | DGA Imóveis",
+        "descricao": "Imóveis à venda em Lagoa Santa: 1 opção na DGA Imóveis, por R$ 140.000. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+        "imoveis": 1
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 21,
+      "buscasProntas": 4,
+      "buscasAguardandoImoveis": 23,
+      "guiaPublicado": 9,
+      "buscasPublicadas": 15,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-18",
     "itens": [
       {

@@ -1,7 +1,7 @@
 {
   "nota": "Banco de SEO/GEO do site. \"publicadoEm\" vazio = na fila; o ferramentas/seo_diario.js libera um pouco por dia: respostas do guia na ordem da fila e páginas de busca só quando há imóveis suficientes (\"minimo\"), até o limite de \"limiteBuscasPorImovel\" páginas por imóvel cadastrado. Regras em ferramentas/SEO-DIARIO.md.",
   "inicio": "2026-11-16",
-  "ultimaExecucao": "2026-11-18",
+  "ultimaExecucao": "2026-11-19",
   "porDia": {
     "paginas": 2,
     "guia": 1
@@ -474,7 +474,7 @@
       },
       "minimo": 1,
       "persona": "",
-      "publicadoEm": null
+      "publicadoEm": "2026-11-19"
     },
     {
       "slug": "imoveis-em-funilandia",
@@ -1385,8 +1385,8 @@
         ]
       ],
       "persona": "Rafael",
-      "publicadoEm": null,
-      "atualizadoEm": "2026-11-16"
+      "publicadoEm": "2026-11-19",
+      "atualizadoEm": "2026-11-19"
     },
     {
       "slug": "fgts-para-comprar-lote-ou-terreno",
