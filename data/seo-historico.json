@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-20",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/fgts-para-comprar-lote-ou-terreno",
+        "palavrasChave": [
+          "FGTS para comprar terreno",
+          "usar FGTS para comprar lote",
+          "FGTS terreno e construção",
+          "FGTS construção em terreno próprio"
+        ],
+        "titulo": "Posso usar o FGTS para comprar um lote ou terreno? | DGA Imóveis",
+        "descricao": "Para comprar só o lote, não. Pelas regras da Caixa, o FGTS não pode ser usado na compra de terreno sem construção ao mesmo tempo.",
+        "persona": "Rafael"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 20,
+      "buscasProntas": 4,
+      "buscasAguardandoImoveis": 23,
+      "guiaPublicado": 10,
+      "buscasPublicadas": 15,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-19",
     "itens": [
       {
