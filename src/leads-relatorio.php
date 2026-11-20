@@ -21,7 +21,7 @@ while (($l = fgetcsv($f, 0, ';')) !== false) {
     if (!$quando || $quando->getTimestamp() < $limite) continue;
     $n++;
     // data | nome | whatsapp | e-mail | interesse | próximo passo | imóvel | código
-    echo implode(' | ', [$l[0], $l[1] ?? '', $l[2] ?? '', $l[3] ?? '', $l[4] ?? '', ($l[9] ?? '') ?: 'Só preencheu os dados', $l[5] ?? '', ($l[8] ?? '') ?: 'sem código']) . "\n";
+    echo implode(' | ', [$l[0], $l[1] ?? '', $l[2] ?? '', $l[3] ?? '', $l[4] ?? '', ($l[9] ?? '') ?: (($l[8] ?? '') === '' ? 'WhatsApp (abria direto, antes das 2 opções)' : 'Só preencheu os dados'), $l[5] ?? '', ($l[8] ?? '') ?: 'sem código']) . "\n";
 }
 fclose($f);
 if (!$n) echo "Nenhum contato no período.\n";
