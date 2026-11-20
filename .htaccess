@@ -42,9 +42,9 @@ RewriteCond %{REQUEST_URI} !/index\.html$
 RewriteRule ^ /%1 [R=301,L]
 
 # Arquivos internos: não abrem pelo navegador
-<Files "seguranca-relatorio.php">
+<FilesMatch "^(seguranca|leads)-relatorio\.php$">
   Require all denied
-</Files>
+</FilesMatch>
 
 # Porteiro: toda página passa pelo porteiro.php, que bloqueia por 7 dias o IP que abrir o site
 # em 3 navegadores diferentes em até 10 segundos (robôs de busca, de IA e prévias de link não contam)

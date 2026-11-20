@@ -1,6 +1,9 @@
 <?php
 /*
- * DGA Imóveis — recebe os dados do pop-up que aparece antes do WhatsApp.
+ * DGA Imóveis — recebe os dados do pop-up de contato (antes do WhatsApp ou da agenda).
+ *
+ * 1º envio: os dados do formulário (grava a linha com "Só preencheu os dados").
+ * 2º envio (acao=escolha): a opção que a pessoa tocou depois, WhatsApp ou agenda (atualiza "Próximo passo").
  *
  * Grava cada contato em /home/<conta>/domains/<domínio>/leads-dga/leads.csv, FORA da pasta
  * publicada (não pode ser baixado pela internet e as publicações não apagam). A planilha
@@ -13,6 +16,40 @@ date_default_timezone_set('America/Sao_Paulo');
 header('Cache-Control: no-store');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); exit; }
 if (!empty($_POST['empresa'])) { http_response_code(204); exit; } // campo invisível preenchido: robô
+
+$dir = dirname(__DIR__) . '/leads-dga';
+$arquivo = "$dir/leads.csv";
+$CAB = ['Data e hora', 'Nome', 'WhatsApp', 'E-mail', 'Interesse', 'Imóvel', 'Página', 'Consentimento LGPD', 'Código', 'Próximo passo'];
+$codigo = preg_match('/^[a-z0-9]{6,20}$/', (string) ($_POST['codigo'] ?? '')) ? $_POST['codigo'] : '';
+$PASSOS = ['whatsapp' => 'WhatsApp', 'agenda' => 'Agenda (Calendly)'];
+
+// 2º envio: a pessoa escolheu WhatsApp ou agenda depois de mandar os dados -> anota na linha do contato
+if (($_POST['acao'] ?? '') === 'escolha') {
+    $passo = $PASSOS[$_POST['escolha'] ?? ''] ?? '';
+    if ($codigo === '' || $passo === '' || !is_file($arquivo)) { http_response_code(422); exit; }
+    $f = fopen($arquivo, 'r+');
+    if (!$f) { http_response_code(500); exit; }
+    flock($f, LOCK_EX);
+    $bom = fread($f, 3); if ($bom !== "\xEF\xBB\xBF") rewind($f);
+    $linhas = [];
+    while (($l = fgetcsv($f, 0, ';')) !== false) $linhas[] = $l;
+    $achou = false;
+    foreach ($linhas as $i => $l) {
+        if ($i === 0 || ($l[8] ?? '') !== $codigo) continue;
+        $atual = $l[9] ?? '';
+        $l[9] = ($atual === '' || $atual === 'Só preencheu os dados' || $atual === $passo) ? $passo : 'WhatsApp e agenda (Calendly)';
+        $linhas[$i] = array_pad($l, 10, '');
+        $achou = true;
+    }
+    if ($achou) {
+        ftruncate($f, 0); rewind($f); fwrite($f, "\xEF\xBB\xBF");
+        $linhas[0] = $CAB;
+        foreach ($linhas as $l) fputcsv($f, $l, ';');
+    }
+    flock($f, LOCK_UN); fclose($f);
+    http_response_code($achou ? 204 : 404);
+    exit;
+}
 
 function campo($k, $max) {
     $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string) ($_POST[$k] ?? ''));
@@ -40,20 +77,27 @@ $n = (int) @file_get_contents($chave);
 if ($n >= 20) { http_response_code(429); exit; }
 @file_put_contents($chave, (string) ($n + 1));
 
-$dir = dirname(__DIR__) . '/leads-dga';
 if (!is_dir($dir)) mkdir($dir, 0750, true);
-$arquivo = "$dir/leads.csv";
 $novo = !is_file($arquivo);
+// planilha antiga, sem as colunas Código e Próximo passo: atualiza só o cabeçalho
+if (!$novo) {
+    $tudo = (string) file_get_contents($arquivo);
+    if (strpos(strtok($tudo, "\n"), 'Código') === false) {
+        $resto = substr($tudo, strpos($tudo, "\n") + 1);
+        $t = fopen('php://temp', 'w+'); fputcsv($t, $CAB, ';'); rewind($t); $cab = stream_get_contents($t); fclose($t);
+        file_put_contents($arquivo, "\xEF\xBB\xBF" . $cab . $resto, LOCK_EX);
+    }
+}
 $f = fopen($arquivo, 'a');
 if (!$f) { http_response_code(500); exit; }
 flock($f, LOCK_EX);
 if ($novo) {
     fwrite($f, "\xEF\xBB\xBF"); // acentos certos no Excel
-    fputcsv($f, ['Data e hora', 'Nome', 'WhatsApp', 'E-mail', 'Interesse', 'Imóvel', 'Página', 'Consentimento LGPD'], ';');
+    fputcsv($f, $CAB, ';');
 }
 // evita que um texto seja lido como fórmula na planilha
 $seguro = function ($v) { return preg_match('/^[=+\-@\t]/', $v) ? "'" . $v : $v; };
-fputcsv($f, array_map($seguro, [date('d/m/Y H:i'), $nome, $whats, $email, $interesse, $imovel, $pagina, 'sim, ' . date('d/m/Y H:i')]), ';');
+fputcsv($f, array_map($seguro, [date('d/m/Y H:i'), $nome, $whats, $email, $interesse, $imovel, $pagina, 'sim, ' . date('d/m/Y H:i'), $codigo, 'Só preencheu os dados']), ';');
 flock($f, LOCK_UN);
 fclose($f);
 

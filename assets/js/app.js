@@ -259,7 +259,7 @@
     ['nome', 'whatsapp', 'email', 'interesse'].forEach(function (k) { var el = leadForm.elements[k]; if (el && salvo[k] && !el.value) el.value = salvo[k]; });
     var tipo = TIPO_INTERESSE[b.getAttribute('data-imovel-tipo')];
     if (tipo) leadForm.elements.interesse.value = tipo;
-    leadForm.hidden = false; leadDlg.querySelector('.form-ok').hidden = true;
+    leadForm.hidden = false; leadDlg.querySelector('.lead__escolha').hidden = true;
     if (leadDlg.showModal) { if (!leadDlg.open) leadDlg.showModal(); } else leadDlg.setAttribute('open', '');
     var vazio = [].filter.call(leadForm.querySelectorAll('input:not([tabindex="-1"]):not([type="checkbox"]), select'), function (el) { return !el.value; })[0];
     (vazio || leadForm.querySelector('[type="submit"]')).focus();
@@ -273,26 +273,49 @@
       abreLead(a);
     }, true);
     leadForm.elements.whatsapp.addEventListener('input', function () { var el = this, fim = el.selectionStart === el.value.length; el.value = mascaraFone(el.value); if (fim) el.selectionStart = el.selectionEnd = el.value.length; });
+    var leadPainel = leadDlg.querySelector('.lead__escolha');
+    var leadCodigo = '';
+    var destinoLead = function () { return (document.body.getAttribute('data-root') || '') + 'lead.php'; };
+    var postaLead = function (fd) {
+      var enviou = false;
+      try { enviou = navigator.sendBeacon && navigator.sendBeacon(destinoLead(), fd); } catch (er) { /* segue */ }
+      if (!enviou) { try { fetch(destinoLead(), { method: 'POST', body: fd, keepalive: true }); } catch (er) { /* segue */ } }
+    };
     leadForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!leadForm.checkValidity()) { leadForm.reportValidity(); return; }
       var urls = enderecosDoContexto(leadOrigem);
       var fd = new FormData(leadForm);
+      // código do contato: liga o cadastro à escolha que a pessoa fizer depois (WhatsApp ou agenda)
+      leadCodigo = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      fd.append('codigo', leadCodigo);
       fd.append('imovel', urls.join(' '));
       fd.append('pagina', location.href.split('#')[0]);
-      var destino = (document.body.getAttribute('data-root') || '') + 'lead.php';
-      var enviou = false;
-      try { enviou = navigator.sendBeacon && navigator.sendBeacon(destino, fd); } catch (er) { /* segue */ }
-      if (!enviou) { try { fetch(destino, { method: 'POST', body: fd, keepalive: true }); } catch (er) { /* segue */ } }
+      postaLead(fd); // o contato fica registrado já aqui, mesmo que a pessoa não escolha nenhuma opção
       store.set('dga-lead', { nome: fd.get('nome'), whatsapp: fd.get('whatsapp'), email: fd.get('email'), interesse: fd.get('interesse') });
-      var url = wa(LEAD_MSG + '\n' + urls.join('\n'));
-      conversao('whatsapp');
-      var w = window.open(url, '_blank');
-      if (w) { try { w.opener = null; } catch (er) { /* ok */ } } else location.href = url;
-      leadDlg.querySelector('[data-lead-link]').href = url;
+      conversao('formulario');
+      // opção 1: WhatsApp com a mensagem fixa e o endereço do imóvel
+      leadPainel.querySelector('[data-lead-opcao="whatsapp"]').href = wa(LEAD_MSG + '\n' + urls.join('\n'));
+      // opção 2: agenda (Calendly) com nome e e-mail já preenchidos
+      var cod = document.body.getAttribute('data-imovel-cod');
+      var ag = leadPainel.querySelector('[data-lead-opcao="agenda"]');
+      var base = S.agenda || ag.getAttribute('href').split('?')[0];
+      ag.href = base + '?' + [['name', fd.get('nome')], ['email', fd.get('email')], ['utm_source', 'dgaimoveis.com'], ['utm_medium', 'site'], ['utm_campaign', 'formulario'], ['utm_content', cod ? 'cod-' + cod : location.pathname]]
+        .map(function (p) { return p[0] + '=' + encodeURIComponent(p[1] || ''); }).join('&');
+      var primeiro = String(fd.get('nome') || '').trim().split(/\s+/)[0];
+      leadPainel.querySelector('[data-lead-ola]').textContent = primeiro ? 'Obrigado, ' + primeiro + '!' : 'Dados recebidos!';
+      leadPainel.querySelector('[data-lead-nota]').textContent = '';
       leadForm.hidden = true;
-      var ok = leadDlg.querySelector('.form-ok'); ok.hidden = false; ok.focus();
-      toast('Mensagem pronta no WhatsApp. É só tocar em enviar.');
+      leadPainel.hidden = false; leadPainel.focus();
+    });
+    // registra a escolha (o link abre em outra aba normalmente)
+    leadPainel.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-lead-opcao]'); if (!a) return;
+      var op = a.getAttribute('data-lead-opcao');
+      if (leadCodigo) { var fd = new FormData(); fd.append('acao', 'escolha'); fd.append('codigo', leadCodigo); fd.append('escolha', op); postaLead(fd); }
+      leadPainel.querySelector('[data-lead-nota]').textContent = op === 'agenda'
+        ? 'Abrimos a agenda em outra aba. Se preferir, também pode chamar no WhatsApp.'
+        : 'Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.';
     });
   }
 

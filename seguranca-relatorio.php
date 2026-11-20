@@ -47,3 +47,6 @@ if (($argv[1] ?? '') === 'acessos') {
   echo "Últimas visitas (hora;ip usado;REMOTE_ADDR;X-Forwarded-For;X-Real-IP;CF/True-Client;navegador;página;decisão;UA):\n";
   foreach (array_slice($linhas, -40) as [$d, $l]) echo "  $l\n";
 }
+
+// contatos do pop-up (lidos pela verificação diária e copiados para o registro no Claude)
+if (is_file(__DIR__ . '/leads-relatorio.php')) { echo "\n"; $argv = [$argv[0] ?? '', '168']; include __DIR__ . '/leads-relatorio.php'; }
