@@ -243,10 +243,10 @@
       ]
     },
     {
-      "titulo": "Contato pelo WhatsApp",
+      "titulo": "Contato pelo WhatsApp e reserva de horário",
       "texto": [
-        "Antes de abrir a conversa no WhatsApp, pedimos seu nome, seu número de WhatsApp, seu e-mail e o tipo de imóvel de interesse. Esses dados são usados apenas para a DGA Imóveis retornar o seu contato e oferecer imóveis, com base no seu consentimento (LGPD, art. 7º, I).",
-        "Os dados ficam guardados em ambiente restrito da nossa hospedagem e não são vendidos nem compartilhados. Para pedir acesso, correção ou exclusão dos seus dados, fale com a gente pelo WhatsApp ou pelo telefone informado no site."
+        "Antes de abrir a conversa, pedimos seu nome, seu número de WhatsApp, seu e-mail e o tipo de imóvel de interesse. Depois, você escolhe entre conversar no WhatsApp ou reservar um horário na nossa agenda on-line (Calendly), que abre com seu nome e e-mail já preenchidos. Esses dados são usados apenas para a DGA Imóveis retornar o seu contato e oferecer imóveis, com base no seu consentimento (LGPD, art. 7º, I).",
+        "Os dados ficam guardados em ambiente restrito da nossa hospedagem e em nossas ferramentas internas de atendimento, e não são vendidos nem compartilhados. Ao reservar um horário, os dados informados no Calendly também seguem a política de privacidade do Calendly. Para pedir acesso, correção ou exclusão dos seus dados, fale com a gente pelo WhatsApp ou pelo telefone informado no site."
       ]
     },
     {
@@ -286,5 +286,6 @@
     "nota": "Conversão do Google Ads disparada quando alguém envia o pop-up do WhatsApp ou um formulário (visita, proposta, contato). Formato: AW-17927346762/RÓTULO (o rótulo vem do Google Ads, em Metas > Conversões > a ação > Configuração da tag). Vazio = não envia.",
     "conversao": "AW-17927346762/mDsyCNC3jbsdEMq0tuRC",
     "acao": "Lead DGA Imóveis {Formulário + WhatsApp} — conta CA: Dx Solutions Brasil Ltda (181-517-1499), categoria Enviar formulário de lead, contagem Uma, valor R$ 1, criada em 18/11/2026"
-  }
+  },
+  "agenda": "https://calendly.com/dga-imoveis/dga-imoveis-reserva"
 }

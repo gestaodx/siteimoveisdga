@@ -860,7 +860,7 @@ function leadModal(r) {
   return `<dialog class="modal modal--lead" id="m-lead" aria-labelledby="m-lead-t" aria-describedby="m-lead-d">
   <div class="modal__cab lead__cab">
     <span class="lead__selo" aria-hidden="true">${icon('whatsapp')}</span>
-    <div><h2 id="m-lead-t">Fale com um corretor</h2><p id="m-lead-d" data-lead-sub>Preencha seus dados e continue a conversa no WhatsApp.</p></div>
+    <div><h2 id="m-lead-t">Fale com um corretor</h2><p id="m-lead-d" data-lead-sub>Preencha seus dados e escolha: conversar no WhatsApp ou reservar um horário.</p></div>
     <button type="button" class="ic-btn" data-fechar aria-label="Fechar">${icon('close')}</button>
   </div>
   <form class="form lead" id="lead-form">
@@ -872,11 +872,21 @@ function leadModal(r) {
     <label class="campo"><span>Imóvel de interesse *</span><select name="interesse" required><option value="">Selecione</option>${INTERESSES.map((t) => `<option>${t}</option>`).join('')}</select></label>
     <div class="lead__hp" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></div>
     <div class="lead__rodape">
-      <button class="btn btn--wa btn--bloco btn--g" type="submit">${icon('whatsapp')}Enviar e abrir o WhatsApp</button>
+      <button class="btn btn--pri btn--bloco btn--g" type="submit">Enviar e continuar</button>
       <label class="lead__lgpd"><input type="checkbox" name="consentimento" value="1" required><span>Autorizo a ${esc(S.nome)} a usar estes dados para retornar meu contato sobre imóveis, conforme a LGPD (Lei 13.709/2018) e a <a href="${r}privacidade.html" data-sem-lead>Política de privacidade</a>.</span></label>
     </div>
   </form>
-  <div class="form-ok" hidden tabindex="-1">${icon('check')}<h3>Tudo certo!</h3><p>Abrimos o WhatsApp ${S.whatsappExibicao} com a sua mensagem. Se a janela não abriu, <a href="#" data-lead-link target="_blank" rel="noopener" data-sem-lead>toque aqui</a>.</p><button type="button" class="btn btn--linha" data-fechar>Fechar</button></div>
+  <div class="lead__escolha" hidden tabindex="-1">
+    <h3><span data-lead-ola>Dados recebidos!</span> Como prefere continuar?</h3>
+    <div class="lead__opcoes">
+      <a class="opcao opcao--wa" href="${esc(waLink('Olá! Vim pelo site DGA Imóveis e gostaria de agendar uma visita'))}" target="_blank" rel="noopener" data-sem-lead data-lead-opcao="whatsapp">
+        <span class="opcao__ic">${icon('whatsapp')}</span><span class="opcao__txt"><strong>Conversar no WhatsApp</strong><span>Mensagem pronta com o endereço do imóvel, para ${S.whatsappExibicao.replace(' ', '\u00a0')}</span></span></a>
+      <a class="opcao opcao--agenda" href="${esc(S.agenda)}" target="_blank" rel="noopener" data-sem-lead data-lead-opcao="agenda">
+        <span class="opcao__ic">${icon('calendar')}</span><span class="opcao__txt"><strong>Reservar um horário</strong><span>Escolha o dia e a hora na agenda da DGA Imóveis</span></span></a>
+    </div>
+    <p class="lead__nota" data-lead-nota aria-live="polite"></p>
+    <button type="button" class="btn btn--linha btn--bloco" data-fechar>Fechar</button>
+  </div>
 </dialog>`;
 }
 
@@ -1135,7 +1145,7 @@ pagina({
 /* ---------- dados para o navegador ---------- */
 fs.mkdirSync(path.join(SAIDA, 'assets/js'), { recursive: true });
 const publicos = IMS.map((im) => { const o = { ...im }; delete o.fonte; delete o.fotosOrigem; delete o.seo; return o; }); // fonte do anúncio fica só no cadastro interno
-fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGAicones=${JSON.stringify(ICONES)};\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, conversaoAds: CONVERSAO_ADS, whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
+fs.writeFileSync(path.join(SAIDA, 'assets/js/dados.js'), `/* gerado por build.js */\nwindow.DGAicones=${JSON.stringify(ICONES)};\nwindow.DGA=${JSON.stringify({ site: { fotosRemotas: S.fotosBase, conversaoAds: CONVERSAO_ADS, agenda: S.agenda || '', whatsapp: S.whatsapp, telefone: S.telefone, faixasVenda: S.faixasVenda, faixasLocacao: S.faixasLocacao, caracteristicasFiltro: S.caracteristicasFiltro, categorias: S.categorias }, imoveis: publicos })};\n`);
 
 /* ---------- copia assets ---------- */
 function copia(de, para) {
@@ -1309,9 +1319,9 @@ RewriteCond %{REQUEST_URI} !/index\\.html$
 RewriteRule ^ /%1 [R=301,L]
 
 # Arquivos internos: não abrem pelo navegador
-<Files "seguranca-relatorio.php">
+<FilesMatch "^(seguranca|leads)-relatorio\\.php$">
   Require all denied
-</Files>
+</FilesMatch>
 
 # Porteiro: toda página passa pelo porteiro.php, que bloqueia por 7 dias o IP que abrir o site
 # em 3 navegadores diferentes em até 10 segundos (robôs de busca, de IA e prévias de link não contam)
@@ -1378,6 +1388,7 @@ if (!S.dominio) {
   const SEG = Object.assign({ modo: 'observar', proxies: [] }, S.seguranca || {});
   const proxies = '[' + SEG.proxies.map((x) => `'${String(x).replace(/[^0-9a-fA-F.:/]/g, '')}'`).join(', ') + ']';
   fs.writeFileSync(path.join(SAIDA, 'porteiro.php'), fs.readFileSync(path.join(RAIZ, 'src/porteiro.php'), 'utf8').replace("'__MODO__'", `'${SEG.modo === 'bloquear' ? 'bloquear' : 'observar'}'`).replace('__PROXIES__', proxies));
+  fs.copyFileSync(path.join(RAIZ, 'src/leads-relatorio.php'), path.join(SAIDA, 'leads-relatorio.php'));
   fs.writeFileSync(path.join(SAIDA, 'seguranca-relatorio.php'), fs.readFileSync(path.join(RAIZ, 'src/seguranca-relatorio.php'), 'utf8').replace('__MODO__', SEG.modo === 'bloquear' ? 'bloquear' : 'observar'));
   fs.writeFileSync(path.join(SAIDA, 'lead.php'), fs.readFileSync(path.join(RAIZ, 'src/lead.php'), 'utf8').replace('__EMAIL_LEADS__', (S.emailLeads || '').replace(/'/g, '')));
   console.log(`Importador de fotos: ${lista.length} fotos na lista`);
