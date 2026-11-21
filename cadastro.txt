@@ -1,2 +1,2 @@
 DGA Imóveis: cadastro diário de imóveis (últimos 7 dias)
-2026-11-21 | novo cód. 12 (27 fotos): https://dgaimoveis.com/12/imoveis/venda-apartamento-3-quartos-estoril-belo-horizonte-mg | atualização: nenhuma
+2026-11-21 | novo cód. 12 (26 fotos): https://dgaimoveis.com/12/imoveis/venda-apartamento-3-quartos-estoril-belo-horizonte-mg | atualização: nenhuma | correções: cód. 12: 1 foto(s) retirada(s) (banner com telefone, e-mail e nome do dono (pedido do cliente em 21/11))
