@@ -18,6 +18,168 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 $LISTA = json_decode(<<<'JSON'
 [
  {
+  "arquivo": "pd-18819676-01.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/whatsapp-image-2026-11-17-at-102751.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-02.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3932.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-03.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3931.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-04.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3930.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-05.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3919.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-06.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3918.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-07.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3917.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-08.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3905.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-09.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3923.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-10.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3922.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-11.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3921.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-12.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3920.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-13.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3887.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-14.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3904.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-15.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3903.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-16.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3901.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-17.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3899.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-18.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3898.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-19.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3897.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-20.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3896.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-21.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3894.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-22.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3893.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-23.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3892.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-24.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3891.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-25.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3890.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-26.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3889.jpeg"
+  ]
+ },
+ {
+  "arquivo": "pd-18819676-27.jpg",
+  "origens": [
+   "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3888.jpeg"
+  ]
+ },
+ {
   "arquivo": "safira-456267-01.jpg",
   "origens": [
    "https://storage.googleapis.com/hincrivel/realty/456267/area-privativa-garden-com-2-quartos-em-belo-horizonte-mg-no-bairro-alvaro-camargos-imovel456267-img6ad66b845a179.jpg"
