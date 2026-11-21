@@ -13,7 +13,8 @@ cd "$RAIZ"
 TMP="${RUNNER_TEMP:-/tmp}"
 SAIDA="$TMP/cadastro.txt"
 SIMULAR=""; FORCAR=""; FINAL=""
-for a in "$@"; do case "$a" in --simular) SIMULAR=1 ;; --forcar) FORCAR=1 ;; --final) FINAL=1 ;; esac; done
+CONFERIR=""
+for a in "$@"; do case "$a" in --simular) SIMULAR=1 ;; --forcar) FORCAR=1 ;; --final) FINAL=1 ;; --conferir=*) CONFERIR="${a#--conferir=}" ;; esac; done
 HOJE="$(TZ=America/Sao_Paulo date +%F)"
 DOM="https://dgaimoveis.com"
 val() { sed -n "s/^$1=//p" "$SAIDA" | tail -1; }
@@ -24,14 +25,18 @@ conferir_site() {
   grep -q '^Resumo: 0 erros' "$TMP/cadastro-auditoria.txt"
 }
 
+# só a conferência no ar de um imóvel já publicado (teste): --conferir=<código>
+if [ -n "$CONFERIR" ]; then SALTAR=1; else SALTAR=""; fi
+
 if [ -n "$SIMULAR" ]; then
   node ferramentas/importar_proprietario.js --simular ${FORCAR:+--forcar}
   exit 0
 fi
 
 # ---------- 1 e 2: cadastro, atualização e conferência ----------
-PUBLICAR=0; REGISTRO=0
+PUBLICAR=0; REGISTRO=0; RESUMO=""
 for tentativa in 1 2 3 4; do
+  [ -n "$SALTAR" ] && break
   node ferramentas/importar_proprietario.js ${FORCAR:+--forcar} | tee "$SAIDA"
   FORCAR=""
   NOVO_ID="$(val NOVO_ID)"; NOVO_AGORA="$(val NOVO_AGORA)"
@@ -49,7 +54,7 @@ for tentativa in 1 2 3 4; do
   fi
   echo "ERRO: a conferência falhou por outro motivo; nada foi publicado."; echo "RESULTADO=falha"; exit 1
 done
-RESUMO="$(val RESUMO)"
+[ -z "$SALTAR" ] && RESUMO="$(val RESUMO)"
 
 # ---------- 3: publicação ----------
 if [ "$PUBLICAR" = 1 ] || [ "$REGISTRO" = 1 ]; then
@@ -58,7 +63,7 @@ fi
 
 # ---------- 4: conferência no ar ----------
 codigo_hoje() { node -e "const d=(require('./data/importados.json').dias||{})['${HOJE}']||{};console.log(d.novo&&d.novo.codigo||'')" 2> /dev/null || true; }
-NOVO="$(codigo_hoje)"
+NOVO="${CONFERIR:-$(codigo_hoje)}"
 STATUS=0
 if [ -z "$NOVO" ]; then
   echo "Hoje não entrou imóvel novo (${RESUMO:-sem resumo})."
@@ -71,7 +76,8 @@ else
   else
     ok_pag=0
     for i in $(seq 1 20); do
-      if curl -fsS --max-time 30 "${URL}?v=$(date +%s)" 2> /dev/null | grep -q "data-imovel-cod=\"${NOVO}\""; then ok_pag=1; break; fi
+      html="$(curl -fsS --max-time 30 "${URL}?v=$(date +%s)" 2> /dev/null || true)"
+      if grep -q "data-imovel-cod=\"${NOVO}\"" <<< "$html"; then ok_pag=1; break; fi
       sleep 30
     done
     [ "$ok_pag" = 1 ] && echo "NO AR: ${URL}" || { echo "FALHA: a página ${URL} não abriu em 10 minutos (a Hostinger pode não ter publicado)."; STATUS=1; }
@@ -90,7 +96,7 @@ else
     done
     if [ "${#faltam[@]}" = 0 ]; then
       echo "FOTOS: ${NFOTOS} de ${NFOTOS} no ar."
-    elif [ -n "$FINAL" ] && [ $((NFOTOS - ${#faltam[@]})) -ge 5 ]; then
+    elif [ -n "$FINAL" ] && [ -z "$SALTAR" ] && [ $((NFOTOS - ${#faltam[@]})) -ge 5 ]; then
       # revisão final: tira do cadastro as fotos que não chegaram, para a página não ficar com foto quebrada
       node ferramentas/importar_proprietario.js --remover-fotos="${NOVO}:$(IFS=,; echo "${faltam[*]}")"
       if conferir_site; then

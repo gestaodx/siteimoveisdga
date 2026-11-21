@@ -19,6 +19,10 @@ on:
         description: 'Refazer o cadastro de hoje mesmo se já foi feito'
         type: boolean
         default: false
+      conferir:
+        description: 'Só conferir no ar a página e as fotos deste código (teste)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -53,6 +57,7 @@ jobs:
           [ "${{ inputs.simular }}" = "true" ] && OPC="$OPC --simular"
           [ "${{ inputs.forcar }}" = "true" ] && OPC="$OPC --forcar"
           [ "${{ github.event.schedule }}" = "1 9 * * *" ] && OPC="$OPC --final"
+          [ -n "${{ inputs.conferir }}" ] && OPC="$OPC --conferir=${{ inputs.conferir }}"
           bash ferramentas/cadastro_diario.sh $OPC 2>&1 | tee "$RUNNER_TEMP/saida.txt"
 
       - name: Resumo
