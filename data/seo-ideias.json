@@ -48,7 +48,19 @@
   "apartamento com churrasqueira ate r$ 350 mil em bh": "2026-11-20",
   "apartamento com area privativa a venda em contagem": "2026-11-20",
   "chacara a venda em bh": "2026-11-20",
-  "como vender meu apartamento para comprar outro maior": "2026-11-20"
+  "como vender meu apartamento para comprar outro maior": "2026-11-20",
+  "apartamento 3 quartos com suite no bairro estoril bh": "2026-11-21",
+  "apartamento 2 quartos que aceita pet no bairro santa rita bh": "2026-11-21",
+  "apartamento garden 2 quartos com quintal no alvaro camargos bh": "2026-11-21",
+  "cobertura 4 quartos com churrasqueira em bh": "2026-11-21",
+  "imoveis 2 quartos a venda no alvaro camargos bh": "2026-11-21",
+  "apartamento para alugar no cabral contagem": "2026-11-21",
+  "apartamento 3 quartos a venda no arpoador contagem": "2026-11-21",
+  "apartamento com area de lazer ate r$ 700 mil em bh": "2026-11-21",
+  "imovel que aceita financiamento ate r$ 300 mil em bh": "2026-11-21",
+  "casa 3 quartos a venda em bh": "2026-11-21",
+  "chacara a venda em contagem": "2026-11-21",
+  "quanto preciso ganhar para financiar um imovel de 300 mil": "2026-11-21"
  },
  "porCodigo": {
   "2": 3,
@@ -56,8 +68,9 @@
   "6": 2,
   "8": 2,
   "9": 3,
-  "10": 1,
-  "11": 2,
-  "001": 1
+  "10": 2,
+  "11": 3,
+  "12": 1,
+  "001": 2
  }
 }

@@ -1,5 +1,70 @@
 [
   {
+    "data": "2026-11-21",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/como-sair-do-aluguel",
+        "palavrasChave": [
+          "como sair do aluguel",
+          "comprar o primeiro imóvel",
+          "passo a passo para comprar casa",
+          "primeiro apartamento financiado"
+        ],
+        "titulo": "Como sair do aluguel e comprar o primeiro imóvel? | DGA Imóveis",
+        "descricao": "Comece pelo orçamento: descubra quanto cabe por mês e quanto você tem para a entrada, somando poupança e FGTS. Com esses dois números, uma simulação…",
+        "persona": "Rafael"
+      },
+      {
+        "tipo": "busca",
+        "endereco": "https://dgaimoveis.com/venda/apartamentos-3-quartos-em-bh-e-contagem",
+        "palavrasChave": [
+          "apartamento 3 quartos à venda em BH e Contagem",
+          "apartamento 3 quartos BH",
+          "apartamento 3 quartos Contagem",
+          "apartamento 3 quartos com suíte"
+        ],
+        "titulo": "Apartamentos de 3 quartos em BH e Contagem | DGA Imóveis",
+        "descricao": "Apartamentos de 3 quartos em BH e Contagem: 3 opções na DGA Imóveis, de R$ 298.000 a R$ 830.000. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+        "imoveis": 3,
+        "persona": "Camila"
+      },
+      {
+        "tipo": "busca",
+        "endereco": "https://dgaimoveis.com/venda/imoveis-em-funilandia",
+        "palavrasChave": [
+          "imóveis à venda em Funilândia",
+          "casas à venda em Funilândia",
+          "apartamentos à venda em Funilândia",
+          "imobiliária em Funilândia"
+        ],
+        "titulo": "Imóveis à venda em Funilândia | DGA Imóveis",
+        "descricao": "Imóveis à venda em Funilândia: 1 opção na DGA Imóveis, por R$ 490.000. Veja fotos e ficha completa e agende a visita pelo WhatsApp.",
+        "imoveis": 1
+      },
+      {
+        "tipo": "imovel",
+        "endereco": "https://dgaimoveis.com/12/imoveis/venda-apartamento-3-quartos-estoril-belo-horizonte-mg",
+        "palavrasChave": [
+          "apartamento 3 quartos à venda no bairro Estoril, Belo Horizonte",
+          "apartamento à venda em Belo Horizonte",
+          "apartamento Estoril"
+        ],
+        "titulo": "Apartamento com 3 quartos à venda no bairro Estoril, BH | DGA",
+        "descricao": "Apartamento à venda no bairro Estoril, BH por R$ 698.000: 3 quartos (1 suíte), 3 banheiros, 2 vagas, 77 m². Veja 27 fotos e agende a visita. Cód. 12.",
+        "codigo": "12"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 19,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 11,
+      "buscasPublicadas": 17,
+      "imoveis": 11
+    }
+  },
+  {
     "data": "2026-11-20",
     "itens": [
       {
