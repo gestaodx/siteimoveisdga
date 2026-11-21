@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /lead.php
+Disallow: /cadastro.txt
 
 User-agent: Googlebot
 User-agent: Google-Extended
@@ -16,5 +17,6 @@ User-agent: Applebot-Extended
 User-agent: DuckDuckBot
 Allow: /
 Disallow: /lead.php
+Disallow: /cadastro.txt
 
 Sitemap: https://dgaimoveis.com/sitemap.xml
