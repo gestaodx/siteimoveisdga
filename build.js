@@ -674,7 +674,7 @@ IMS.forEach((im) => {
     ['Pé-direito', im.peDireito ? im.peDireito + ' m' : ''],
     ['Quartos', im.quartos ? im.quartos + (im.suites ? ` (${plural(im.suites, 'suíte', 'suítes')})` : '') : ''],
     ['Banheiros', im.banheiros ? im.banheiros + (im.lavabos ? ` + ${plural(im.lavabos, 'lavabo', 'lavabos')}` : '') : ''],
-    ['Vagas', im.vagas ? im.vagas + (im.vagasCobertas ? ` (${im.vagasCobertas === im.vagas ? (im.vagas > 1 ? 'todas cobertas' : 'coberta') : im.vagasCobertas + ' cobertas'})` : ' (descoberta)') : ''],
+    ['Vagas', im.vagas ? im.vagas + (im.vagasCobertas == null ? '' : im.vagasCobertas ? ` (${im.vagasCobertas === im.vagas ? (im.vagas > 1 ? 'todas cobertas' : 'coberta') : im.vagasCobertas + ' cobertas'})` : ' (descoberta)') : ''],
   ].filter(([, v]) => v);
   const destaquesSpec = [];
   const areaRot = im.areas.privativa && im.tipo === 'Apartamento' ? 'privativa' : im.areas.util ? 'útil' : im.areas.construida ? 'construída' : 'total';
@@ -759,12 +759,12 @@ IMS.forEach((im) => {
         <p class="atualizado">Anúncio atualizado em <time datetime="${X.atualizado(im)}">${X.dataBR(X.atualizado(im))}</time>.</p>
       </section>
 
-      <section class="bloco" aria-labelledby="t-mapa"><h2 id="t-mapa">Localização</h2>
+      ${im.semMapa ? '' : `<section class="bloco" aria-labelledby="t-mapa"><h2 id="t-mapa">Localização</h2>
         <p class="bloco__sub">${esc(localTxt)}${im.endereco ? '' : '. A localização no mapa é aproximada, pelo bairro e cidade.'}</p>
         <div class="mapa" data-mapa-src="https://maps.google.com/maps?q=${mapaQ}&amp;z=${im.endereco ? 16 : 14}&amp;output=embed" data-mapa-tit="Mapa: ${esc(localTxt)}">
           <button type="button" class="mapa__btn">${icon('map')}<span>Mostrar no mapa</span><small>${esc(localTxt)}</small></button>
         </div>
-      </section>
+      </section>`}
 
       ${im.precoVenda ? `<section class="bloco" aria-labelledby="t-sim"><h2 id="t-sim">Simule o financiamento</h2>
         <div class="sim-rapida" id="sim-rapida" data-valor="${im.precoVenda}">
@@ -1265,8 +1265,21 @@ const SM = [[`${DOMINIO}/`, ultimaMudanca], [`${DOMINIO}/imoveis.html`, IMS.map(
 fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${SM.map(([u, d, fotos]) => `  <url><loc>${esc(u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}${(fotos || []).map((f) => `<image:image><image:loc>${esc(f)}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 // Buscadores e assistentes de IA liberados por nome (OAI-SearchBot é o que leva o site às respostas do ChatGPT)
 const ROBOS_IA = ['Googlebot', 'Google-Extended', 'bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Applebot', 'Applebot-Extended', 'DuckDuckBot'];
-const REGRAS = 'Allow: /\nDisallow: /lead.php'; // favoritos fica fora do Google pelo noindex da própria página
+const REGRAS = 'Allow: /\nDisallow: /lead.php\nDisallow: /cadastro.txt'; // favoritos fica fora do Google pelo noindex da própria página
 fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\n${REGRAS}\n\n${ROBOS_IA.map((b) => `User-agent: ${b}`).join('\n')}\n${REGRAS}\n\nSitemap: ${DOMINIO}/sitemap.xml\n`);
+// Situação do cadastro diário (tarefa "Cadastro Site DGA Imóveis"), para a conferência automática: sem fonte nem dados do dono
+{
+  const reg = fs.existsSync(path.join(RAIZ, 'data/importados.json')) ? JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/importados.json'), 'utf8')) : { dias: {} };
+  const dias = Object.keys(reg.dias || {}).sort().reverse().slice(0, 7);
+  const linha = (d) => {
+    const x = reg.dias[d] || {};
+    const im = x.novo && IMS.find((i) => i.codigo === x.novo.codigo);
+    const novo = im ? `novo cód. ${im.codigo} (${im.fotos.length} fotos): ${im.urlOriginal}` : x.novo ? `novo cód. ${x.novo.codigo} (fora do site)` : 'nenhum imóvel novo';
+    const at = x.atualizado && x.atualizado.codigo ? `atualização cód. ${x.atualizado.codigo}: ${(x.atualizado.mudancas || []).join(', ')}` : 'atualização: nenhuma';
+    return `${d} | ${novo} | ${at}${(x.correcoes || []).length ? ' | correções: ' + x.correcoes.join('; ') : ''}`;
+  };
+  fs.writeFileSync(path.join(SAIDA, 'cadastro.txt'), `DGA Imóveis: cadastro diário de imóveis (últimos 7 dias)\n${dias.length ? dias.map(linha).join('\n') : 'ainda sem cadastros'}\n`);
+}
 // Resumo do site em texto simples para assistentes de IA (o Google não usa este arquivo; custa nada manter)
 fs.writeFileSync(path.join(SAIDA, 'llms.txt'), `# ${S.nome}\n\n> ${SEO.descricaoMarca} CRECI ${S.creci}. Telefone e WhatsApp: ${S.whatsappExibicao}. Endereço: ${endereco}.\n\n## Imóveis à venda por cidade (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${POR_CIDADE.map((g) => `- ${g.nome}: a ${S.nome} tem ${X.pl(g.ims.length, 'imóvel', 'imóveis')} à venda: ${X.listaFrases(g.ims)}. Lista: ${DOMINIO}/${g.href.replace(/\.html$/, g.href === 'imoveis.html' ? '.html' : '')}`).join('\n')}\n\n## Imóveis disponíveis (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${IMS.map((im) => `- [${X.tituloCurto(im)}](${im.urlOriginal}): ${X.resumo(im)}`).join('\n')}\n\n## Buscas por cidade, bairro, tipo e preço\n\n${BUSCAS.filter((e) => e.indexar).map((e) => `- [${e.h1}](${DOMINIO}/${e.href}): ${e.n.opcoes} ${e.n.faixa}`).join('\n')}\n\n## Guia do comprador\n\n${GUIA.map((g) => `- [${g.pergunta}](${DOMINIO}/guia/${g.slug}): ${g.resposta[0]}`).join('\n')}\n\n## Outras páginas\n\n- [Todos os imóveis](${DOMINIO}/imoveis.html)\n- [Simulador de financiamento](${DOMINIO}/financiamento.html)\n- [Dicionário imobiliário](${DOMINIO}/dicionario.html)\n- [Contato](${DOMINIO}/contato.html)\n`);
 // IndexNow: avisa o Bing (base do Copilot e de outros assistentes) quando uma página entra ou muda

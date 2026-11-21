@@ -13,6 +13,7 @@
  * A lista é gerada por build.js a partir de data/imoveis.json.
  */
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+@ini_set('memory_limit', '512M'); // foto de celular grande ocupa ~50 MB aberta
 
 $LISTA = json_decode(<<<'JSON'
 __LISTA__
@@ -73,6 +74,13 @@ function tratar($bin, $ladoMaior) {
     if (!function_exists('imagecreatefromstring')) return [$bin, null];
     $im = @imagecreatefromstring($bin);
     if (!$im) return [$bin, null];
+    // foto de celular: gira conforme a orientação gravada no arquivo (EXIF), senão aparece deitada
+    if (function_exists('exif_read_data')) {
+        $ex = @exif_read_data('data://image/jpeg;base64,' . base64_encode($bin));
+        $o = $ex && isset($ex['Orientation']) ? (int) $ex['Orientation'] : 1;
+        $giro = [3 => 180, 6 => -90, 8 => 90];
+        if (isset($giro[$o])) { $r = imagerotate($im, $giro[$o], 0); if ($r) { imagedestroy($im); $im = $r; } }
+    }
     if (!imageistruecolor($im)) imagepalettetotruecolor($im);
     $w = imagesx($im); $h = imagesy($im);
     // largura-alvo pelo lado maior: foto em pé (celular) não fica gigante
@@ -81,6 +89,9 @@ function tratar($bin, $ladoMaior) {
         $im = ampliar($im, min($alvo, $w * 2));       // 1º estágio
         $im = nitidez($im, false);
         if (imagesx($im) < $alvo) $im = ampliar($im, $alvo); // 2º estágio
+    } elseif ($w > $alvo) {
+        // foto original grande (celular, 4000 px): reduz para o tamanho do site, a página fica leve
+        $im = ampliar($im, $alvo);
     }
     // nitidez forte só quando a foto foi muito ampliada; foto boa (celular) recebe ajuste leve, sem halos
     $im = nitidez($im, $alvo / $w > 1.6);

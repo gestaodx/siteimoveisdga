@@ -1,0 +1,64 @@
+# DGA Imóveis — tarefa "Cadastro Site DGA Imóveis" (autorizada pelo cliente em 20/11/2026), sem IA.
+# 04:01 (Brasília): cadastra 1 imóvel novo (Proprietário Direto, BH) e atualiza 1 já cadastrado, publica e confere no ar.
+# 05:01 e 06:01: revisões. Só refazem o que faltou ou falhou; na das 06:01, fotos que não baixaram saem do cadastro.
+# Para rodar na hora: aba Actions > "Cadastro diário de imóvel" > Run workflow (marque "simular" para só ver o que faria).
+name: Cadastro diário de imóvel
+
+on:
+  schedule:
+    - cron: '1 7 * * *'
+    - cron: '1 8 * * *'
+    - cron: '1 9 * * *'
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Só simular (não grava nem publica)'
+        type: boolean
+        default: false
+      forcar:
+        description: 'Refazer o cadastro de hoje mesmo se já foi feito'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# mesma fila da rotina de SEO: as duas publicam no site e não podem enviar ao mesmo tempo
+concurrency:
+  group: seo-diario
+  cancel-in-progress: false
+
+jobs:
+  cadastro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cadastro e atualização do dia
+        env:
+          PUB: ${{ runner.temp }}/publicacao
+          RODAPE_COMMIT: ''
+          TZ: America/Sao_Paulo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          OPC=""
+          [ "${{ inputs.simular }}" = "true" ] && OPC="$OPC --simular"
+          [ "${{ inputs.forcar }}" = "true" ] && OPC="$OPC --forcar"
+          [ "${{ github.event.schedule }}" = "1 9 * * *" ] && OPC="$OPC --final"
+          bash ferramentas/cadastro_diario.sh $OPC 2>&1 | tee "$RUNNER_TEMP/saida.txt"
+
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "### Cadastro do dia"
+            grep -E '^(NOVO cód|  página|NO AR|FOTOS|CORRIGIDO|FALHA|AVISO|ERRO|RESUMO|RESULTADO|Hoje não)' "$RUNNER_TEMP/saida.txt" | sed 's/^/    /' || true
+          } >> "$GITHUB_STEP_SUMMARY"
