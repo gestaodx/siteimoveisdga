@@ -32,6 +32,13 @@ const DOMINIO = (S.dominio || 'https://' + MARCADOR).replace(/\/$/, '');
 const X = require('./src/seo.js')({ S, SEO, DOMINIO }); // títulos, descrições, perguntas e dados estruturados
 // tag do Google (Google Ads, contêiner AW-17927346762), enviada pelo cliente em 18/11: logo após o <head> de cada página, uma vez só
 const TAG_GOOGLE = fs.readFileSync(path.join(RAIZ, 'src/tag-google.html'), 'utf8');
+// Pixel da Meta (Meta Ads, id 1150695619826366), enviado pelo cliente em 21/11: o script vai no <head> de cada página, uma vez só;
+// a parte <noscript> (imagem 1x1 para quem está sem JavaScript) vai logo após o <body>, porque imagem não é permitida dentro do <head>
+const PIXEL_META = fs.readFileSync(path.join(RAIZ, 'src/pixel-meta.html'), 'utf8');
+const PIXEL_META_HEAD = PIXEL_META.replace(/<noscript>[\s\S]*?<\/noscript>\n?/, '');
+// alt="" na imagem 1x1: leitores de tela a ignoram (e a conferência do site exige alt em toda imagem); não muda o funcionamento do pixel
+const PIXEL_META_BODY = (PIXEL_META.match(/<noscript>[\s\S]*?<\/noscript>/) || [''])[0].replace('<img ', '<img alt="" ');
+if (!/fbq\('init', '\d+'\)/.test(PIXEL_META_HEAD) || !PIXEL_META_BODY) throw new Error('src/pixel-meta.html fora do formato do Pixel da Meta');
 // conversão do Google Ads (lead): só vale no formato AW-<id>/<rótulo>
 const CONVERSAO_ADS = /^AW-\d+\/[\w-]+$/.test(((S.googleAds || {}).conversao || '').trim()) ? S.googleAds.conversao.trim() : '';
 if ((S.googleAds || {}).conversao && !CONVERSAO_ADS) console.warn('AVISO: googleAds.conversao fora do formato AW-<id>/<rótulo>; conversão desligada.');
@@ -275,7 +282,7 @@ function pagina({ arquivo, titulo, descricao, ativo, corpo, scripts = [], classe
   const html = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-${TAG_GOOGLE}<meta charset="utf-8">
+${TAG_GOOGLE}${PIXEL_META_HEAD}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
@@ -299,6 +306,7 @@ ${og || `<meta property="og:image" content="${esc(DOMINIO)}/assets/img/og-dga.pn
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
 <body class="${classe}" data-root="${r}"${dados ? ' ' + dados : ''}>
+${PIXEL_META_BODY}
 ${SPRITE_PAGINA}
 ${cabecalho(r, ativo)}
 <main id="conteudo" tabindex="-1">
