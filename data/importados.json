@@ -1,0 +1,30 @@
+{
+ "nota": "Cadastro diário (ferramentas/importar_proprietario.js). anuncios: id do portal -> situação; dias: o que cada execução fez.",
+ "anuncios": {
+  "863850711218819676": {
+   "situacao": "ativo",
+   "codigo": "12",
+   "url": "https://www.proprietariodireto.com.br/comprar-apartamento-estoril-belo-horizonte-direto-com-proprietario/863850711218819676",
+   "importadoEm": "2026-11-21",
+   "verificadoEm": "2026-11-21",
+   "ausente": 0
+  }
+ },
+ "dias": {
+  "2026-11-21": {
+   "novo": {
+    "codigo": "12",
+    "id": "863850711218819676",
+    "fotos": 27,
+    "frasesRetiradas": 2
+   },
+   "atualizado": {
+    "codigo": null,
+    "mudancas": [
+     "nenhum para conferir"
+    ]
+   },
+   "ultimaExecucao": "2026-11-21T08:01:44.015Z"
+  }
+ }
+}
