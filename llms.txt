@@ -35,10 +35,12 @@
 - [Apartamentos com área privativa em Belo Horizonte](https://dgaimoveis.com/venda/apartamentos-com-area-privativa-em-belo-horizonte): 2 opções de R$ 520.000 a R$ 830.000
 - [Imóveis para alugar em Contagem](https://dgaimoveis.com/aluguel/imoveis-para-alugar-em-contagem): 1 opção por R$ 1.500 por mês
 - [Casas e coberturas de 4 quartos em Belo Horizonte](https://dgaimoveis.com/venda/imoveis-4-quartos-em-belo-horizonte): 3 opções de R$ 580.000 a R$ 800.000
+- [Apartamentos de 3 quartos em BH e Contagem](https://dgaimoveis.com/venda/apartamentos-3-quartos-em-bh-e-contagem): 3 opções de R$ 298.000 a R$ 830.000
 - [Imóveis à venda na região Noroeste de Belo Horizonte](https://dgaimoveis.com/venda/imoveis-na-regiao-noroeste-de-belo-horizonte): 4 opções de R$ 520.000 a R$ 830.000
 - [Imóveis que aceitam financiamento em BH e região](https://dgaimoveis.com/venda/imoveis-que-aceitam-financiamento): 4 opções de R$ 264.357 a R$ 830.000
 - [Apartamentos até R$ 300 mil em BH e Contagem](https://dgaimoveis.com/venda/apartamentos-ate-300-mil): 3 opções de R$ 225.000 a R$ 298.000
 - [Imóveis à venda em Lagoa Santa](https://dgaimoveis.com/venda/imoveis-em-lagoa-santa): 1 opção por R$ 140.000
+- [Imóveis à venda em Funilândia](https://dgaimoveis.com/venda/imoveis-em-funilandia): 1 opção por R$ 490.000
 
 ## Guia do comprador
 
@@ -52,6 +54,7 @@
 - [Posso financiar um imóvel usado?](https://dgaimoveis.com/guia/financiar-imovel-usado): Sim. Os bancos financiam imóveis usados, e o saldo do FGTS também pode entrar na compra, desde que você e o imóvel atendam às regras do fundo.
 - [Quem pode financiar pelo Minha Casa, Minha Vida em 2026?](https://dgaimoveis.com/guia/minha-casa-minha-vida-2026): Desde abril de 2026, o programa atende famílias com renda bruta de até R$ 13 mil por mês, em quatro faixas: até R$ 3.200 (Faixa 1), até R$ 5 mil (Faixa 2), até R$ 9.600 (Faixa 3) e até R$ 13 mil (Faixa 4).
 - [Posso usar o FGTS para comprar um lote ou terreno?](https://dgaimoveis.com/guia/fgts-para-comprar-lote-ou-terreno): Para comprar só o lote, não. Pelas regras da Caixa, o FGTS não pode ser usado na compra de terreno sem construção ao mesmo tempo.
+- [Como sair do aluguel e comprar o primeiro imóvel?](https://dgaimoveis.com/guia/como-sair-do-aluguel): Comece pelo orçamento: descubra quanto cabe por mês e quanto você tem para a entrada, somando poupança e FGTS. Com esses dois números, uma simulação mostra a faixa de preço que faz sentido procurar.
 
 ## Outras páginas
 
