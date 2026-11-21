@@ -37,5 +37,24 @@ const itens = (h && h.itens) || [];
 itens.forEach((i) => console.log('ESPERADO ' + i.endereco.replace('https://dgaimoveis.com/', '') + '.html'));
 if (h) console.log('FILA guia=' + h.fila.guiaNaFila + ' buscasProntas=' + h.fila.buscasProntas);
 "
+# cadastro diário de imóvel (tarefa "Cadastro Site DGA Imóveis": 04:01, revisões 05:01 e 06:01)
+CAD="$(gh api "repos/${REPO}/actions/workflows/cadastro-diario.yml/runs?per_page=10" \
+  --jq '[.workflow_runs[] | select(.event == "schedule")][0] | "\(.status) \(.conclusion) \(.created_at) \(.html_url)"' 2>&1)" || CAD="erro ${CAD}"
+echo "Cadastro, última execução agendada: ${CAD}"
+case "$CAD" in
+  *" success "*) ;;
+  *) echo "FALHA cadastro: a última execução agendada do cadastro diário não terminou com sucesso."; PROBLEMAS=1 ;;
+esac
+node -e "
+const r = (() => { try { return require('./data/importados.json'); } catch (e) { return { dias: {} }; } })();
+const d = (r.dias || {})['${HOJE}'];
+if (!d) { console.log('FALHA cadastro: nenhum registro do cadastro de hoje em data/importados.json'); process.exit(1); }
+const ims = require('./data/imoveis.json');
+const im = d.novo && ims.find((i) => i.codigo === d.novo.codigo);
+console.log('CADASTRO hoje: ' + (im ? 'cód. ' + im.codigo + ', ' + im.tipo.toLowerCase() + ' no ' + im.bairro + ', ' + im.fotos.length + ' fotos, https://dgaimoveis.com/' + parseInt(im.codigo, 10) + '/imoveis/' + im.slug : 'nenhum imóvel novo dentro das regras')
+  + ' | atualização: ' + (d.atualizado && d.atualizado.codigo ? 'cód. ' + d.atualizado.codigo + ' (' + (d.atualizado.mudancas || []).join(', ') + ')' : 'nenhuma')
+  + ((d.correcoes || []).length ? ' | correções: ' + d.correcoes.join('; ') : ''));
+" || PROBLEMAS=1
+
 [ "$PROBLEMAS" = 0 ] && echo "RESULTADO=ok" || echo "RESULTADO=falha"
 exit "$PROBLEMAS"
