@@ -42,7 +42,6 @@
     },
     "extras": [],
     "fotos": [
-      "pd-18819676-01.jpg",
       "pd-18819676-02.jpg",
       "pd-18819676-03.jpg",
       "pd-18819676-04.jpg",
@@ -71,7 +70,6 @@
       "pd-18819676-27.jpg"
     ],
     "fotosOrigem": [
-      "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/whatsapp-image-2026-11-17-at-102751.jpeg",
       "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3932.jpeg",
       "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3931.jpeg",
       "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/img-3930.jpeg",
@@ -107,7 +105,8 @@
       "atualizadoEm": "2026-11-18",
       "importadoEm": "2026-11-21",
       "fotos": "arquivos originais enviados ao portal, sem marca d'água; cadastro diário autorizado pelo cliente (tarefa \"Cadastro Site DGA Imóveis\", 20/11/2026)"
-    }
+    },
+    "atualizado": "2026-11-21"
   },
   {
     "codigo": "11",

@@ -45,6 +45,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Leitor de texto das fotos (OCR), para barrar panfleto com telefone ou contato do dono
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por imagemagick > /dev/null
+          tesseract --version | head -1
+
       - name: Cadastro e atualização do dia
         env:
           PUB: ${{ runner.temp }}/publicacao

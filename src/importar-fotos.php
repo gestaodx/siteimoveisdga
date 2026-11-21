@@ -135,5 +135,17 @@ if ($antigasOk) {
     if (!is_file($trava_inst)) salvar($trava_inst, date('c') . " (importador automático)\n");
 }
 
+// fotos do cadastro diário (pd-*) que saíram do site (foto excluída ou imóvel removido): apaga do servidor
+$removidas = 0;
+if (is_array($LISTA) && count($LISTA) >= 10) {
+    $usadas = [];
+    foreach ($LISTA as $f) $usadas[basename($f['arquivo'])] = true;
+    foreach (['mini', 'original'] as $sub) {
+        foreach ((array) @glob("$RAIZ/$sub/pd-*") as $arq) {
+            if (!isset($usadas[basename($arq)]) && @unlink($arq) && $sub === 'mini') $removidas++;
+        }
+    }
+}
+
 echo date('Y-m-d H:i:s') . " | novas: $novas | já existiam: $existentes | falhas: " . count($falhas)
-    . ($falhas ? ' (' . implode(', ', $falhas) . ')' : '') . "\n";
+    . ($falhas ? ' (' . implode(', ', $falhas) . ')' : '') . " | removidas: $removidas\n";

@@ -7,7 +7,14 @@
    "url": "https://www.proprietariodireto.com.br/comprar-apartamento-estoril-belo-horizonte-direto-com-proprietario/863850711218819676",
    "importadoEm": "2026-11-21",
    "verificadoEm": "2026-11-21",
-   "ausente": 0
+   "ausente": 0,
+   "fotosExcluidas": [
+    {
+     "url": "https://d23fj4m7c5vmpw.cloudfront.net/properties/863850711218819676/whatsapp-image-2026-11-17-at-102751.jpeg",
+     "motivo": "banner com telefone, e-mail e nome do dono (pedido do cliente em 21/11)",
+     "em": "2026-11-21"
+    }
+   ]
   }
  },
  "dias": {
@@ -24,7 +31,10 @@
      "nenhum para conferir"
     ]
    },
-   "ultimaExecucao": "2026-11-21T08:01:44.015Z"
+   "ultimaExecucao": "2026-11-21T08:01:44.015Z",
+   "correcoes": [
+    "cód. 12: 1 foto(s) retirada(s) (banner com telefone, e-mail e nome do dono (pedido do cliente em 21/11))"
+   ]
   }
  }
 }

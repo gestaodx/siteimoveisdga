@@ -223,4 +223,18 @@ function problemas(im) {
 }
 
 
-if (typeof module !== 'undefined') module.exports = { semAcento, slug, entidades, frasePermitida, temTelefone, nomesDoDono, paragrafos, caixaDeFrase, limparTitulo, num, tipoDe, regiaoDe, fotosDe, montar, problemas, MIN_FOTOS };
+// Texto lido por OCR numa foto do anúncio: diz por que a foto não pode ir para o site ('' = pode).
+// Pega panfleto/banner com telefone, e-mail, nome do dono ou contato (ex.: arte "Agende sua visita" com o WhatsApp do dono).
+function fotoComContato(texto, nomes) {
+  const t = String(texto || '');
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(t)) return 'e-mail na imagem';
+  if (temTelefone(t)) return 'telefone na imagem';
+  if (/\b(contato|whats\s*app|zap|telefone|tel|tlf|fone|celular|e-?mail|ligue|creci|corretor|corretora|imobili[aá]ria|propriet[aá]ri[oa])\b/i.test(t)) return 'contato na imagem';
+  const n = semAcento(t).toLowerCase();
+  if ((nomes || []).some((x) => new RegExp(`\\b${x}\\b`).test(n))) return 'nome do dono na imagem';
+  const palavras = (t.match(/\p{L}{3,}/gu) || []).length;
+  if (palavras >= 25) return `muito texto na imagem (${palavras} palavras): provável panfleto`;
+  return '';
+}
+
+if (typeof module !== 'undefined') module.exports = { semAcento, slug, entidades, frasePermitida, temTelefone, nomesDoDono, paragrafos, caixaDeFrase, limparTitulo, num, tipoDe, regiaoDe, fotosDe, montar, problemas, fotoComContato, MIN_FOTOS };
