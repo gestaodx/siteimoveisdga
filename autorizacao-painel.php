@@ -55,10 +55,35 @@ if (empty($_SESSION['adm'])) {
 <?php if ($erroLogin): ?><div class="aviso erro" role="alert"><p><?= e($erroLogin) ?></p></div><?php endif; ?>
 <form method="post" action="<?= $PAINEL ?>" class="caixa" style="padding-top:20px">
 <input type="hidden" name="acao" value="entrar"><input type="hidden" name="chave" value="<?= e($_SESSION['chave']) ?>">
-<div class="campo"><label for="codigo">Código de acesso</label><input type="password" id="codigo" name="codigo" autocomplete="current-password" required autofocus></div>
+<div class="campo"><label for="codigo">Código de acesso</label>
+<div class="senha"><input type="password" id="codigo" name="codigo" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required autofocus>
+<button type="button" id="ver-codigo" aria-controls="codigo" aria-pressed="false" aria-label="Mostrar código"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18"/></svg><span>Mostrar</span></button></div></div>
 <button class="enviar" type="submit" style="margin-bottom:12px">Entrar</button>
 </form>
-</main></body></html>
+</main>
+<style>
+.senha { position: relative; }
+.senha input { padding-right: 112px; }
+.senha button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; font: inherit; font-size: .875rem; font-weight: 650; color: var(--cobalto); background: none; border: 0; border-radius: 6px; padding: 8px 10px; cursor: pointer; min-height: 40px; }
+.senha button:hover { background: var(--cobalto-50); }
+.senha button .risco { display: none; }
+.senha button[aria-pressed=true] .risco { display: inline; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById('ver-codigo'), i = document.getElementById('codigo'), t = b.querySelector('span');
+  b.addEventListener('click', function () {
+    var ver = i.type === 'password';
+    i.type = ver ? 'text' : 'password';
+    b.setAttribute('aria-pressed', ver); b.setAttribute('aria-label', ver ? 'Esconder código' : 'Mostrar código');
+    t.textContent = ver ? 'Esconder' : 'Mostrar';
+    i.focus(); var n = i.value.length; try { i.setSelectionRange(n, n); } catch (e) {}
+  });
+  // ao entrar, volta a esconder (o navegador não guarda o código visível)
+  i.form.addEventListener('submit', function () { i.type = 'password'; });
+})();
+</script>
+</body></html>
 <?php
     exit;
 }
