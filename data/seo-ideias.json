@@ -60,17 +60,30 @@
   "imovel que aceita financiamento ate r$ 300 mil em bh": "2026-11-21",
   "casa 3 quartos a venda em bh": "2026-11-21",
   "chacara a venda em contagem": "2026-11-21",
-  "quanto preciso ganhar para financiar um imovel de 300 mil": "2026-11-21"
+  "quanto preciso ganhar para financiar um imovel de 300 mil": "2026-11-21",
+  "apartamento 3 quartos com 2 vagas em bh": "2026-11-22",
+  "lote ate r$ 150 mil em lagoa santa": "2026-11-22",
+  "casa 4 quartos que aceita financiamento no alvaro camargos bh": "2026-11-22",
+  "apartamento 2 quartos a venda no barreiro bh": "2026-11-22",
+  "apartamento 3 quartos a venda no alvaro camargos bh": "2026-11-22",
+  "apartamento a venda no arpoador contagem": "2026-11-22",
+  "apartamento 3 quartos a venda no estoril bh": "2026-11-22",
+  "apartamento com area de lazer a venda em bh": "2026-11-22",
+  "apartamento com 2 vagas a venda em bh": "2026-11-22",
+  "cobertura a venda em contagem": "2026-11-22",
+  "casa 2 quartos a venda em bh": "2026-11-22",
+  "vale a pena sair do aluguel em bh": "2026-11-22"
  },
  "porCodigo": {
-  "2": 3,
+  "2": 4,
   "5": 2,
   "6": 2,
+  "7": 1,
   "8": 2,
   "9": 3,
-  "10": 2,
+  "10": 3,
   "11": 3,
-  "12": 1,
+  "12": 2,
   "001": 2
  }
 }

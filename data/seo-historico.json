@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-22",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/imposto-de-renda-ao-vender-imovel-para-comprar-outro",
+        "palavrasChave": [
+          "imposto de renda na venda de imóvel",
+          "ganho de capital na venda de imóvel",
+          "isenção de 180 dias na venda de imóvel",
+          "vender imóvel para comprar outro"
+        ],
+        "titulo": "Vender imóvel para comprar outro paga Imposto de Renda? | DGA",
+        "descricao": "Depende. O Imposto de Renda incide sobre o lucro da venda, chamado ganho de capital, com alíquota a partir de 15%. A lei prevê isenções, e a mais usada…",
+        "persona": "Camila"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 18,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 12,
+      "buscasPublicadas": 17,
+      "imoveis": 11
+    }
+  },
+  {
     "data": "2026-11-21",
     "itens": [
       {
