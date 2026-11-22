@@ -1340,7 +1340,7 @@ RewriteCond %{REQUEST_URI} !/index\\.html$
 RewriteRule ^ /%1 [R=301,L]
 
 # Arquivos internos: não abrem pelo navegador
-<FilesMatch "^(seguranca|leads)-relatorio\\.php$">
+<FilesMatch "^((seguranca|leads|autorizacoes)-relatorio|autorizacao-comum)\\.php$">
   Require all denied
 </FilesMatch>
 
@@ -1412,6 +1412,11 @@ if (!S.dominio) {
   fs.copyFileSync(path.join(RAIZ, 'src/leads-relatorio.php'), path.join(SAIDA, 'leads-relatorio.php'));
   fs.writeFileSync(path.join(SAIDA, 'seguranca-relatorio.php'), fs.readFileSync(path.join(RAIZ, 'src/seguranca-relatorio.php'), 'utf8').replace('__MODO__', SEG.modo === 'bloquear' ? 'bloquear' : 'observar'));
   fs.writeFileSync(path.join(SAIDA, 'lead.php'), fs.readFileSync(path.join(RAIZ, 'src/lead.php'), 'utf8').replace('__EMAIL_LEADS__', (S.emailLeads || '').replace(/'/g, '')));
+  // autorização de cadastro no site com assinatura (páginas privadas, fora do menu e do Google; pedido do cliente em 22/11/2026)
+  const HASH_PAINEL = fs.readFileSync(path.join(RAIZ, 'src/autorizacao-painel.hash'), 'utf8').trim();
+  if (!/^\$2y\$\d\d\$[./A-Za-z0-9]{53}$/.test(HASH_PAINEL)) throw new Error('src/autorizacao-painel.hash inválido');
+  fs.writeFileSync(path.join(SAIDA, 'autorizacao-comum.php'), fs.readFileSync(path.join(RAIZ, 'src/autorizacao-comum.php'), 'utf8').replace('__HASH_PAINEL__', HASH_PAINEL));
+  for (const f of ['autorizacao.php', 'autorizacao-painel.php', 'autorizacoes-relatorio.php']) fs.copyFileSync(path.join(RAIZ, 'src', f), path.join(SAIDA, f));
   console.log(`Importador de fotos: ${lista.length} fotos na lista`);
 }
 
