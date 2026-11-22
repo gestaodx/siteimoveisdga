@@ -1,5 +1,8 @@
 # Cadastro diário de imóvel (tarefa "Cadastro Site DGA Imóveis")
 
+**PAUSADO em 22/11/2026, às 13h14, a pedido do cliente: "Não quero que nenhum imóvel seja colocado no site DGA Imóveis".**
+O workflow "Cadastro diário de imóvel" está desativado no GitHub. Só volte a ativá-lo se o cliente pedir.
+
 Autorizado pelo cliente em 20/11/2026: 1 imóvel novo e a atualização de 1 imóvel por dia, a partir da lista de
 imóveis à venda em Belo Horizonte do portal Proprietário Direto. Roda sozinho, sem IA.
 

@@ -38,6 +38,11 @@ itens.forEach((i) => console.log('ESPERADO ' + i.endereco.replace('https://dgaim
 if (h) console.log('FILA guia=' + h.fila.guiaNaFila + ' buscasProntas=' + h.fila.buscasProntas);
 "
 # cadastro diário de imóvel (tarefa "Cadastro Site DGA Imóveis": 04:01, revisões 05:01 e 06:01)
+# PAUSADO a pedido do cliente em 22/11/2026 (workflow desativado no GitHub): só confere se continua parado.
+ESTADO_CAD="$(gh api "repos/${REPO}/actions/workflows/cadastro-diario.yml" --jq .state 2>&1)" || ESTADO_CAD="erro ${ESTADO_CAD}"
+if [ "$ESTADO_CAD" != "active" ]; then
+  echo "CADASTRO: pausado a pedido do cliente (workflow ${ESTADO_CAD}); nenhum imóvel novo entra no site."
+else
 CAD="$(gh api "repos/${REPO}/actions/workflows/cadastro-diario.yml/runs?per_page=10" \
   --jq '[.workflow_runs[] | select(.event == "schedule")][0] | "\(.status) \(.conclusion) \(.created_at) \(.html_url)"' 2>&1)" || CAD="erro ${CAD}"
 echo "Cadastro, última execução agendada: ${CAD}"
@@ -55,6 +60,8 @@ console.log('CADASTRO hoje: ' + (im ? 'cód. ' + im.codigo + ', ' + im.tipo.toLo
   + ' | atualização: ' + (d.atualizado && d.atualizado.codigo ? 'cód. ' + d.atualizado.codigo + ' (' + (d.atualizado.mudancas || []).join(', ') + ')' : 'nenhuma')
   + ((d.correcoes || []).length ? ' | correções: ' + d.correcoes.join('; ') : ''));
 " || PROBLEMAS=1
+
+fi
 
 [ "$PROBLEMAS" = 0 ] && echo "RESULTADO=ok" || echo "RESULTADO=falha"
 exit "$PROBLEMAS"
