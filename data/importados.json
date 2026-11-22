@@ -2,7 +2,7 @@
  "nota": "Cadastro diário (ferramentas/importar_proprietario.js). anuncios: id do portal -> situação; dias: o que cada execução fez.",
  "anuncios": {
   "863850711218819676": {
-   "situacao": "ativo",
+   "situacao": "removido",
    "codigo": "12",
    "url": "https://www.proprietariodireto.com.br/comprar-apartamento-estoril-belo-horizonte-direto-com-proprietario/863850711218819676",
    "importadoEm": "2026-11-21",
@@ -14,10 +14,12 @@
      "motivo": "banner com telefone, e-mail e nome do dono (pedido do cliente em 21/11)",
      "em": "2026-11-21"
     }
-   ]
+   ],
+   "motivo": "retirado do site a pedido do cliente em 22/11/2026 (cadastro automático pausado)",
+   "removidoEm": "2026-11-22"
   },
   "863850711218817943": {
-   "situacao": "ativo",
+   "situacao": "removido",
    "codigo": "13",
    "url": "https://www.proprietariodireto.com.br/comprar-cobertura-heliopolis-belo-horizonte-direto-com-proprietario/863850711218817943",
    "importadoEm": "2026-11-22",
@@ -29,7 +31,9 @@
      "motivo": "muito texto na imagem (38 palavras): provável panfleto",
      "em": "2026-11-22"
     }
-   ]
+   ],
+   "motivo": "retirado do site a pedido do cliente em 22/11/2026 (cadastro automático pausado)",
+   "removidoEm": "2026-11-22"
   }
  },
  "dias": {
@@ -64,7 +68,10 @@
      "sem mudança"
     ]
    },
-   "ultimaExecucao": "2026-11-22T12:11:15.450Z"
+   "ultimaExecucao": "2026-11-22T12:11:15.450Z",
+   "correcoes": [
+    "cód. 12 e cód. 13 retirados do site a pedido do cliente; cadastro automático pausado"
+   ]
   }
  }
 }
