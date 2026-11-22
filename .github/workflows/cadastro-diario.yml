@@ -52,6 +52,8 @@ jobs:
           tesseract --version | head -1
 
       - name: Cadastro e atualização do dia
+        # shell: bash explícito = com pipefail; sem ele, um erro do script some no "| tee" e a execução fica verde
+        shell: bash
         env:
           PUB: ${{ runner.temp }}/publicacao
           RODAPE_COMMIT: ''

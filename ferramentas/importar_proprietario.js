@@ -268,7 +268,7 @@ async function main() {
           resumo.push(`atualização: cód. ${a.codigo} saiu do site (anúncio saiu do ar no portal)`);
         } else resumo.push(`atualização: anúncio do cód. ${a.codigo} não está no ar; confere de novo na próxima vez antes de tirar do site`);
         DIA.atualizado = { codigo: a.codigo, mudancas: [a.situacao === 'removido' ? 'removido' : 'fora do ar (1ª vez)'] };
-      } else {
+      } else try {
         const { im: novo, problemas: pr } = montar({ ...prop, url: a.url }, a.codigo, antes);
         // fotos já excluídas não voltam; fotos novas no anúncio passam pelo OCR
         const excl = new Set((a.fotosExcluidas || []).map((x) => x.url));
@@ -299,6 +299,11 @@ async function main() {
           resumo.push(`atualização cód. ${a.codigo}: ${mud.join(', ')}`);
         } else resumo.push(`atualização cód. ${a.codigo}: conferido, sem mudança`);
         DIA.atualizado = { codigo: a.codigo, mudancas: mud.length ? mud : ['sem mudança'] };
+      } catch (e) {
+        // erro só na atualização: o cadastro novo do dia continua valendo; a revisão seguinte tenta de novo
+        log(`ERRO na atualização do cód. ${a.codigo}: ${e.message}`);
+        resumo.push(`atualização cód. ${a.codigo}: erro (${e.message.slice(0, 120)}); fica para a próxima`);
+        DIA.atualizado = null;
       }
     }
   }

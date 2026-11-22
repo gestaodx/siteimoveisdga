@@ -107,7 +107,15 @@ const TIPOS = {
   'area privativa': ['Apartamento', 'Área privativa'], 'apartamento garden': ['Apartamento', 'Área privativa / Garden'], studio: ['Apartamento', 'Studio'],
   'lote/terreno': ['Área', 'Lote'], terreno: ['Área', 'Lote'], lote: ['Área', 'Lote'], chacara: ['Chácara', ''], sitio: ['Chácara', 'Sítio'],
 };
-const tipoDe = (p) => TIPOS[semAcento(typeof p.property_type === 'object' && p.property_type ? p.property_type.name || p.property_type.title : p.property_type).toLowerCase().trim()] || null;
+// a lista usa property_type; a página do anúncio pode usar kind/type (texto ou objeto {name|title|label})
+const textoDe = (v) => (v && typeof v === 'object' ? v.name || v.title || v.label || v.slug || '' : v || '');
+const tipoDe = (p) => {
+  for (const v of [p.property_type, p.kind, p.type]) {
+    const t = TIPOS[semAcento(textoDe(v)).toLowerCase().replace(/-/g, ' ').trim()];
+    if (t) return t;
+  }
+  return null;
+};
 
 // regionais de BH (Prefeitura) para os bairros mais comuns; bairro fora da lista fica sem região
 const REGIONAIS = {
@@ -145,14 +153,15 @@ function fotosDe(p) {
 
 function montar(p, codigo, existente, HOJE) {
   const nomes = nomesDoDono(p);
-  const t = tipoDe(p);
-  if (!t) throw new Error('tipo não residencial: ' + JSON.stringify(p.property_type));
+  // na atualização, tipo, bairro e região vêm do cadastro já feito (a página do anúncio usa outros nomes de campo)
+  const t = existente ? [existente.tipo, existente.subtipo || ''] : tipoDe(p);
+  if (!t) throw new Error('tipo não residencial: ' + JSON.stringify(textoDe(p.property_type || p.kind || p.type)) + ' (campos: ' + Object.keys(p).filter((k) => k !== 'user').join(',') + ')');
   const [tipo, subtipo0] = t;
-  const bruto = String(p.neighborhood && p.neighborhood.name || '').trim();
+  const bruto = String(textoDe(p.neighborhood) || p.neighborhood_name || '').trim();
   const mb = bruto.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
-  const bairro = mb ? mb[1] : bruto;
-  const cidade = 'Belo Horizonte';
-  const regiao = regiaoDe(bairro, mb && mb[2]);
+  const bairro = existente ? existente.bairro : mb ? mb[1] : bruto;
+  const cidade = existente ? existente.cidade : 'Belo Horizonte';
+  const regiao = existente ? existente.regiao : regiaoDe(bairro, mb && mb[2]);
   const { paragrafos: desc, retiradas } = paragrafos(p.desc, nomes, [bairro]);
   const textoTodo = semAcento(`${p.title} ${desc.join(' ')}`).toLowerCase();
   const quartos = parseInt(p.room, 10) || 0;
@@ -237,4 +246,4 @@ function fotoComContato(texto, nomes) {
   return '';
 }
 
-if (typeof module !== 'undefined') module.exports = { semAcento, slug, entidades, frasePermitida, temTelefone, nomesDoDono, paragrafos, caixaDeFrase, limparTitulo, num, tipoDe, regiaoDe, fotosDe, montar, problemas, fotoComContato, MIN_FOTOS };
+if (typeof module !== 'undefined') module.exports = { semAcento, slug, entidades, frasePermitida, temTelefone, nomesDoDono, paragrafos, caixaDeFrase, limparTitulo, num, tipoDe, regiaoDe, fotosDe, montar, problemas, fotoComContato, textoDe, MIN_FOTOS };
