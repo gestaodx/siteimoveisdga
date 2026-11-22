@@ -1,2 +1,3 @@
 DGA Imóveis: cadastro diário de imóveis (últimos 7 dias)
+2026-11-22 | novo cód. 13 (34 fotos): https://dgaimoveis.com/13/imoveis/venda-cobertura-3-quartos-heliopolis-belo-horizonte-mg | atualização cód. 12: sem mudança
 2026-11-21 | novo cód. 12 (26 fotos): https://dgaimoveis.com/12/imoveis/venda-apartamento-3-quartos-estoril-belo-horizonte-mg | atualização: nenhuma | correções: cód. 12: 1 foto(s) retirada(s) (banner com telefone, e-mail e nome do dono (pedido do cliente em 21/11))
