@@ -51,3 +51,4 @@ if (($argv[1] ?? '') === 'acessos') {
 // contatos do pop-up (lidos pela verificação diária e copiados para o registro no Claude)
 if (is_file(__DIR__ . '/leads-relatorio.php')) { echo "\n"; $argv = [$argv[0] ?? '', '168']; include __DIR__ . '/leads-relatorio.php'; }
 if (is_file(__DIR__ . '/autorizacoes-relatorio.php')) { echo "\n"; include __DIR__ . '/autorizacoes-relatorio.php'; }
+if (is_file(__DIR__ . '/olx-diagnostico.php')) include __DIR__ . '/olx-diagnostico.php';
