@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-23",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/tabela-sac-ou-price",
+        "palavrasChave": [
+          "tabela SAC ou Price",
+          "diferença entre SAC e Price",
+          "qual o melhor sistema de amortização",
+          "parcelas decrescentes financiamento"
+        ],
+        "titulo": "Tabela SAC ou Price: qual é a diferença? | DGA Imóveis",
+        "descricao": "No SAC, a amortização é constante: as parcelas começam mais altas e diminuem ao longo do contrato. Na Price, as parcelas são iguais do início ao fim,…",
+        "persona": "Rafael e Marcos"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 17,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 13,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-22",
     "itens": [
       {
