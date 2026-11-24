@@ -84,19 +84,31 @@
   "apartamento com suite ate r$ 700 mil na grande bh": "2026-11-23",
   "lote a venda em contagem": "2026-11-23",
   "casa a venda em nova lima": "2026-11-23",
-  "entrada parcelada na compra de imovel": "2026-11-23"
+  "entrada parcelada na compra de imovel": "2026-11-23",
+  "lote a venda no parque das borboletas lagoa santa": "2026-11-24",
+  "cobertura 4 quartos que aceita financiamento em bh": "2026-11-24",
+  "casa 4 quartos a venda na regiao noroeste bh": "2026-11-24",
+  "apartamento 2 quartos com churrasqueira em bh": "2026-11-24",
+  "imoveis a venda no bairro santa rita bh": "2026-11-24",
+  "imoveis a venda no eldorado contagem": "2026-11-24",
+  "imoveis a venda no coracao eucaristico bh": "2026-11-24",
+  "apartamento que aceita pet a venda em bh": "2026-11-24",
+  "apartamento 3 quartos com suite a venda em bh": "2026-11-24",
+  "lote a venda em nova lima": "2026-11-24",
+  "cobertura a venda em betim": "2026-11-24",
+  "imovel com armarios embutidos vale mais": "2026-11-24"
  },
  "porCodigo": {
   "2": 4,
   "4": 1,
-  "5": 2,
+  "5": 3,
   "6": 2,
-  "7": 1,
+  "7": 2,
   "8": 3,
   "9": 4,
-  "10": 3,
+  "10": 4,
   "11": 4,
   "12": 2,
-  "001": 2
+  "001": 3
  }
 }

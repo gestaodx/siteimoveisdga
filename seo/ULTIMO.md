@@ -1,4 +1,4 @@
-# Lista SEO/GEO de 23/11/2026
+# Lista SEO/GEO de 24/11/2026
 
 12 palavras-chave novas para Belo Horizonte, Contagem e Grande BH, cada uma com título (até 66 caracteres) e descrição (até 155) prontos para usar. Lista montada automaticamente, sem IA, a partir do estoque do dia (10 imóveis), do banco de bairros e cidades e do estudo de personas (Rafael, Camila e Marcos). Nenhuma palavra repete as dos dias anteriores nem as que já têm página no site.
 
@@ -6,104 +6,104 @@ Prioridade alta: já existe imóvel no estoque para a busca. Média: tema ou per
 
 ## Publicado hoje no site
 
-- Tabela SAC ou Price: qual é a diferença? | DGA Imóveis — https://dgaimoveis.com/guia/tabela-sac-ou-price
+- Como funciona a avaliação do imóvel pelo banco? | DGA Imóveis — https://dgaimoveis.com/guia/avaliacao-do-imovel-pelo-banco
 
 ## Imóveis do estoque
 
-### apartamento garden 2 quartos com suíte no Álvaro Camargos BH
+### lote à venda no Parque das Borboletas Lagoa Santa
 
-- Título: Apartamento garden de 2 quartos com suíte no Álvaro Camargos, BH
-- Descrição: Apartamento com área privativa e suíte à venda no Álvaro Camargos, BH por R$ 520.000: 2 quartos (1 suíte), 2 banheiros, 1 vaga, 101,5 m². Cód. 11.
-- Estoque: 1 imóvel (Cód. 11) | Persona: Camila | Prioridade: alta
-- Onde usar: Anúncio Cód. 11: usar no texto do anúncio, nas legendas das fotos, nos portais e em post no Perfil da Empresa no Google.
-- Anúncio: https://dgaimoveis.com/11/imoveis/venda-area-privativa-2-quartos-alvaro-camargos-belo-horizonte-mg
+- Título: Lote à venda no Parque das Borboletas, Lagoa Santa | DGA Imóveis
+- Descrição: Lote à venda no Parque das Borboletas, Lagoa Santa por R$ 140.000: 428 m². Cód. 7. Veja fotos e agende a visita pelo WhatsApp.
+- Estoque: 1 imóvel (Cód. 7) | Persona: geral | Prioridade: alta
+- Onde usar: Anúncio Cód. 7: usar no texto do anúncio, nas legendas das fotos, nos portais e em post no Perfil da Empresa no Google.
+- Anúncio: https://dgaimoveis.com/7/imoveis/venda-area-belo-horizonte-mg
 
-### chácara 4 quartos com 2 vagas em Funilândia
+### cobertura 4 quartos que aceita financiamento em BH
 
-- Título: Chácara de 4 quartos com 2 vagas em Funilândia | DGA Imóveis
-- Descrição: Chácara com 2 vagas à venda em Funilândia por R$ 490.000: 4 quartos (2 suítes), 3 banheiros, 6 vagas, 220 m². Cód. 8. Veja fotos e agende a visita.
-- Estoque: 1 imóvel (Cód. 8) | Persona: Camila | Prioridade: alta
-- Onde usar: Anúncio Cód. 8: usar no texto do anúncio, nas legendas das fotos, nos portais e em post no Perfil da Empresa no Google.
-- Anúncio: https://dgaimoveis.com/8/imoveis/venda-chacara-4-quartos-belo-horizonte-mg
+- Título: Cobertura com 4 quartos que aceita financiamento em BH | DGA
+- Descrição: Cobertura à venda em BH por R$ 800.000: 4 quartos (1 suíte), 3 banheiros, 3 vagas, 193 m². Aceita financiamento. Cód. 001. Veja fotos e agende a visita.
+- Estoque: 1 imóvel (Cód. 001) | Persona: Rafael | Prioridade: alta
+- Onde usar: Anúncio Cód. 001: usar no texto do anúncio, nas legendas das fotos, nos portais e em post no Perfil da Empresa no Google.
+- Anúncio: https://dgaimoveis.com/1/imoveis/venda-cobertura-4-quartos-belo-horizonte-mg
 
-### área privativa 3 quartos com elevador no Álvaro Camargos BH
+### casa 4 quartos à venda na região Noroeste BH
 
-- Título: Área privativa de 3 quartos com elevador no Álvaro Camargos, BH
-- Descrição: Apartamento com área privativa e elevador à venda no Álvaro Camargos, BH por R$ 830.000: 3 quartos (1 suíte), 3 banheiros, 2 vagas, 70 m². Cód. 9.
-- Estoque: 1 imóvel (Cód. 9) | Persona: Camila | Prioridade: alta
-- Onde usar: Anúncio Cód. 9: usar no texto do anúncio, nas legendas das fotos, nos portais e em post no Perfil da Empresa no Google.
-- Anúncio: https://dgaimoveis.com/9/imoveis/venda-apartamento-3-quartos-alvaro-camargos-belo-horizonte-mg
+- Título: Casa com 4 quartos à venda na região Noroeste, BH | DGA Imóveis
+- Descrição: Casa à venda no Padre Eustáquio, BH por R$ 580.000: 4 quartos, 2 banheiros, 100 m². Cód. 5. Veja fotos e agende a visita pelo WhatsApp.
+- Estoque: 1 imóvel (Cód. 5) | Persona: geral | Prioridade: alta
+- Onde usar: Anúncio Cód. 5: usar no texto do anúncio, nas legendas das fotos, nos portais e em post no Perfil da Empresa no Google.
+- Anúncio: https://dgaimoveis.com/5/imoveis/venda-casa-4-quartos-belo-horizonte-mg
 
-### apartamento 2 quartos até R$ 250 mil em Contagem
+### apartamento 2 quartos com churrasqueira em BH
 
-- Título: Apartamento com 2 quartos até R$ 250 mil em Contagem | DGA Imóveis
-- Descrição: Apartamento à venda no Cabral, Contagem por R$ 225.000: 2 quartos, 1 banheiro, 1 vaga, 45 m². Cód. 4. Veja fotos e agende a visita pelo WhatsApp.
-- Estoque: 1 imóvel (Cód. 4) | Persona: geral | Prioridade: alta
-- Onde usar: Anúncio Cód. 4: usar no texto do anúncio, nas legendas das fotos, nos portais e em post no Perfil da Empresa no Google.
-- Anúncio: https://dgaimoveis.com/4/imoveis/venda-apartamento-2-quartos-cabral-contagem-mg
+- Título: Apartamento de 2 quartos com churrasqueira em BH | DGA Imóveis
+- Descrição: Apartamento com churrasqueira à venda no bairro Santa Rita, BH por R$ 264.357: 2 quartos, 1 banheiro, 1 vaga, 55 m². Aceita financiamento. Cód. 10.
+- Estoque: 1 imóvel (Cód. 10) | Persona: geral | Prioridade: alta
+- Onde usar: Anúncio Cód. 10: usar no texto do anúncio, nas legendas das fotos, nos portais e em post no Perfil da Empresa no Google.
+- Anúncio: https://dgaimoveis.com/10/imoveis/venda-apartamento-2-quartos-santa-rita-barreiro-belo-horizonte-mg
 
 ## Bairros de BH e Contagem
 
-### apartamento à venda no bairro Santa Rita BH
+### imóveis à venda no bairro Santa Rita BH
 
-- Título: Apartamentos à venda no bairro Santa Rita, BH | DGA Imóveis
-- Descrição: Apartamentos à venda no bairro Santa Rita, Belo Horizonte: 1 opção na DGA Imóveis, por R$ 264.357. Veja fotos e agende a visita pelo WhatsApp.
+- Título: Imóveis à venda no bairro Santa Rita, BH | DGA Imóveis
+- Descrição: Imóveis à venda no bairro Santa Rita, Belo Horizonte: 1 opção na DGA Imóveis, por R$ 264.357. Veja fotos e agende a visita pelo WhatsApp.
 - Estoque: 1 imóvel (Cód. 10) | Persona: geral | Prioridade: alta
 - Onde usar: Usar como variante no anúncio Cód. 10 e em post no Perfil da Empresa no Google.
 
-### imóveis para alugar no Cabral Contagem
+### imóveis à venda no Eldorado Contagem
 
-- Título: Imóveis para alugar no Cabral, Contagem | DGA Imóveis
-- Descrição: Imóveis para alugar no Cabral, Contagem: 1 opção na DGA Imóveis, por R$ 1.500 por mês. Veja fotos e agende a visita pelo WhatsApp.
-- Estoque: 1 imóvel (Cód. 4) | Persona: Rafael | Prioridade: alta
-- Onde usar: Usar como variante no anúncio Cód. 4 e em post no Perfil da Empresa no Google.
+- Título: Imóveis à venda no Eldorado, Contagem | DGA Imóveis
+- Descrição: Procura imóvel à venda no Eldorado, Contagem? Conte pelo WhatsApp o que você precisa e a DGA Imóveis busca opções no bairro e arredores. CRECI 19.116.
+- Estoque: nenhum imóvel agora | Persona: Rafael | Prioridade: média
+- Onde usar: Captação: nenhum imóvel com este perfil no estoque. Vale captar e usar esta palavra no anúncio quando ele entrar.
 
-### imóveis 3 quartos à venda no Padre Eustáquio BH
+### imóveis à venda no Coração Eucarístico BH
 
-- Título: Imóveis de 3 quartos à venda no Padre Eustáquio, BH | DGA Imóveis
-- Descrição: Procura imóvel de 3 quartos à venda no Padre Eustáquio, BH? Conte pelo WhatsApp o que você precisa e a DGA Imóveis busca opções no bairro e arredores.
+- Título: Imóveis à venda no Coração Eucarístico, BH | DGA Imóveis
+- Descrição: Procura imóvel à venda no Coração Eucarístico, BH? Conte pelo WhatsApp o que você precisa e a DGA Imóveis busca opções no bairro e arredores.
 - Estoque: nenhum imóvel agora | Persona: geral | Prioridade: baixa
 - Onde usar: Captação: nenhum imóvel com este perfil no estoque. Vale captar e usar esta palavra no anúncio quando ele entrar.
 
 ## Perfis das personas
 
-### apartamento com churrasqueira até R$ 1 milhão na Grande BH
+### apartamento que aceita pet à venda em BH
 
-- Título: Apartamentos com churrasqueira até R$ 1 milhão na Grande BH | DGA
-- Descrição: Apartamentos com churrasqueira até R$ 1 milhão à venda em BH, Contagem e região: 4 opções na DGA Imóveis, de R$ 264.357 a R$ 830.000.
-- Estoque: 4 imóveis (Cód. 11, 10, 9, 001) | Persona: Marcos | Prioridade: alta
-- Onde usar: Mesmos imóveis da página https://dgaimoveis.com/venda/apartamentos-em-belo-horizonte: usar como variante dessa página, sem criar outra.
+- Título: Apartamentos que aceitam pet à venda em BH | DGA Imóveis
+- Descrição: Apartamentos que aceitam pet à venda em Belo Horizonte: 2 opções na DGA Imóveis, de R$ 264.357 a R$ 520.000. Veja fotos e agende a visita pelo WhatsApp.
+- Estoque: 2 imóveis (Cód. 11, 10) | Persona: Rafael | Prioridade: alta
+- Onde usar: Mesmos imóveis da página https://dgaimoveis.com/venda/apartamentos-2-quartos-em-belo-horizonte (na fila de publicação): usar como variante dessa página, sem criar outra.
 
-### apartamento com suíte até R$ 700 mil na Grande BH
+### apartamento 3 quartos com suíte à venda em BH
 
-- Título: Apartamentos com suíte até R$ 700 mil na Grande BH | DGA Imóveis
-- Descrição: Apartamentos com suíte até R$ 700 mil à venda em BH, Contagem e região: 2 opções na DGA Imóveis, de R$ 298.000 a R$ 520.000. Veja fotos e agende a visita.
-- Estoque: 2 imóveis (Cód. 11, 6) | Persona: Camila | Prioridade: alta
-- Onde usar: Pode virar página de busca (https://dgaimoveis.com/venda/apartamento-com-suite-ate-700-mil-na-grande-bh): já há 2 imóveis.
+- Título: Apartamentos de 3 quartos com suíte à venda em BH | DGA Imóveis
+- Descrição: Apartamentos de 3 quartos com suíte à venda em Belo Horizonte: 1 opção na DGA Imóveis, por R$ 830.000. Veja fotos e agende a visita pelo WhatsApp.
+- Estoque: 1 imóvel (Cód. 9) | Persona: Camila | Prioridade: alta
+- Onde usar: Usar como variante no anúncio Cód. 9 e em post no Perfil da Empresa no Google.
 
 ## Cidades da Grande BH
 
-### lote à venda em Contagem
+### lote à venda em Nova Lima
 
-- Título: Lotes à venda em Contagem | DGA Imóveis
-- Descrição: Procura lote à venda em Contagem? A DGA Imóveis atende BH, Contagem e a Grande BH. Conte pelo WhatsApp o que você busca. CRECI 19.116.
+- Título: Lotes à venda em Nova Lima | DGA Imóveis
+- Descrição: Procura lote à venda em Nova Lima? A DGA Imóveis atende BH, Contagem e a Grande BH. Conte pelo WhatsApp o que você busca. CRECI 19.116.
 - Estoque: nenhum imóvel agora | Persona: geral | Prioridade: baixa
 - Onde usar: Captação: nenhum imóvel com este perfil no estoque. Vale captar e usar esta palavra no anúncio quando ele entrar.
 
-### casa à venda em Nova Lima
+### cobertura à venda em Betim
 
-- Título: Casas à venda em Nova Lima | DGA Imóveis
-- Descrição: Procura casa à venda em Nova Lima? A DGA Imóveis atende BH, Contagem e a Grande BH. Conte pelo WhatsApp o que você busca. CRECI 19.116.
+- Título: Coberturas à venda em Betim | DGA Imóveis
+- Descrição: Procura cobertura à venda em Betim? A DGA Imóveis atende BH, Contagem e a Grande BH. Conte pelo WhatsApp o que você busca. CRECI 19.116.
 - Estoque: nenhum imóvel agora | Persona: geral | Prioridade: baixa
 - Onde usar: Captação: nenhum imóvel com este perfil no estoque. Vale captar e usar esta palavra no anúncio quando ele entrar.
 
 ## Tema para o guia do comprador
 
-### entrada parcelada na compra de imóvel
+### imóvel com armários embutidos vale mais
 
-- Título: Dá para parcelar a entrada do imóvel? Entenda as opções | DGA
-- Descrição: Como funcionam sinal, entrada e financiamento na compra de imóvel usado ou novo, e o que perguntar antes de assinar a proposta.
-- Estoque: — | Persona: Rafael | Prioridade: média
+- Título: Imóvel com armários embutidos: quanto isso pesa na compra | DGA
+- Descrição: Armários na cozinha e nos quartos reduzem o custo da mudança. Veja como considerar isso no preço e na comparação entre imóveis.
+- Estoque: — | Persona: Camila | Prioridade: média
 - Onde usar: Nova resposta para o guia do comprador: conferir os dados em fonte oficial antes de publicar.
 
 ---

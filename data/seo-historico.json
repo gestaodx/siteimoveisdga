@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-24",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/avaliacao-do-imovel-pelo-banco",
+        "palavrasChave": [
+          "avaliação do imóvel pelo banco",
+          "vistoria do banco no financiamento",
+          "laudo de avaliação do imóvel",
+          "avaliação abaixo do preço"
+        ],
+        "titulo": "Como funciona a avaliação do imóvel pelo banco? | DGA Imóveis",
+        "descricao": "No financiamento, o banco envia um engenheiro ou arquiteto para vistoriar o imóvel e emitir um laudo com o valor de mercado. O crédito é calculado sobre…",
+        "persona": "Rafael e Camila"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 16,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 14,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-23",
     "itens": [
       {
