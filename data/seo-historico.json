@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-25",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/o-que-observar-na-visita-ao-imovel",
+        "palavrasChave": [
+          "o que observar na visita ao imóvel",
+          "checklist visita apartamento",
+          "como avaliar um imóvel antes de comprar",
+          "como saber se a rua é tranquila"
+        ],
+        "titulo": "O que observar na visita a um imóvel? | DGA Imóveis",
+        "descricao": "Visite em horários diferentes, incluindo a noite e o fim de semana, para sentir o movimento e o barulho da rua. Dentro do imóvel, procure sinais de…",
+        "persona": "Rafael e Camila"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 15,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 15,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-24",
     "itens": [
       {

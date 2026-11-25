@@ -96,19 +96,31 @@
   "apartamento 3 quartos com suite a venda em bh": "2026-11-24",
   "lote a venda em nova lima": "2026-11-24",
   "cobertura a venda em betim": "2026-11-24",
-  "imovel com armarios embutidos vale mais": "2026-11-24"
+  "imovel com armarios embutidos vale mais": "2026-11-24",
+  "casa 4 quartos com area de lazer no alvaro camargos bh": "2026-11-25",
+  "area privativa 2 quartos com elevador no alvaro camargos bh": "2026-11-25",
+  "cobertura 4 quartos com varanda em bh": "2026-11-25",
+  "area privativa 3 quartos com elevador em bh": "2026-11-25",
+  "apartamento 2 quartos a venda no bairro santa rita bh": "2026-11-25",
+  "imoveis 3 quartos a venda no eldorado contagem": "2026-11-25",
+  "imoveis 2 quartos a venda no inconfidentes contagem": "2026-11-25",
+  "apartamento que aceita pet ate r$ 400 mil em bh": "2026-11-25",
+  "apartamento com suite ate r$ 500 mil em contagem": "2026-11-25",
+  "lote a venda em bh": "2026-11-25",
+  "apartamento com area privativa a venda em santa luzia": "2026-11-25",
+  "apartamento 3 quartos perto de escola em bh": "2026-11-25"
  },
  "porCodigo": {
-  "2": 4,
+  "2": 5,
   "4": 1,
   "5": 3,
   "6": 2,
   "7": 2,
   "8": 3,
-  "9": 4,
+  "9": 5,
   "10": 4,
-  "11": 4,
+  "11": 5,
   "12": 2,
-  "001": 3
+  "001": 4
  }
 }
