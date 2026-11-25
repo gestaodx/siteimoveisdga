@@ -4,8 +4,7 @@
 
 ## Imóveis à venda por cidade (atualizado em 25/11/2026)
 
-- Belo Horizonte: a DGA Imóveis tem 6 imóveis à venda: área privativa de 2 quartos (1 suíte) no Álvaro Camargos, BH, 101,5 m², 1 vaga, por R$ 520.000 (cód. 11); apartamento de 2 quartos no bairro Santa Rita, BH, 55 m², 1 vaga, por R$ 264.357, aceita financiamento (cód. 10); área privativa de 3 quartos (1 suíte) no Álvaro Camargos, BH, 70 m², 2 vagas, por R$ 830.000, aceita financiamento (cód. 9); casa de 4 quartos no Padre Eustáquio, BH, 100 m², por R$ 580.000 (cód. 5); casa de 4 quartos (2 suítes) no Álvaro Camargos, BH, 300 m², 4 vagas, por R$ 800.000, aceita financiamento (cód. 2); e cobertura de 4 quartos (1 suíte) em BH, 193 m², 3 vagas, por R$ 800.000, aceita financiamento (cód. 001). Lista: https://dgaimoveis.com/venda/imoveis-em-belo-horizonte
-- Contagem: a DGA Imóveis tem 2 imóveis à venda: apartamento de 3 quartos (1 suíte) no Arpoador, Contagem, 59 m², 1 vaga, por R$ 298.000 (cód. 6); e apartamento de 2 quartos no Cabral, Contagem, 45 m², 1 vaga, por R$ 225.000 (cód. 4). Lista: https://dgaimoveis.com/venda/imoveis-em-contagem
+- Belo Horizonte: a DGA Imóveis tem 4 imóveis à venda: área privativa de 2 quartos (1 suíte) no Álvaro Camargos, BH, 101,5 m², 1 vaga, por R$ 520.000 (cód. 11); apartamento de 2 quartos no bairro Santa Rita, BH, 55 m², 1 vaga, por R$ 264.357, aceita financiamento (cód. 10); área privativa de 3 quartos (1 suíte) no Álvaro Camargos, BH, 70 m², 2 vagas, por R$ 830.000, aceita financiamento (cód. 9); e casa de 4 quartos no Padre Eustáquio, BH, 100 m², por R$ 580.000 (cód. 5). Lista: https://dgaimoveis.com/venda/imoveis-em-belo-horizonte
 - Região metropolitana e interior de MG: a DGA Imóveis tem 2 imóveis à venda: chácara de 4 quartos (2 suítes) em Funilândia, 220 m², 6 vagas, por R$ 490.000 (cód. 8); e lote no Parque das Borboletas, Lagoa Santa, 428 m², por R$ 140.000 (cód. 7). Lista: https://dgaimoveis.com/imoveis.html
 
 ## Imóveis disponíveis (atualizado em 25/11/2026)
@@ -15,28 +14,17 @@
 - [Área privativa com 3 quartos à venda no Álvaro Camargos, BH](https://dgaimoveis.com/9/imoveis/venda-apartamento-3-quartos-alvaro-camargos-belo-horizonte-mg): Apartamento com área privativa à venda no Álvaro Camargos, Belo Horizonte (MG), por R$ 830.000. Tem 3 quartos (1 suíte), 3 banheiros, 2 vagas de garagem e 70 m² de área. Condomínio de R$ 400 por mês e IPTU de R$ 2.000. Código 9, anunciado pela DGA Imóveis (CRECI 19.116).
 - [Chácara com 4 quartos à venda em Funilândia](https://dgaimoveis.com/8/imoveis/venda-chacara-4-quartos-belo-horizonte-mg): Chácara à venda em Funilândia (MG), por R$ 490.000. Tem 4 quartos (2 suítes), 3 banheiros, 6 vagas de garagem e 220 m² de área, em terreno de 1.000 m². IPTU de R$ 400. Código 8, anunciado pela DGA Imóveis (CRECI 19.116).
 - [Lote de 428 m² à venda no Parque das Borboletas, Lagoa Santa](https://dgaimoveis.com/7/imoveis/venda-area-belo-horizonte-mg): Lote à venda no Parque das Borboletas, Lagoa Santa (MG), por R$ 140.000. Tem 428 m² de área. Código 7, anunciado pela DGA Imóveis (CRECI 19.116).
-- [Apartamento com 3 quartos à venda no Arpoador, Contagem](https://dgaimoveis.com/6/imoveis/venda-apartamento-3-quartos-arpoador-contagem-mg): Apartamento à venda no Arpoador, Contagem (MG), por R$ 298.000. Tem 3 quartos (1 suíte), 1 banheiro, 1 vaga de garagem e 59 m² de área. Condomínio de R$ 350 por mês. Código 6, anunciado pela DGA Imóveis (CRECI 19.116).
 - [Casa com 4 quartos à venda no Padre Eustáquio, BH](https://dgaimoveis.com/5/imoveis/venda-casa-4-quartos-belo-horizonte-mg): Casa à venda no Padre Eustáquio, Belo Horizonte (MG), por R$ 580.000. Tem 4 quartos, 2 banheiros e 100 m² de área, em terreno de 125 m². Código 5, anunciado pela DGA Imóveis (CRECI 19.116).
-- [Apartamento com 2 quartos à venda no Cabral, Contagem](https://dgaimoveis.com/4/imoveis/venda-apartamento-2-quartos-cabral-contagem-mg): Apartamento à venda no Cabral, Contagem (MG), por R$ 225.000. Tem 2 quartos, 1 banheiro, 1 vaga e 45 m² de área. Condomínio de R$ 380 por mês. Também pode ser alugado por R$ 1.500 por mês. Código 4, anunciado pela DGA Imóveis (CRECI 19.116).
-- [Casa com 4 quartos à venda no Álvaro Camargos, BH](https://dgaimoveis.com/2/imoveis/venda-casa-4-quartos-alvaro-camargos-belo-horizonte-mg): Casa à venda no Álvaro Camargos, Belo Horizonte (MG), por R$ 800.000. Tem 4 quartos (2 suítes), 3 banheiros, 4 vagas de garagem e 300 m² de área, em terreno de 360 m². IPTU de R$ 3.200. Código 2, anunciado pela DGA Imóveis (CRECI 19.116).
-- [Cobertura com 4 quartos à venda em Belo Horizonte](https://dgaimoveis.com/1/imoveis/venda-cobertura-4-quartos-belo-horizonte-mg): Cobertura à venda em Belo Horizonte (MG), por R$ 800.000. Tem 4 quartos (1 suíte), 3 banheiros, 3 vagas de garagem e 193 m² de área. Código 001, anunciado pela DGA Imóveis (CRECI 19.116).
 
 ## Buscas por cidade, bairro, tipo e preço
 
-- [Imóveis à venda em Belo Horizonte](https://dgaimoveis.com/venda/imoveis-em-belo-horizonte): 6 opções de R$ 264.357 a R$ 830.000
-- [Imóveis à venda em Contagem](https://dgaimoveis.com/venda/imoveis-em-contagem): 2 opções de R$ 225.000 a R$ 298.000
-- [Apartamentos à venda em Belo Horizonte](https://dgaimoveis.com/venda/apartamentos-em-belo-horizonte): 4 opções de R$ 264.357 a R$ 830.000
-- [Casas à venda em Belo Horizonte](https://dgaimoveis.com/venda/casas-em-belo-horizonte): 2 opções de R$ 580.000 a R$ 800.000
-- [Apartamentos à venda em Contagem](https://dgaimoveis.com/venda/apartamentos-em-contagem): 2 opções de R$ 225.000 a R$ 298.000
-- [Imóveis à venda no Álvaro Camargos, Belo Horizonte](https://dgaimoveis.com/venda/imoveis-no-alvaro-camargos): 3 opções de R$ 520.000 a R$ 830.000
-- [Imóveis até R$ 350 mil em BH, Contagem e região](https://dgaimoveis.com/venda/imoveis-ate-350-mil): 4 opções de R$ 140.000 a R$ 298.000
-- [Imóveis de R$ 500 mil a R$ 1 milhão em Belo Horizonte](https://dgaimoveis.com/venda/imoveis-de-500-mil-a-1-milhao): 5 opções de R$ 520.000 a R$ 830.000
+- [Imóveis à venda em Belo Horizonte](https://dgaimoveis.com/venda/imoveis-em-belo-horizonte): 4 opções de R$ 264.357 a R$ 830.000
+- [Apartamentos à venda em Belo Horizonte](https://dgaimoveis.com/venda/apartamentos-em-belo-horizonte): 3 opções de R$ 264.357 a R$ 830.000
+- [Imóveis à venda no Álvaro Camargos, Belo Horizonte](https://dgaimoveis.com/venda/imoveis-no-alvaro-camargos): 2 opções de R$ 520.000 a R$ 830.000
+- [Imóveis até R$ 350 mil em BH, Contagem e região](https://dgaimoveis.com/venda/imoveis-ate-350-mil): 2 opções de R$ 140.000 a R$ 264.357
+- [Imóveis de R$ 500 mil a R$ 1 milhão em Belo Horizonte](https://dgaimoveis.com/venda/imoveis-de-500-mil-a-1-milhao): 3 opções de R$ 520.000 a R$ 830.000
 - [Apartamentos com área privativa em Belo Horizonte](https://dgaimoveis.com/venda/apartamentos-com-area-privativa-em-belo-horizonte): 2 opções de R$ 520.000 a R$ 830.000
-- [Imóveis para alugar em Contagem](https://dgaimoveis.com/aluguel/imoveis-para-alugar-em-contagem): 1 opção por R$ 1.500 por mês
-- [Casas e coberturas de 4 quartos em Belo Horizonte](https://dgaimoveis.com/venda/imoveis-4-quartos-em-belo-horizonte): 3 opções de R$ 580.000 a R$ 800.000
-- [Imóveis à venda na região Noroeste de Belo Horizonte](https://dgaimoveis.com/venda/imoveis-na-regiao-noroeste-de-belo-horizonte): 4 opções de R$ 520.000 a R$ 830.000
-- [Imóveis que aceitam financiamento em BH e região](https://dgaimoveis.com/venda/imoveis-que-aceitam-financiamento): 4 opções de R$ 264.357 a R$ 830.000
-- [Apartamentos até R$ 300 mil em BH e Contagem](https://dgaimoveis.com/venda/apartamentos-ate-300-mil): 3 opções de R$ 225.000 a R$ 298.000
+- [Imóveis à venda na região Noroeste de Belo Horizonte](https://dgaimoveis.com/venda/imoveis-na-regiao-noroeste-de-belo-horizonte): 3 opções de R$ 520.000 a R$ 830.000
 - [Imóveis à venda em Lagoa Santa](https://dgaimoveis.com/venda/imoveis-em-lagoa-santa): 1 opção por R$ 140.000
 - [Imóveis à venda em Funilândia](https://dgaimoveis.com/venda/imoveis-em-funilandia): 1 opção por R$ 490.000
 

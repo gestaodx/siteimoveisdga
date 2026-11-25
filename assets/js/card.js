@@ -79,13 +79,13 @@
     if (!fotos.length) slides = '<div class="cimg__slide cimg__slide--vazio">' + icon('camera') + '<span>Fotos em breve</span></div>';
 
     var flags = [];
-    if (im.oportunidade) flags.push('<span class="tag tag--ipe">Oportunidade</span>');
+    if (im.oportunidade && !im.vendido) flags.push('<span class="tag tag--ipe">Oportunidade</span>');
     var extras = [];
     if (im.aceitaFinanciamento) extras.push('Aceita financiamento');
     if (im.estudaPermuta) extras.push('Estuda permuta');
 
     return '' +
-      '<article class="card' + (o.variante === 'largo' ? ' card--largo' : '') + '" data-codigo="' + esc(im.codigo) + '">' +
+      '<article class="card' + (o.variante === 'largo' ? ' card--largo' : '') + (im.vendido ? ' card--vendido' : '') + '" data-codigo="' + esc(im.codigo) + '">' +
         '<div class="cimg" data-carrossel>' +
           '<div class="cimg__track" tabindex="-1">' + slides + '</div>' +
           (fotos.length > 1 ?
@@ -93,6 +93,7 @@
             '<button class="cimg__nav cimg__nav--next" type="button" aria-label="Próxima foto" data-car="next">' + icon('chev-right') + '</button>' +
             '<span class="cimg__count" aria-hidden="true"><span data-car-i>1</span>/' + fotos.length + '</span>' : '') +
           '<div class="cimg__tags"><span class="tag">' + transacaoLabel(im) + '</span>' + flags.join('') + '</div>' +
+          (im.vendido ? '<span class="vendido-faixa">Imóvel Vendido</span>' : '') +
           '<button class="fav" type="button" data-fav="' + esc(im.codigo) + '" aria-pressed="false" aria-label="Salvar nos favoritos">' + icon('heart') + '</button>' +
         '</div>' +
         '<div class="card__body">' +

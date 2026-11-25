@@ -301,7 +301,8 @@
     else if (ordem === 'maior-area') l.sort(function (a, b) { return (b.areaPrincipal || 0) - (a.areaPrincipal || 0); });
     else if (ordem === 'menor-area') l.sort(function (a, b) { return (a.areaPrincipal || Infinity) - (b.areaPrincipal || Infinity); });
     else l.sort(rec);
-    return l;
+    // imóveis vendidos sempre no fim da lista, em qualquer ordem
+    return l.filter(function (im) { return !im.vendido; }).concat(l.filter(function (im) { return im.vendido; }));
   }
 
   /* ---------- rótulos dos filtros ativos ---------- */
