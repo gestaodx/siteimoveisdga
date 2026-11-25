@@ -10,6 +10,10 @@ const RAIZ = __dirname;
 const SAIDA = path.join(RAIZ, 'site');
 const S = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/site.json'), 'utf8'));
 const IMS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/imoveis.json'), 'utf8'));
+// imóveis vendidos ("vendido": true, pedido do cliente em 25/11/2026): continuam no site com a faixa "Imóvel Vendido",
+// no fim das listas, e ficam fora de tudo que fala em imóveis disponíveis (destaques, buscas, "Disponíveis agora", llms.txt)
+IMS.sort((a, b) => (a.vendido ? 1 : 0) - (b.vendido ? 1 : 0));
+const DISP = IMS.filter((im) => !im.vendido);
 const DIC = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/dicionario.json'), 'utf8'));
 const SEO = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/seo.json'), 'utf8')); // buscas, guia e textos de SEO/GEO
 const { esc, icon, fmt, fmtCurto, plural } = C;
@@ -352,12 +356,12 @@ function azulejos(n, semente) {
 /* ---------- PÁGINA INICIAL ---------- */
 /* ---------- SEO/GEO: buscas (páginas por cidade, bairro, tipo e preço) e guia do comprador ---------- */
 const BUSCAS = SEO.paginas.filter((e) => e.publicadoEm).map((e) => {
-  const ims = IMS.filter((im) => X.casa(e.filtro, im));
+  const ims = DISP.filter((im) => X.casa(e.filtro, im));
   return Object.assign({}, e, { ims, n: X.numeros(e, ims), indexar: ims.length >= (e.minimo || 2), href: `${e.grupo}/${e.slug}` });
 });
 // imóveis à venda por cidade (BH, Contagem e o resto), para a página inicial e o llms.txt
 const POR_CIDADE = (() => {
-  const venda = IMS.filter((im) => im.transacoes.includes('venda')), grupos = [];
+  const venda = DISP.filter((im) => im.transacoes.includes('venda')), grupos = [];
   const pagina = (slug) => (BUSCAS.find((b) => b.indexar && b.href === slug) ? slug : 'imoveis.html');
   [['Belo Horizonte', (im) => im.cidade === 'Belo Horizonte', pagina('venda/imoveis-em-belo-horizonte')],
     ['Contagem', (im) => im.cidade === 'Contagem', pagina('venda/imoveis-em-contagem')],
@@ -374,9 +378,9 @@ const lk = (r, h) => (/^https?:/.test(h) ? h : r + h.replace(/^((?:venda|aluguel
 const linksBuscas = (r, lista) => (lista.length ? `<ul class="buscas-links">${lista.map((e) => `<li><a href="${r}${e.href}">${esc(e.h1)} <small>${e.ims.length}</small></a></li>`).join('')}</ul>` : '');
 const faqHtml = (qs, id) => `<div class="faq">${qs.map((x) => `<div class="faq__item"><h3>${esc(x.p)}</h3><p>${esc(x.r)}</p></div>`).join('')}</div>`;
 
-const destaques = IMS.filter((i) => i.destaque);
-const oportunidades = IMS.filter((i) => i.oportunidade);
-const outros = IMS.filter((i) => !i.destaque);
+const destaques = DISP.filter((i) => i.destaque);
+const oportunidades = DISP.filter((i) => i.oportunidade);
+const outros = IMS.filter((i) => !destaques.includes(i));
 const bairrosLista = (() => {
   const m = {};
   IMS.forEach((i) => { if (i.bairro) { m[i.bairro] = m[i.bairro] || { n: 0, cidade: i.cidade, foto: i.fotos[0] }; if (!m[i.bairro].foto) m[i.bairro].foto = i.fotos[0]; m[i.bairro].n++; } });
@@ -386,7 +390,8 @@ const tiposLista = [...new Set(IMS.map((i) => i.tipo))];
 const cidadesLista = [...new Set(IMS.map((i) => i.cidade))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
 function mosaico(r) {
-  const fotosHero = ['9', '001', '8'].map((c) => IMS.find((i) => i.codigo === c)).filter(Boolean);
+  const fotosHero = ['9', '001', '8'].map((c) => IMS.find((i) => i.codigo === c)).filter((i) => i && !i.vendido)
+    .concat(DISP.filter((i) => !['9', '001', '8'].includes(i.codigo) && i.fotos.length)).slice(0, 3);
   const rnd = seeded(3);
   const mot = ['az-a', 'az-b', 'az-c', 'az-a', 'az-d', 'az-b', 'az-a'];
   // grade 4x4: fotos ocupam áreas fixas, azulejos preenchem o resto
@@ -666,7 +671,7 @@ pagina({
 const ROT_AREA = { util: 'Área útil', privativa: 'Área privativa', construida: 'Área construída', total: 'Área total', lote: 'Lote' };
 IMS.forEach((im) => {
   const p = C.precoInfo(im);
-  const relacionados = IMS.filter((o) => o !== im).map((o) => ({ o, s: (o.tipo === im.tipo ? 3 : 0) + (o.cidade === im.cidade ? 2 : 0) + (o.bairro && o.bairro === im.bairro ? 2 : 0) - Math.abs((o.precoVenda || 0) - (im.precoVenda || 0)) / 1e6 })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.o);
+  const relacionados = DISP.filter((o) => o !== im).map((o) => ({ o, s: (o.tipo === im.tipo ? 3 : 0) + (o.cidade === im.cidade ? 2 : 0) + (o.bairro && o.bairro === im.bairro ? 2 : 0) - Math.abs((o.precoVenda || 0) - (im.precoVenda || 0)) / 1e6 })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.o);
   const localTxt = C.local(im);
   const tituloSEO = X.titulo(im);
   const descSEO = X.descricao(im);
@@ -692,13 +697,14 @@ IMS.forEach((im) => {
   if (im.suites) destaquesSpec.push(['key', im.suites, im.suites > 1 ? 'suítes' : 'suíte']);
   if (im.banheiros) destaquesSpec.push(['bath', im.banheiros, im.banheiros > 1 ? 'banheiros' : 'banheiro']);
   if (im.vagas) destaquesSpec.push(['car', im.vagas, im.vagas > 1 ? 'vagas' : 'vaga']);
-  const msgInteresse = `Olá! Tenho interesse no imóvel cód. ${im.codigo}: ${im.titulo} (${localTxt}) - ${p.valor ? fmt(p.valor) : ''}. ${im.urlOriginal}`;
+  const msgInteresse = im.vendido ? `Olá! Vi no site que o imóvel cód. ${im.codigo} (${im.titulo}, ${localTxt}) foi vendido. Procuro um imóvel parecido. ${im.urlOriginal}`
+    : `Olá! Tenho interesse no imóvel cód. ${im.codigo}: ${im.titulo} (${localTxt}) - ${p.valor ? fmt(p.valor) : ''}. ${im.urlOriginal}`;
   const mapaQ = encodeURIComponent([im.endereco, im.bairro, im.cidade, im.uf].filter(Boolean).join(', '));
   const nf = im.fotos.length;
-  const tags = [`<span class="tag tag--cob">${C.transacaoLabel(im)}</span>`];
-  if (im.oportunidade) tags.push('<span class="tag tag--ipe">Oportunidade</span>');
-  if (im.aceitaFinanciamento) tags.push(`<span class="tag tag--linha">${icon('check', 'i--s')}Aceita financiamento</span>`);
-  if (im.estudaPermuta) tags.push(`<span class="tag tag--linha">${icon('check', 'i--s')}Estuda permuta</span>`);
+  const tags = im.vendido ? ['<span class="tag tag--vendido">Imóvel vendido</span>'] : [`<span class="tag tag--cob">${C.transacaoLabel(im)}</span>`];
+  if (im.oportunidade && !im.vendido) tags.push('<span class="tag tag--ipe">Oportunidade</span>');
+  if (im.aceitaFinanciamento && !im.vendido) tags.push(`<span class="tag tag--linha">${icon('check', 'i--s')}Aceita financiamento</span>`);
+  if (im.estudaPermuta && !im.vendido) tags.push(`<span class="tag tag--linha">${icon('check', 'i--s')}Estuda permuta</span>`);
   if (im.estagio) tags.push(`<span class="tag tag--linha">${esc(im.estagio)}</span>`);
 
   pagina({
@@ -729,7 +735,7 @@ IMS.forEach((im) => {
     <h2 class="sr" id="t-fotos-${esc(im.codigo)}">Fotos do imóvel</h2>
     ${im.fotos.slice(0, 5).map((f, k) => `<button type="button" class="galeria__item${k === 0 ? ' galeria__item--prin' : ''}" data-lb="${k}" aria-label="${k === 4 && nf > 5 ? `+${nf - 5} fotos: ver galeria completa` : `Ampliar foto ${k + 1} de ${nf}`}">
       <img src="${esc(C.src(f, r))}" alt="${esc(altFoto(k))}" ${k === 0 ? 'loading="eager"' : 'loading="lazy"'} decoding="async" width="800" height="600" data-hd>
-      ${k === 4 && nf > 5 ? `<span class="galeria__mais">+${nf - 5} fotos</span>` : ''}</button>`).join('')}
+      ${k === 4 && nf > 5 ? `<span class="galeria__mais">+${nf - 5} fotos</span>` : ''}${k === 0 && im.vendido ? '<span class="vendido-faixa vendido-faixa--g">Imóvel Vendido</span>' : ''}</button>`).join('')}
     <button type="button" class="btn btn--claro btn--p galeria__todas" data-lb="0">${icon('camera')}${nf === 1 ? 'Ver foto' : 'Ver todas as ' + nf + ' fotos'}</button>
   </section>` : `<section class="galeria-vazia" aria-label="Fotos do imóvel">${icon('camera')}<p><strong>Fotos em breve</strong>Peça fotos ou agende uma visita pelo WhatsApp.</p></section>`}
 
@@ -774,7 +780,7 @@ IMS.forEach((im) => {
         </div>
       </section>`}
 
-      ${im.precoVenda ? `<section class="bloco" aria-labelledby="t-sim"><h2 id="t-sim">Simule o financiamento</h2>
+      ${im.precoVenda && !im.vendido ? `<section class="bloco" aria-labelledby="t-sim"><h2 id="t-sim">Simule o financiamento</h2>
         <div class="sim-rapida" id="sim-rapida" data-valor="${im.precoVenda}">
           <label class="campo"><span>Entrada: <strong data-sim-ent-pct>20%</strong> (<span data-sim-ent></span>)</span><input type="range" name="entrada" min="10" max="90" step="5" value="20"></label>
           <label class="campo"><span>Prazo</span><select name="prazo"><option value="10">10 anos</option><option value="15">15 anos</option><option value="20">20 anos</option><option value="30" selected>30 anos</option><option value="35">35 anos</option></select></label>
@@ -788,15 +794,16 @@ IMS.forEach((im) => {
 
     <aside class="imovel__lado">
       <div class="caixa-preco">
-        <p class="caixa-preco__rot">${esc(p.rotulo || 'Valor')}</p>
+        ${im.vendido ? '<p class="caixa-preco__vendido">Imóvel vendido</p><p class="caixa-preco__vendido-txt">Este imóvel já foi vendido. A DGA encontra um parecido para você.</p>' : ''}
+        <p class="caixa-preco__rot">${im.vendido ? 'Valor anunciado' : esc(p.rotulo || 'Valor')}</p>
         <p class="caixa-preco__valor">${p.valor ? fmt(p.valor) : 'Consulte'}${p.sufixo ? `<small>${p.sufixo}</small>` : ''}</p>
         ${p.secundario ? `<p class="caixa-preco__sec">${esc(p.secundario)}</p>` : ''}
         <dl class="caixa-preco__taxas">
           ${im.condominio ? `<div><dt>Condomínio</dt><dd>${fmt(im.condominio)}</dd></div>` : ''}
           ${im.iptu ? `<div><dt>IPTU</dt><dd>${fmt(im.iptu)}</dd></div>` : ''}
         </dl>
-        <a class="btn btn--wa btn--bloco btn--g" href="${waLink(msgInteresse)}" target="_blank" rel="noopener">${icon('whatsapp')}Tenho interesse</a>
-        <div class="caixa-preco__duas">
+        <a class="btn btn--wa btn--bloco btn--g" href="${waLink(msgInteresse)}" target="_blank" rel="noopener">${icon('whatsapp')}${im.vendido ? 'Quero um imóvel parecido' : 'Tenho interesse'}</a>
+        <div class="caixa-preco__duas"${im.vendido ? ' hidden' : ''}>
           <button class="btn btn--sec btn--bloco" type="button" data-modal="m-visita">${icon('calendar')}Agendar visita</button>
           <button class="btn btn--sec btn--bloco" type="button" data-modal="m-proposta">${icon('doc')}Fazer proposta</button>
         </div>
@@ -1196,7 +1203,7 @@ BUSCAS.forEach((e) => {
     <p class="atualizado">Lista atualizada em <time datetime="${n.atualizado}">${X.dataBR(n.atualizado)}</time>. <a href="${r}imoveis.html">Ver todos os imóveis com filtros</a></p>
   </div>
   <h2 class="sr">${e.ims.length ? 'Imóveis desta busca' : 'Outros imóveis disponíveis'}</h2>
-  <div class="grade-imoveis">${(e.ims.length ? e.ims : IMS.slice(0, 3)).map((im) => C.card(im, { root: r })).join('')}</div>
+  <div class="grade-imoveis">${(e.ims.length ? e.ims : DISP.slice(0, 3)).map((im) => C.card(im, { root: r })).join('')}</div>
   ${e.ims.length ? `<h2>Resumo dos imóveis</h2>
   <div class="tab-rolagem" tabindex="0" role="region" aria-label="Resumo dos imóveis"><table class="tab-busca"><thead><tr><th scope="col">Imóvel</th><th scope="col">Local</th><th scope="col">Quartos</th><th scope="col">Área</th><th scope="col">${alugar ? 'Aluguel' : 'Preço'}</th></tr></thead><tbody>
   ${e.ims.map((im) => `<tr><th scope="row"><a href="${r}${im.href}">${esc(X.nome(im))}, cód. ${esc(im.codigo)}</a></th><td>${esc(im.bairro ? `${im.bairro}, ${im.cidade}` : im.cidade)}</td><td>${im.quartos || 'Não se aplica'}</td><td>${im.areaPrincipal ? X.m2(im.areaPrincipal) : 'Não informada'}</td><td>${precoDe(im) ? X.brl(precoDe(im)) : 'Sob consulta'}</td></tr>`).join('\n  ')}
@@ -1289,7 +1296,7 @@ fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\n${REGRAS}\n\n${
   fs.writeFileSync(path.join(SAIDA, 'cadastro.txt'), `DGA Imóveis: cadastro diário de imóveis (últimos 7 dias)\n${dias.length ? dias.map(linha).join('\n') : 'ainda sem cadastros'}\n`);
 }
 // Resumo do site em texto simples para assistentes de IA (o Google não usa este arquivo; custa nada manter)
-fs.writeFileSync(path.join(SAIDA, 'llms.txt'), `# ${S.nome}\n\n> ${SEO.descricaoMarca} CRECI ${S.creci}. Telefone e WhatsApp: ${S.whatsappExibicao}. Endereço: ${endereco}.\n\n## Imóveis à venda por cidade (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${POR_CIDADE.map((g) => `- ${g.nome}: a ${S.nome} tem ${X.pl(g.ims.length, 'imóvel', 'imóveis')} à venda: ${X.listaFrases(g.ims)}. Lista: ${DOMINIO}/${g.href.replace(/\.html$/, g.href === 'imoveis.html' ? '.html' : '')}`).join('\n')}\n\n## Imóveis disponíveis (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${IMS.map((im) => `- [${X.tituloCurto(im)}](${im.urlOriginal}): ${X.resumo(im)}`).join('\n')}\n\n## Buscas por cidade, bairro, tipo e preço\n\n${BUSCAS.filter((e) => e.indexar).map((e) => `- [${e.h1}](${DOMINIO}/${e.href}): ${e.n.opcoes} ${e.n.faixa}`).join('\n')}\n\n## Guia do comprador\n\n${GUIA.map((g) => `- [${g.pergunta}](${DOMINIO}/guia/${g.slug}): ${g.resposta[0]}`).join('\n')}\n\n## Outras páginas\n\n- [Todos os imóveis](${DOMINIO}/imoveis.html)\n- [Simulador de financiamento](${DOMINIO}/financiamento.html)\n- [Dicionário imobiliário](${DOMINIO}/dicionario.html)\n- [Contato](${DOMINIO}/contato.html)\n`);
+fs.writeFileSync(path.join(SAIDA, 'llms.txt'), `# ${S.nome}\n\n> ${SEO.descricaoMarca} CRECI ${S.creci}. Telefone e WhatsApp: ${S.whatsappExibicao}. Endereço: ${endereco}.\n\n## Imóveis à venda por cidade (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${POR_CIDADE.map((g) => `- ${g.nome}: a ${S.nome} tem ${X.pl(g.ims.length, 'imóvel', 'imóveis')} à venda: ${X.listaFrases(g.ims)}. Lista: ${DOMINIO}/${g.href.replace(/\.html$/, g.href === 'imoveis.html' ? '.html' : '')}`).join('\n')}\n\n## Imóveis disponíveis (atualizado em ${X.dataBR(ultimaMudanca)})\n\n${DISP.map((im) => `- [${X.tituloCurto(im)}](${im.urlOriginal}): ${X.resumo(im)}`).join('\n')}\n\n## Buscas por cidade, bairro, tipo e preço\n\n${BUSCAS.filter((e) => e.indexar).map((e) => `- [${e.h1}](${DOMINIO}/${e.href}): ${e.n.opcoes} ${e.n.faixa}`).join('\n')}\n\n## Guia do comprador\n\n${GUIA.map((g) => `- [${g.pergunta}](${DOMINIO}/guia/${g.slug}): ${g.resposta[0]}`).join('\n')}\n\n## Outras páginas\n\n- [Todos os imóveis](${DOMINIO}/imoveis.html)\n- [Simulador de financiamento](${DOMINIO}/financiamento.html)\n- [Dicionário imobiliário](${DOMINIO}/dicionario.html)\n- [Contato](${DOMINIO}/contato.html)\n`);
 // IndexNow: avisa o Bing (base do Copilot e de outros assistentes) quando uma página entra ou muda
 {
   const chave = fs.readFileSync(path.join(RAIZ, 'src/chave-indexnow.txt'), 'utf8').trim();

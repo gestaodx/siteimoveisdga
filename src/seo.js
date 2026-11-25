@@ -26,7 +26,8 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
   }
   const art = (im) => ARTIGO[nome(im).split(' ')[0]] || 'o';
   const venda = (im) => im.transacoes.includes('venda');
-  const trans = (im) => (venda(im) ? 'à venda' : 'para alugar');
+  // imóvel vendido (pedido do cliente em 25/11/2026): continua no site, com a faixa "Imóvel Vendido", sem se apresentar como disponível
+  const trans = (im) => (im.vendido ? (art(im) === 'a' ? 'vendida' : 'vendido') : venda(im) ? 'à venda' : 'para alugar');
   const preco = (im) => (venda(im) ? im.precoVenda : im.precoLocacao);
   const prep = (b) => (SEO.preposicoes && SEO.preposicoes[b]) || 'no bairro';
   function onde(im, curto) {
@@ -59,14 +60,16 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
 
   function descricao(im) {
     if (im.seo && im.seo.descricao) return im.seo.descricao;
-    const p = preco(im), n = nome(im), curto = /privativa/i.test(n) ? 'Área privativa' : n;
+    const p = im.vendido ? 0 : preco(im), n = nome(im), curto = /privativa/i.test(n) ? 'Área privativa' : n;
     const base = (x) => `${x} ${trans(im)} ${onde(im, true)}${p ? ' por ' + brl(p) + (venda(im) ? '' : ' por mês') : ''}: ${specs(im).join(', ')}.`;
     const extras = [];
-    if (venda(im) && im.transacoes.includes('locacao') && im.precoLocacao) extras.push(`Aluguel: ${brl(im.precoLocacao)}.`);
-    if (im.aceitaFinanciamento) extras.push('Aceita financiamento.');
-    if (im.estudaPermuta) extras.push('Estuda permuta.');
+    if (!im.vendido) {
+      if (venda(im) && im.transacoes.includes('locacao') && im.precoLocacao) extras.push(`Aluguel: ${brl(im.precoLocacao)}.`);
+      if (im.aceitaFinanciamento) extras.push('Aceita financiamento.');
+      if (im.estudaPermuta) extras.push('Estuda permuta.');
+    }
     const nf = im.fotos.length;
-    const finais = [`${nf ? 'Veja ' + pl(nf, 'foto', 'fotos') + ' e agende' : 'Agende'} a visita. Cód. ${im.codigo}.`, `${nf ? pl(nf, 'foto', 'fotos') + '. ' : ''}Cód. ${im.codigo}.`, `Cód. ${im.codigo}.`];
+    const finais = im.vendido ? [`Imóvel vendido. Fale com a ${S.nome} para encontrar um parecido. Cód. ${im.codigo}.`, `Imóvel vendido. Cód. ${im.codigo}.`] : [`${nf ? 'Veja ' + pl(nf, 'foto', 'fotos') + ' e agende' : 'Agende'} a visita. Cód. ${im.codigo}.`, `${nf ? pl(nf, 'foto', 'fotos') + '. ' : ''}Cód. ${im.codigo}.`, `Cód. ${im.codigo}.`];
     // tenta do texto mais completo ao mais enxuto, até caber no que o Google mostra (cerca de 158 caracteres)
     const tentativas = [];
     [n, curto].forEach((x) => { for (let k = extras.length; k >= 0; k--) finais.forEach((f) => tentativas.push([base(x)].concat(extras.slice(0, k), f).join(' '))); });
@@ -75,7 +78,7 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
 
   // resumo em texto corrido: a mesma informação da ficha, numa forma fácil de citar
   function resumo(im) {
-    const p = preco(im);
+    const p = im.vendido ? 0 : preco(im);
     let s = `${nome(im)} ${trans(im)} ${onde(im)} (MG)${p ? `, por ${brl(p)}${venda(im) ? '' : ' por mês'}` : ''}.`;
     const sp = specs(im, true);
     if (sp.length) s += ` Tem ${lista(sp)}${im.areaTerreno && im.areaTerreno !== im.areaPrincipal ? `, em terreno de ${m2(im.areaTerreno)}` : ''}.`;
@@ -111,7 +114,8 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
   function faq(im) {
     const p = preco(im), a = art(im) === 'a', N = nome(im).toLowerCase(), q = [];
     const dO = a ? 'da' : 'do', este = a ? 'esta' : 'este', oA = a ? 'a' : 'o';
-    if (p) {
+    if (im.vendido) q.push({ p: `${cap(este)} ${N} ainda está disponível?`, r: `Não. ${cap(este)} ${N} já foi vendid${oA}. Fale com a ${S.nome} pelo WhatsApp ${S.whatsappExibicao} para encontrar um imóvel parecido.` });
+    else if (p) {
       let r = venda(im) ? `O valor de venda é ${brl(p)}.` : `O aluguel é de ${brl(p)} por mês.`;
       if (im.condominio) r += ` O condomínio é de ${brl(im.condominio)} por mês.`;
       if (im.iptu) r += ` O IPTU informado é de ${brl(im.iptu)}.`;
@@ -122,12 +126,12 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
     if (im.quartos) q.push({ p: `Quantos quartos e vagas tem ${este} ${N}?`, r: `Tem ${lista(sp)}${im.areaTerreno && im.areaTerreno !== im.areaPrincipal ? `, em terreno de ${m2(im.areaTerreno)}` : ''}.${im.andar ? ` Fica no ${im.andar} andar.` : ''}` });
     else if (im.areaPrincipal) q.push({ p: `Qual é o tamanho ${dO} ${N}?`, r: `Tem ${m2(im.areaPrincipal)} de área.` });
     const fgts = /fgts/i.test([].concat(im.extras || [], im.descricao || []).join(' '));
-    if (venda(im)) q.push({ p: `${cap(oA)} ${N} aceita financiamento?`, r: im.aceitaFinanciamento
+    if (venda(im) && !im.vendido) q.push({ p: `${cap(oA)} ${N} aceita financiamento?`, r: im.aceitaFinanciamento
       ? `Sim. O anúncio informa que aceita financiamento bancário${fgts ? ' e FGTS' : ''}. Você pode simular as parcelas nesta página.`
       : `O anúncio não informa. Consulte a ${S.nome} pelo WhatsApp ${S.whatsappExibicao} para confirmar as formas de pagamento.` });
-    if (im.estudaPermuta) q.push({ p: 'Aceita permuta?', r: 'Sim. O proprietário estuda permuta, ou seja, pode aceitar outro imóvel como parte do pagamento.' });
+    if (im.estudaPermuta && !im.vendido) q.push({ p: 'Aceita permuta?', r: 'Sim. O proprietário estuda permuta, ou seja, pode aceitar outro imóvel como parte do pagamento.' });
     q.push({ p: `Onde fica ${oA} ${N}?`, r: `Fica ${im.bairro ? `${prep(im.bairro)} ${im.bairro}, em ${im.cidade}` : `em ${im.cidade}`} (MG)${im.regiao && im.regiao !== im.bairro ? `, na região ${im.regiao}` : ''}.${im.endereco ? ` Endereço: ${im.endereco}.` : ''}${im.referencia ? ` Referência: ${im.referencia}.` : ''}` });
-    q.push({ p: 'Como agendar uma visita?', r: `Fale com a ${S.nome} pelo WhatsApp ${S.whatsappExibicao} ou use o botão "Agendar visita" desta página e informe o código ${im.codigo}.` });
+    if (!im.vendido) q.push({ p: 'Como agendar uma visita?', r: `Fale com a ${S.nome} pelo WhatsApp ${S.whatsappExibicao} ou use o botão "Agendar visita" desta página e informe o código ${im.codigo}.` });
     return q;
   }
 
@@ -152,7 +156,7 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
     const itens = [].concat(...Object.values(im.caracteristicas || {})).slice(0, 14);
     return { '@context': 'https://schema.org', '@type': 'RealEstateListing', '@id': im.urlOriginal + '#anuncio', name: tituloCurto(im), description: resumo(im), url: im.urlOriginal,
       datePosted: im.cadastro, dateModified: atualizado(im), inLanguage: 'pt-BR', image: fotos.length ? fotos : undefined, provider: { '@id': ID_AG },
-      offers: p ? { '@type': 'Offer', price: p, priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url: im.urlOriginal, seller: { '@id': ID_AG },
+      offers: p ? { '@type': 'Offer', price: p, priceCurrency: 'BRL', availability: im.vendido ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', url: im.urlOriginal, seller: { '@id': ID_AG },
         businessFunction: venda(im) ? 'http://purl.org/goodrelations/v1#Sell' : 'http://purl.org/goodrelations/v1#LeaseOut' } : undefined,
       about: { '@type': tipo, name: `${nome(im)} ${onde(im)}`,
         numberOfBedrooms: moradia && im.quartos ? im.quartos : undefined, numberOfBathroomsTotal: moradia && im.banheiros ? im.banheiros : undefined,
