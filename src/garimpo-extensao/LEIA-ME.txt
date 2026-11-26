@@ -1,0 +1,14 @@
+DGA Imóveis: extensão do garimpo (Chrome do computador)
+
+Para que serve: na página https://dgaimoveis.com/garimpo.php, você cola o endereço de uma busca da OLX
+e toca em "Analisar". A extensão abre a busca numa aba, lê os anúncios (só dados dos imóveis: preço,
+área, cômodos, bairro, data e fotos; nunca nome ou telefone), devolve para o garimpo e fecha a aba.
+
+Instalar (uma vez só):
+1. Descompacte este arquivo ZIP (botão direito > Extrair tudo). Fica a pasta "dga-garimpo-extensao".
+2. No Chrome, abra chrome://extensions
+3. Ligue o "Modo do desenvolvedor" (canto superior direito).
+4. Clique em "Carregar sem compactação" e escolha a pasta "dga-garimpo-extensao".
+5. Volte ao garimpo e recarregue a página: aparece "Extensão instalada".
+
+Não apague a pasta depois de instalar: o Chrome usa a extensão a partir dela.

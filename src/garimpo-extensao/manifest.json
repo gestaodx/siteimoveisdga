@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "DGA Imóveis: garimpo",
+  "version": "1.0.0",
+  "description": "Análise automática de buscas da OLX para o garimpo da DGA Imóveis. Lê só dados dos imóveis; nunca nome ou telefone.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "fundo.js" },
+  "content_scripts": [
+    { "matches": ["https://dgaimoveis.com/garimpo.php*"], "js": ["ponte.js"], "run_at": "document_start" },
+    { "matches": ["https://*.olx.com.br/*"], "js": ["olx.js"], "run_at": "document_idle" }
+  ]
+}

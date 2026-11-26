@@ -4,6 +4,25 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+
+// ZIP sem compressão, sem dependências (usado para a extensão do garimpo); data fixa para o arquivo só mudar quando o conteúdo mudar
+function zipSimples(arquivos) {
+  const tab = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tab[n] = c >>> 0; }
+  const crc = (b) => { let c = 0xFFFFFFFF; for (const x of b) c = tab[(c ^ x) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const hora = 0, dia = ((2026 - 1980) << 9) | (11 << 5) | 25;
+  const locais = [], centrais = []; let pos = 0;
+  for (const [nome, dados] of arquivos) {
+    const n = Buffer.from(nome, 'utf8'), c = crc(dados);
+    const l = Buffer.alloc(30); l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(20, 4); l.writeUInt16LE(0x0800, 6); l.writeUInt16LE(0, 8);
+    l.writeUInt16LE(hora, 10); l.writeUInt16LE(dia, 12); l.writeUInt32LE(c, 14); l.writeUInt32LE(dados.length, 18); l.writeUInt32LE(dados.length, 22); l.writeUInt16LE(n.length, 26);
+    const ce = Buffer.alloc(46); ce.writeUInt32LE(0x02014b50, 0); ce.writeUInt16LE(20, 4); ce.writeUInt16LE(20, 6); ce.writeUInt16LE(0x0800, 8);
+    ce.writeUInt16LE(hora, 12); ce.writeUInt16LE(dia, 14); ce.writeUInt32LE(c, 16); ce.writeUInt32LE(dados.length, 20); ce.writeUInt32LE(dados.length, 24); ce.writeUInt16LE(n.length, 28); ce.writeUInt32LE(pos, 42);
+    locais.push(l, n, dados); centrais.push(ce, n); pos += 30 + n.length + dados.length;
+  }
+  const dir = Buffer.concat(centrais), fim = Buffer.alloc(22);
+  fim.writeUInt32LE(0x06054b50, 0); fim.writeUInt16LE(arquivos.length, 8); fim.writeUInt16LE(arquivos.length, 10); fim.writeUInt32LE(dir.length, 12); fim.writeUInt32LE(pos, 16);
+  return Buffer.concat([...locais, dir, fim]);
+}
 const C = require('./src/assets/js/card.js');
 
 const RAIZ = __dirname;
@@ -1347,7 +1366,7 @@ RewriteCond %{REQUEST_URI} !/index\\.html$
 RewriteRule ^ /%1 [R=301,L]
 
 # Arquivos internos: não abrem pelo navegador
-<FilesMatch "^(((seguranca|leads|autorizacoes)-relatorio|autorizacao-comum|garimpo-analise)\\.php|garimpo-favorito\\.js)$">
+<FilesMatch "^(((seguranca|leads|autorizacoes)-relatorio|autorizacao-comum|garimpo-analise)\\.php|garimpo-(favorito|leitor)\\.js|garimpo-extensao\\.zip)$">
   Require all denied
 </FilesMatch>
 
@@ -1425,7 +1444,13 @@ if (!S.dominio) {
   fs.writeFileSync(path.join(SAIDA, 'autorizacao-comum.php'), fs.readFileSync(path.join(RAIZ, 'src/autorizacao-comum.php'), 'utf8').replace('__HASH_PAINEL__', HASH_PAINEL));
   for (const f of ['autorizacao.php', 'autorizacao-painel.php', 'autorizacoes-relatorio.php']) fs.copyFileSync(path.join(RAIZ, 'src', f), path.join(SAIDA, f));
   // garimpo de anúncios da OLX (página privada para administradores e parceiros; pedido do cliente em 23/11/2026)
-  for (const f of ['garimpo.php', 'garimpo-analise.php', 'garimpo-favorito.js']) fs.copyFileSync(path.join(RAIZ, 'src', f), path.join(SAIDA, f));
+  for (const f of ['garimpo.php', 'garimpo-analise.php', 'garimpo-favorito.js', 'garimpo-leitor.js']) fs.copyFileSync(path.join(RAIZ, 'src', f), path.join(SAIDA, f));
+  // extensão do Chrome para a análise automática pelo endereço (25/11/2026): ZIP baixado só pelo administrador, em garimpo.php?extensao=1
+  const ext = path.join(RAIZ, 'src/garimpo-extensao'), lerExt = (f) => fs.readFileSync(path.join(ext, f));
+  fs.writeFileSync(path.join(SAIDA, 'garimpo-extensao.zip'), zipSimples([
+    ['manifest.json', lerExt('manifest.json')], ['fundo.js', lerExt('fundo.js')], ['ponte.js', lerExt('ponte.js')],
+    ['olx.js', Buffer.concat([fs.readFileSync(path.join(RAIZ, 'src/garimpo-leitor.js')), lerExt('olx-cola.js')])], ['LEIA-ME.txt', lerExt('LEIA-ME.txt')],
+  ].map(([n, b]) => ['dga-garimpo-extensao/' + n, b])));
   console.log(`Importador de fotos: ${lista.length} fotos na lista`);
 }
 
