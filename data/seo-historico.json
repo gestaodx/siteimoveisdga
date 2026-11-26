@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-26",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/divida-de-condominio-na-compra",
+        "palavrasChave": [
+          "dívida de condomínio na compra de imóvel",
+          "comprar apartamento com dívida de condomínio",
+          "quem paga condomínio atrasado",
+          "certidão de quitação de condomínio"
+        ],
+        "titulo": "Dívida de condomínio fica para quem compra o apartamento? | DGA",
+        "descricao": "Sim. A dívida de condomínio acompanha o imóvel: pelo Código Civil, quem compra responde pelos débitos do vendedor com o condomínio, incluindo multas e…",
+        "persona": "Camila e Marcos"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 14,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 16,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-25",
     "itens": [
       {
