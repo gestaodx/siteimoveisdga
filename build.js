@@ -1195,6 +1195,9 @@ copia(path.join(RAIZ, 'src/assets'), path.join(SAIDA, 'assets'));
 const HUBS = { venda: ['Imóveis à venda', 'Imóveis à venda por cidade, bairro, tipo e preço'], aluguel: ['Imóveis para alugar', 'Imóveis para alugar por cidade e tipo'] };
 BUSCAS.forEach((e) => {
   const n = e.n, url = `${DOMINIO}/${e.href}`, hubNome = HUBS[e.grupo][0], alugar = e.grupo === 'aluguel';
+  // sem nenhuma busca indexada no grupo (ex.: nenhum imóvel para alugar), o índice da pasta não existe: a trilha aponta para a lista de imóveis
+  const temHub = BUSCAS.some((b) => b.grupo === e.grupo && b.indexar);
+  const hubLd = temHub ? `${DOMINIO}/${e.grupo}/` : `${DOMINIO}/imoveis.html`, hubRel = (r) => (temHub ? `${r}${e.grupo}/` : `${r}imoveis.html`);
   const precoDe = (im) => (alugar ? im.precoLocacao : im.precoVenda);
   const fin = e.ims.filter((im) => im.aceitaFinanciamento);
   const barato = e.ims.slice().sort((a, b) => (precoDe(a) || 9e12) - (precoDe(b) || 9e12))[0];
@@ -1211,10 +1214,10 @@ BUSCAS.forEach((e) => {
   pagina({
     arquivo: `${e.href}.html`, canonical: url, ativo: 'imoveis', classe: 'pg-busca', robots: e.indexar ? 'index, follow' : 'noindex, follow',
     titulo: X.cabe(e.titulo), descricao: X.descBusca(e, n),
-    trilhaLd: [[hubNome, `${DOMINIO}/${e.grupo}/`], [e.h1]],
+    trilhaLd: [[hubNome, hubLd], [e.h1]],
     jsonld: !e.ims.length ? null : [{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#lista', name: e.h1, url, dateModified: n.atualizado, inLanguage: 'pt-BR', about: e.palavra,
       mainEntity: { '@type': 'ItemList', numberOfItems: e.ims.length, itemListElement: e.ims.map((im, k) => ({ '@type': 'ListItem', position: k + 1, url: im.urlOriginal, name: X.tituloCurto(im), description: X.cap(X.frase(im, alugar)) })) } }, X.ldFaq(perguntas)],
-    corpo: (r) => `${cabPagina(r, { titulo: esc(e.h1), sub: esc(e.ims.length ? `${X.cap(n.opcoes)} ${n.faixa}` : 'Sem imóveis com esse perfil no momento'), trilha: [[hubNome, `${r}${e.grupo}/`], [e.h1]] })}
+    corpo: (r) => `${cabPagina(r, { titulo: esc(e.h1), sub: esc(e.ims.length ? `${X.cap(n.opcoes)} ${n.faixa}` : 'Sem imóveis com esse perfil no momento'), trilha: [[hubNome, hubRel(r)], [e.h1]] })}
 <section class="secao"><div class="wrap busca">
   <div class="busca__intro">
     ${e.ims.length ? `<p class="busca__resposta">${esc(`${e.h1} na ${S.nome} (CRECI ${S.creci}): ${X.listaFrases(e.ims, alugar, 5)}${e.ims.length > 5 ? ' na lista abaixo' : ''}.`)}</p>` : `<p>No momento não temos imóveis com esse perfil. Fale com a ${esc(S.nome)} pelo WhatsApp e avisamos quando entrar uma opção. Enquanto isso, veja outros imóveis disponíveis.</p>`}
