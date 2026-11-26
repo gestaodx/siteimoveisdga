@@ -17,7 +17,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) { http_r
 date_default_timezone_set('America/Sao_Paulo');
 
 // código de acesso do painel: só o resumo (bcrypt) fica aqui; o código em si não está gravado em lugar nenhum
-const AUT_HASH_PAINEL = '$2y$12$CobJQ.LY5suGexWdYal5ZuhJulMtG9kgSaH22hI..M8O.ZR3rtpHu';
+const AUT_HASH_PAINEL = '$2y$10$t3qy2Z5JXwtgfoMmw/PCneCcHucLr8A4sA6HaKvqkeErBuApmIEHa';
 const AUT_SITE = 'https://dgaimoveis.com';
 const AUT_CRECI = 'CRECI MG – 19.116';
 
