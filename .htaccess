@@ -42,7 +42,7 @@ RewriteCond %{REQUEST_URI} !/index\.html$
 RewriteRule ^ /%1 [R=301,L]
 
 # Arquivos internos: não abrem pelo navegador
-<FilesMatch "^(((seguranca|leads|autorizacoes)-relatorio|autorizacao-comum|garimpo-analise)\.php|garimpo-favorito\.js)$">
+<FilesMatch "^(((seguranca|leads|autorizacoes)-relatorio|autorizacao-comum|garimpo-analise)\.php|garimpo-(favorito|leitor)\.js|garimpo-extensao\.zip)$">
   Require all denied
 </FilesMatch>
 

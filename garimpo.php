@@ -226,6 +226,15 @@ function g_login($erro) {
 
 if (!$ADM && !$PARC) g_login($erroLogin);
 
+if (isset($_GET['extensao']) && $ADM) {
+    $zip = __DIR__ . '/garimpo-extensao.zip';
+    if (!is_file($zip)) { http_response_code(404); exit('Extensão não encontrada.'); }
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="dga-garimpo-extensao.zip"');
+    header('Content-Length: ' . filesize($zip));
+    readfile($zip); exit;
+}
+
 /* ---------- ações do administrador ---------- */
 if ($post && $chaveOk && $ADM) {
     $acao = $_POST['acao'] ?? '';
@@ -397,7 +406,11 @@ if (isset($_GET['a'])) {
     $verm = array_values(array_filter($ads, function ($x) { return $x['flag'] !== 'verde'; }));
     $ST = ['contatado' => 'Contatado', 'captado' => 'Captado', 'descartado' => 'Descartado'];
     g_topo($a['nome'], $css);
-    if (isset($_GET['recebidos'])) echo '<div class="aviso ok"><p>Recebi ' . (int) $_GET['recebidos'] . ' anúncios desta página (' . (int) ($_GET['novos'] ?? 0) . ' novos na análise). Para analisar mais, abra a próxima página da busca na OLX e toque de novo no favorito.</p></div>';
+    if (isset($_GET['recebidos'])) {
+        $pg = (int) ($_GET['paginas'] ?? 0);
+        echo '<div class="aviso ok"><p>Recebi ' . (int) $_GET['recebidos'] . ' anúncios ' . ($pg > 1 ? "de $pg páginas da busca" : 'da busca') . ' (' . (int) ($_GET['novos'] ?? 0) . ' novos na análise).'
+            . ($pg ? '' : ' Para analisar mais, abra a próxima página da busca na OLX e toque de novo no favorito.') . '</p></div>';
+    }
     echo '<p class="resumo"><strong style="color:#11793D">' . count($verdes) . ' com flag verde</strong> · ' . count($verm) . ' com flag vermelha · ' . count($ads) . ' anúncios de ' . count($a['paginas']) . ' página(s) da OLX · atualizada em ' . e(aut_data($a['atualizadaEm'] ?? 0)) . '</p>';
     // lista de links para contato
     $links = implode("\n", array_map(function ($x) { return $x['url']; }, array_filter($verdes, function ($x) use ($a) { return !in_array($a['status'][$x['id']] ?? '', ['captado', 'descartado'], true); })));
@@ -465,23 +478,104 @@ if (isset($_GET['a'])) {
 g_topo('Garimpo de anúncios', $css);
 $lista = array_filter(g_analises(), function ($x) use ($ADM, $PARC) { return g_pode_ver($x, $ADM, $PARC); });
 if ($ADM):
-    $fav = (string) @file_get_contents(__DIR__ . '/garimpo-favorito.js');
+    $fav = str_replace('__LEITOR__;', (string) @file_get_contents(__DIR__ . '/garimpo-leitor.js'), (string) @file_get_contents(__DIR__ . '/garimpo-favorito.js'));
     $fav = str_replace('__DGA__', AUT_SITE, trim(preg_replace(['#/\*.*?\*/#s', '/\s*\n\s*/'], ['', ' '], $fav)));
+    $recentes = array_slice(array_values($lista), 0, 8);
 ?>
-<section class="bloco"><h2>Como usar</h2>
-<ol style="margin:0;padding-left:20px">
-<li><strong>Uma vez só, no Chrome do computador:</strong> arraste o botão amarelo abaixo para a barra de favoritos. Se a barra não aparecer, aperte Ctrl+Shift+B.</li>
-<li>Abra a OLX e faça a busca: Imóveis, Venda, Belo Horizonte, o bairro e o filtro <strong>Particular</strong>.</li>
-<li>Com a página de resultados aberta, toque no favorito <strong>Analisar na DGA</strong>. Para mais anúncios, vá à página 2, 3… e toque de novo, escolhendo "juntar".</li>
+<section class="bloco" id="analisar"><h2>Analisar uma busca da OLX</h2>
+<ol style="margin:0 0 12px;padding-left:20px">
+<li>Na OLX, faça a busca: Imóveis, Venda, Belo Horizonte, o bairro e o filtro <strong>Particular</strong>.</li>
+<li>Copie o endereço da página de resultados, cole abaixo e toque em <strong>Analisar</strong>.</li>
 </ol>
-<p style="margin:14px 0 4px"><a class="favorito" href="<?= e('javascript:' . rawurlencode($fav)) ?>" id="favorito">Analisar na DGA</a></p>
-<p class="nota" id="dica-fav" hidden role="status">Não toque aqui: arraste o botão para a barra de favoritos do Chrome e use-o na página de busca da OLX.</p>
+<p style="margin:0 0 4px"><a class="favorito" href="<?= e('javascript:' . rawurlencode($fav)) ?>" id="favorito">Analisar na DGA</a></p>
+<p class="nota" id="dica-fav" hidden role="status">Este botão é para arrastar até a barra de favoritos do Chrome (outra forma de usar, direto na página da OLX). Para analisar daqui, cole o endereço no campo abaixo.</p>
 <script>document.getElementById('favorito').addEventListener('click',function(ev){ev.preventDefault();document.getElementById('dica-fav').hidden=false;});</script>
-<p class="nota">O favorito lê só os dados dos imóveis da página aberta no seu navegador: preço, área, cômodos, bairro, data e fotos. Nome e telefone de anunciantes nunca são lidos nem guardados.</p>
+<form id="form-url" class="form-url" novalidate>
+<div class="campo"><label for="url-olx">Endereço da busca na OLX</label>
+<input type="url" id="url-olx" name="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.olx.com.br/imoveis/venda/estado-mg/belo-horizonte-e-regiao/…" required></div>
+<div class="url-linha">
+<div class="campo"><label for="url-paginas">Páginas da busca</label><select id="url-paginas" name="paginas"><option value="1">Só esta</option><option value="2">2 páginas</option><option value="3" selected>3 páginas</option><option value="5">5 páginas</option></select></div>
+<div class="campo"><label for="url-destino">Colocar em</label><select id="url-destino" name="destino"><option value="nova">Uma análise nova</option><?php foreach ($recentes as $r): ?><option value="<?= e($r['id']) ?>">Juntar com: <?= e(mb_substr($r['nome'], 0, 50)) ?></option><?php endforeach; ?></select></div>
+<button class="enviar" type="submit">Analisar</button>
+</div>
+</form>
+<div id="estado-url" class="aviso" aria-live="polite" hidden></div>
+<p class="ext-estado" id="ext-estado"><span class="ext-sem">Análise automática: falta instalar a extensão da DGA no Chrome (uma vez só). Sem ela, o botão Analisar abre a busca e você toca no favorito lá.</span></p>
+<details id="extensao"><summary>Instalar a extensão da DGA no Chrome (uma vez só, no computador)</summary>
+<ol style="margin:0 0 8px;padding-left:20px">
+<li><a href="/garimpo.php?extensao=1">Baixe a extensão</a> e descompacte o arquivo (botão direito, "Extrair tudo"). Fica a pasta <strong>dga-garimpo-extensao</strong>.</li>
+<li>No Chrome, abra o endereço <strong>chrome://extensions</strong> <button type="button" class="lnk" data-copiar="chrome://extensions">copiar</button></li>
+<li>Ligue o <strong>Modo do desenvolvedor</strong>, no canto superior direito.</li>
+<li>Clique em <strong>Carregar sem compactação</strong> e escolha a pasta <strong>dga-garimpo-extensao</strong>. Não apague a pasta depois.</li>
+<li>Volte aqui e recarregue a página: aparece "extensão instalada".</li>
+</ol>
+</details>
+<p class="nota">A leitura acontece no seu Chrome, na página da OLX: só preço, área, cômodos, bairro, data e fotos dos imóveis. Nome e telefone de anunciantes nunca são lidos nem guardados.</p>
 </section>
+<style>
+.form-url{margin:16px 0 0}.form-url input[type=url]{width:100%;font:inherit;font-size:1rem;min-height:48px;padding:10px 12px;border:1.5px solid var(--marinho);border-radius:6px;background:#fff;color:var(--tinta)}.form-url input[type=url]:focus{outline:3px solid var(--ipe);outline-offset:1px}
+.url-linha{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.url-linha .campo{flex:1 1 170px;margin-bottom:0}
+.url-linha select{width:100%;font:inherit;min-height:46px;border-radius:6px;padding:8px;border:1px solid var(--pedra-300);background:#fff}
+.url-linha .enviar{flex:0 0 auto;width:auto;min-width:150px;margin:0;background:var(--cobalto);color:#fff;border-color:var(--cobalto)}.url-linha .enviar:disabled{opacity:.6;cursor:wait}
+#estado-url{margin:14px 0 0}
+.ext-estado{margin:14px 0 6px;font-size:.875rem}.ext-sem{color:#7A5B00}.ext-com{color:#11793D;font-weight:650}
+@media (max-width:600px){.url-linha .enviar{width:100%}}
+</style>
+<script>
+(function () {
+  var f = document.getElementById('form-url'), est = document.getElementById('estado-url'), btn = f.querySelector('button[type=submit]');
+  var CHAVE = <?= json_encode($_SESSION['chave']) ?>, ORIGEM = location.origin;
+  var fila = Promise.resolve(), destino = 'nova', idAnalise = '', recebidos = 0, novos = 0, paginas = 0, relogio = null, ativo = false;
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function aviso(html, cls) { est.hidden = false; est.className = 'aviso ' + (cls || ''); est.innerHTML = '<p>' + html + '</p>'; }
+  function temExtensao() { return document.documentElement.hasAttribute('data-dga-extensao'); }
+  function marcarExtensao() { if (temExtensao()) { document.getElementById('ext-estado').innerHTML = '<span class="ext-com">Análise automática: extensão instalada.</span>'; } else { document.getElementById('extensao').open = false; } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcarExtensao); else marcarExtensao();
+  function vigiar() { clearTimeout(relogio); relogio = setTimeout(function () { if (ativo) { parar(); aviso('A OLX não respondeu em 90 segundos. Veja a aba da OLX que abriu e tente de novo.', 'erro'); } }, 90000); }
+  function parar() { ativo = false; clearTimeout(relogio); btn.disabled = false; }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var url = f.url.value.trim();
+    if (!/^https:\/\/([a-z0-9-]+\.)*olx\.com\.br\/\S+$/i.test(url)) { aviso('Cole o endereço de uma busca da OLX. Ele começa com https://www.olx.com.br/ ou https://mg.olx.com.br/.', 'erro'); f.url.focus(); return; }
+    destino = f.destino.value; idAnalise = ''; recebidos = 0; novos = 0; paginas = 0;
+    if (!temExtensao()) {
+      window.open(url, '_blank', 'noopener');
+      aviso('Abri a busca numa nova aba. Lá, toque no favorito "Analisar na DGA". Para a análise sair sozinha, instale a extensão da DGA (passos abaixo).');
+      document.getElementById('extensao').open = true;
+      return;
+    }
+    ativo = true; btn.disabled = true; vigiar();
+    aviso('Abrindo a busca na OLX numa aba ao lado e lendo a página 1 de ' + f.paginas.value + '…');
+    window.postMessage({ tipo: 'dga-ext-analisar', url: url, paginas: f.paginas.value }, ORIGEM);
+  });
+  function importar(m) {
+    aviso('Analisando a página ' + m.pagina + ' de ' + m.total + '…');
+    var d = m.dados;
+    return fetch('/garimpo.php?acao=importar', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chave: CHAVE, destino: idAnalise || destino, pagina: d.pagina, titulo: d.titulo, anuncios: d.anuncios, chaves: d.chaves }) })
+      .then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) { aviso(esc(r.erro || 'Não deu certo.'), 'erro'); return; }
+        idAnalise = r.id; recebidos += r.recebidos; novos += r.novos; paginas++;
+        if (ativo) aviso('Página ' + m.pagina + ' de ' + m.total + ' analisada: ' + recebidos + ' anúncios até agora. Lendo a próxima…');
+      }).catch(function () { aviso('Falha de conexão com o site da DGA.', 'erro'); });
+  }
+  window.addEventListener('message', function (ev) {
+    if (ev.source !== window || ev.origin !== ORIGEM || !ev.data || typeof ev.data.tipo !== 'string') return;
+    var m = ev.data;
+    if (m.tipo === 'dga-ext-pagina') { vigiar(); fila = fila.then(function () { return importar(m); }); }
+    else if (m.tipo === 'dga-ext-andamento') vigiar();
+    else if (m.tipo === 'dga-ext-vazio') fila = fila.then(function () { aviso('Não achei anúncios de imóveis nesse endereço. Confira se é a página de resultados da busca.' + (m.chaves && m.chaves.length ? '<br><small>Campos vistos: ' + esc(m.chaves.join(', ')) + '</small>' : ''), 'erro'); });
+    else if (m.tipo === 'dga-ext-fim') fila = fila.then(function () { parar(); if (idAnalise) location.href = '/garimpo.php?a=' + idAnalise + '&recebidos=' + recebidos + '&novos=' + novos + '&paginas=' + paginas; });
+    else if (m.tipo === 'dga-ext-bloqueio') { vigiar(); aviso('A OLX pediu uma verificação de segurança. Abri a aba da OLX: resolva lá e a análise continua sozinha.', 'erro'); }
+    else if (m.tipo === 'dga-ext-cancelado') fila = fila.then(function () { parar(); if (idAnalise) location.href = '/garimpo.php?a=' + idAnalise + '&recebidos=' + recebidos + '&novos=' + novos + '&paginas=' + paginas; else aviso('A aba da OLX foi fechada antes do fim.', 'erro'); });
+    else if (m.tipo === 'dga-ext-erro') { parar(); aviso(esc(m.msg || 'Não deu certo.'), 'erro'); }
+  });
+  [].forEach.call(document.querySelectorAll('[data-copiar]'), function (b) { b.addEventListener('click', function () { var t = b.getAttribute('data-copiar'); if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = 'copiado'; }); }); });
+})();
+</script>
 <?php endif; ?>
 <section class="bloco"><h2>Análises</h2>
-<?php if (!$lista): ?><p class="resumo" style="margin:0"><?= $ADM ? 'Nenhuma análise ainda. Use o favorito numa busca da OLX.' : 'Nenhuma análise compartilhada com você ainda.' ?></p>
+<?php if (!$lista): ?><p class="resumo" style="margin:0"><?= $ADM ? 'Nenhuma análise ainda. Cole acima o endereço de uma busca da OLX.' : 'Nenhuma análise compartilhada com você ainda.' ?></p>
 <?php else: ?><ul class="lista"><?php foreach ($lista as $x): $v = count(array_filter(gar_analisar(array_values($x['anuncios'])), function ($y) { return $y['flag'] === 'verde'; })); ?>
 <li><div class="l1"><a href="/garimpo.php?a=<?= e($x['id']) ?>"><?= e($x['nome']) ?></a><span class="selo" style="background:#E3F3E8;color:#11793D"><?= $v ?> verdes</span></div>
 <p class="dados"><?= count($x['anuncios']) ?> anúncios · <?= count($x['paginas']) ?> página(s) · atualizada em <?= e(aut_data($x['atualizadaEm'] ?? 0)) ?><?= !empty($x['rota']) ? ' · rota pronta' : '' ?><?= $ADM && !empty($x['compartilhada']) ? ' · compartilhada com ' . count($x['compartilhada']) : '' ?></p></li>
