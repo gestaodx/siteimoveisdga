@@ -500,10 +500,11 @@ if ($ADM):
 </div>
 </form>
 <div id="estado-url" class="aviso" aria-live="polite" hidden></div>
-<p class="ext-estado" id="ext-estado"><span class="ext-sem">Análise automática: falta instalar a extensão da DGA no Chrome (uma vez só). Sem ela, o botão Analisar abre a busca e você toca no favorito lá.</span></p>
-<details id="extensao"><summary>Instalar a extensão da DGA no Chrome (uma vez só, no computador)</summary>
+<div class="ext-estado" id="ext-estado"><p class="ext-sem">Para a análise sair sozinha, instale a extensão da DGA no Chrome do computador (uma vez só). Sem ela, o botão Analisar abre a busca e você toca no favorito lá.</p>
+<a class="btn-ext" href="/garimpo.php?extensao=1" download>Instalar a extensão no Google Chrome</a></div>
+<details id="extensao" open><summary>Como instalar a extensão (uma vez só, no Chrome do computador)</summary>
 <ol style="margin:0 0 8px;padding-left:20px">
-<li><a href="/garimpo.php?extensao=1">Baixe a extensão</a> e descompacte o arquivo (botão direito, "Extrair tudo"). Fica a pasta <strong>dga-garimpo-extensao</strong>.</li>
+<li>Toque em <a href="/garimpo.php?extensao=1" download><strong>Instalar a extensão no Google Chrome</strong></a> (baixa o arquivo) e descompacte o arquivo (botão direito, "Extrair tudo"). Fica a pasta <strong>dga-garimpo-extensao</strong>.</li>
 <li>No Chrome, abra o endereço <strong>chrome://extensions</strong> <button type="button" class="lnk" data-copiar="chrome://extensions">copiar</button></li>
 <li>Ligue o <strong>Modo do desenvolvedor</strong>, no canto superior direito.</li>
 <li>Clique em <strong>Carregar sem compactação</strong> e escolha a pasta <strong>dga-garimpo-extensao</strong>. Não apague a pasta depois.</li>
@@ -518,7 +519,10 @@ if ($ADM):
 .url-linha select{width:100%;font:inherit;min-height:46px;border-radius:6px;padding:8px;border:1px solid var(--pedra-300);background:#fff}
 .url-linha .enviar{flex:0 0 auto;width:auto;min-width:150px;margin:0;background:var(--cobalto);color:#fff;border-color:var(--cobalto)}.url-linha .enviar:disabled{opacity:.6;cursor:wait}
 #estado-url{margin:14px 0 0}
-.ext-estado{margin:14px 0 6px;font-size:.875rem}.ext-sem{color:#7A5B00}.ext-com{color:#11793D;font-weight:650}
+.ext-estado{margin:16px 0 8px;padding:14px;border-radius:10px;background:#FFF8E1;border:1px solid #F2C230}.ext-estado p{margin:0 0 10px;font-size:.9375rem}.ext-sem{color:var(--tinta)}.ext-com{color:#11793D;font-weight:650;margin:0!important}
+.ext-estado.instalada{background:#E3F3E8;border-color:#B7DFC4}
+.btn-ext{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;padding:12px 18px;border-radius:8px;background:var(--marinho);color:#fff;text-decoration:none}
+.btn-ext:hover{background:var(--cobalto)}.btn-ext:focus-visible{outline:3px solid var(--ipe);outline-offset:2px}
 @media (max-width:600px){.url-linha .enviar{width:100%}}
 </style>
 <script>
@@ -529,7 +533,7 @@ if ($ADM):
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function aviso(html, cls) { est.hidden = false; est.className = 'aviso ' + (cls || ''); est.innerHTML = '<p>' + html + '</p>'; }
   function temExtensao() { return document.documentElement.hasAttribute('data-dga-extensao'); }
-  function marcarExtensao() { if (temExtensao()) { document.getElementById('ext-estado').innerHTML = '<span class="ext-com">Análise automática: extensão instalada.</span>'; } else { document.getElementById('extensao').open = false; } }
+  function marcarExtensao() { if (temExtensao()) { var x = document.getElementById('ext-estado'); x.className = 'ext-estado instalada'; x.innerHTML = '<p class="ext-com">Análise automática: extensão instalada.</p>'; document.getElementById('extensao').open = false; } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcarExtensao); else marcarExtensao();
   function vigiar() { clearTimeout(relogio); relogio = setTimeout(function () { if (ativo) { parar(); aviso('A OLX não respondeu em 90 segundos. Veja a aba da OLX que abriu e tente de novo.', 'erro'); } }, 90000); }
   function parar() { ativo = false; clearTimeout(relogio); btn.disabled = false; }
