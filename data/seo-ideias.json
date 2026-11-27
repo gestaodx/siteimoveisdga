@@ -120,19 +120,31 @@
   "apartamento com varanda a venda em bh": "2026-11-26",
   "casa 2 quartos para alugar em bh": "2026-11-26",
   "apartamento a venda em santa luzia": "2026-11-26",
-  "como negociar o preco de um imovel usado": "2026-11-26"
+  "como negociar o preco de um imovel usado": "2026-11-26",
+  "apartamento 2 quartos com area de lazer em bh": "2026-11-27",
+  "casa geminada 4 quartos a venda em bh": "2026-11-27",
+  "area privativa 2 quartos que aceita pet no alvaro camargos bh": "2026-11-27",
+  "cobertura 4 quartos a venda em bh": "2026-11-27",
+  "apartamento a venda no riacho das pedras contagem": "2026-11-27",
+  "casa 2 quartos a venda no alvaro camargos bh": "2026-11-27",
+  "imoveis a venda no gloria bh": "2026-11-27",
+  "apartamento com suite ate r$ 700 mil em bh": "2026-11-27",
+  "apartamento com churrasqueira ate r$ 700 mil na grande bh": "2026-11-27",
+  "casa 2 quartos para alugar em contagem": "2026-11-27",
+  "lote a venda em ribeirao das neves": "2026-11-27",
+  "apartamento com varanda em bh": "2026-11-27"
  },
  "porCodigo": {
   "2": 6,
   "4": 1,
-  "5": 3,
+  "5": 4,
   "6": 3,
   "7": 2,
   "8": 4,
   "9": 6,
-  "10": 4,
-  "11": 5,
+  "10": 5,
+  "11": 6,
   "12": 2,
-  "001": 4
+  "001": 5
  }
 }

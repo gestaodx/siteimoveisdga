@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-27",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/comprar-imovel-maior-com-o-atual",
+        "palavrasChave": [
+          "trocar de imóvel usando o atual como entrada",
+          "permuta de imóveis",
+          "vender apartamento para comprar outro",
+          "imóvel como parte do pagamento"
+        ],
+        "titulo": "Como comprar um imóvel maior usando o atual no pagamento | DGA",
+        "descricao": "Há dois caminhos: vender o imóvel atual e usar o dinheiro como entrada, ou propor uma permuta, em que o seu imóvel entra como parte do pagamento do novo.…",
+        "persona": "Camila"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 13,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 17,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-26",
     "itens": [
       {
