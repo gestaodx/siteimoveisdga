@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-28",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/quanto-tempo-demora-o-financiamento",
+        "palavrasChave": [
+          "quanto tempo demora o financiamento imobiliário",
+          "prazo para aprovar financiamento de imóvel",
+          "etapas do financiamento imobiliário",
+          "quando o vendedor recebe no financiamento"
+        ],
+        "titulo": "Quanto tempo demora um financiamento imobiliário? | DGA Imóveis",
+        "descricao": "Da entrega dos documentos à liberação do dinheiro para o vendedor, o processo costuma levar de 30 a 60 dias. O prazo varia conforme o banco, a…",
+        "persona": "Rafael"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 12,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 18,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-27",
     "itens": [
       {
