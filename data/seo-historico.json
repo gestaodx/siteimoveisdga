@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-29",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/diferenca-entre-escritura-e-registro",
+        "palavrasChave": [
+          "diferença entre escritura e registro",
+          "escritura ou registro",
+          "registro de imóvel no cartório",
+          "matrícula do imóvel"
+        ],
+        "titulo": "Qual é a diferença entre escritura e registro do imóvel? | DGA",
+        "descricao": "A escritura é o documento, feito em cartório de notas, que formaliza a compra e venda. O registro é a anotação dessa compra na matrícula, no cartório de…",
+        "persona": "Marcos"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 11,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 19,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-28",
     "itens": [
       {
