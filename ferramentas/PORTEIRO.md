@@ -12,17 +12,17 @@ Se o mesmo endereço IP abrir o site em 3 navegadores diferentes em até 10 segu
 
 ## Bloqueio permanente (pedido do cliente em 29/11/2026)
 
-Pedido: "Se você identificar este padrão, semelhante a este IP ou outros robôs, você está autorizado a bloqueio permanente e levar sempre ao google.com."
+Pedido: "Se você identificar este padrão, semelhante a este IP ou outros robôs, você está autorizado a bloqueio permanente e levar sempre ao google.com." Em seguida: **"O bloqueio deverá ser para este padrão de pesquisa como o porteiro (robô) fez às 20h24. Não bloqueie clientes, a regra existe para este tipo de situação."**
 
-- **Para sempre, sempre para o google.com:**
-  - o padrão dos 3 navegadores vindo de **servidor alugado em datacenter** (Hetzner, Amazon, OVH, DigitalOcean, Vultr, Linode, Contabo, Azure, Oracle e outros), reconhecido pelo nome reverso do IP;
-  - **reincidente:** IP que repete o padrão depois de já ter sido bloqueado (histórico de 180 dias em `seguranca-dga/historico/`);
-  - **programa de robô que se identifica** (curl, python, HeadlessChrome, Scrapy, Selenium, Puppeteer, sqlmap…) vindo de datacenter.
-- **Programa de robô vindo de internet comum** (casa ou celular): cada acesso vai para o google.com, mas o IP não fica marcado.
-- **Primeira vez fora de datacenter:** continua 7 dias. Na internet de celular muitas pessoas dividem o mesmo IP; um bloqueio para sempre poderia barrar clientes de verdade.
+- **O padrão das 20h24:** 195.201.111.82, servidor alugado da Hetzner (Alemanha), abriu o site como Chrome (Windows), Safari (Mac) e Chrome (Linux) em 10 segundos.
+- **Para sempre, sempre para o google.com — SÓ servidor alugado em datacenter** (Hetzner, Amazon, OVH, DigitalOcean, Vultr, Linode, Contabo, Azure, Oracle e outros), reconhecido pelo nome reverso do IP:
+  - o padrão dos 3 navegadores em 10 segundos;
+  - programa de robô que se identifica (curl, python, HeadlessChrome, Scrapy, Selenium, Puppeteer, sqlmap…).
+- **Nunca para sempre: internet de casa ou de celular**, onde estão os clientes. Para elas vale só a regra de 18/11 (3 navegadores em 10 segundos → 7 dias). Programa de robô vindo de casa ou celular não é tocado.
 - **Bloqueios antigos de datacenter:** o relatório do agendador (a cada 5 minutos) transforma em permanentes.
 - **Listas:** `src/porteiro-robos.php` (`DATACENTERS`, `AUTOMACAO`), bloqueado no `.htaccess`.
-- **Para liberar um permanente:** o mesmo de sempre — link do dono `?liberar=CÓDIGO`, apagar o arquivo em `seguranca-dga/bloqueados/` ou incluir o IP em `liberados.txt`.
+- **Para liberar um permanente:** link do dono `?liberar=CÓDIGO`, apagar o arquivo em `seguranca-dga/bloqueados/` ou incluir o IP em `liberados.txt`.
+- **Na verificação diária:** se aparecer bloqueio permanente de IP que não seja de datacenter, é erro: avisar o cliente e liberar.
 
 ## O que nunca conta (para não confundir com busca orgânica)
 
