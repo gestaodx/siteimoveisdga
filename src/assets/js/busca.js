@@ -539,7 +539,8 @@
       }).join('') + '</div>';
     }
     var nums = [[0, 'Todos'], [1, '1+'], [2, '2+'], [3, '3+'], [4, '4+']];
-    painel.querySelector('[data-grupo="transacao"]').innerHTML = seg('transacao', [['', 'Todos'], ['venda', 'Comprar'], ['locacao', 'Alugar']], 'Transação');
+    var gTrans = painel.querySelector('[data-grupo="transacao"]');
+    if (gTrans) gTrans.innerHTML = seg('transacao', [['', 'Todos'], ['venda', 'Comprar'], ['locacao', 'Alugar']], 'Transação');
     ['quartos', 'suites', 'banheiros', 'vagas', 'vagasCobertas'].forEach(function (k) {
       var el = painel.querySelector('[data-grupo="' + k + '"]'); if (el) el.innerHTML = seg(k, nums, el.getAttribute('data-rotulo'));
     });
@@ -666,7 +667,7 @@
       if (document.activeElement !== q) q.value = f.q || '';
       var bf = document.getElementById('ver-resultados'); if (bf) bf.textContent = total ? 'Ver ' + C.plural(total, 'imóvel', 'imóveis') : 'Nenhum imóvel';
       if (!semURL) history.replaceState(null, '', location.pathname + toQuery(f) + location.hash);
-      document.title = (total ? C.plural(total, 'imóvel', 'imóveis') + ' ' : '') + 'à venda e para alugar | DGA Imóveis';
+      document.title = (total ? C.plural(total, 'imóvel', 'imóveis') + ' ' : '') + 'à venda | DGA Imóveis';
       window.DGAapp && window.DGAapp.atualiza(res);
     }
     function limpa() { var o = f.ordem; f = vazio(); f.ordem = o; pagina = 1; nota.hidden = true; aplica(); }

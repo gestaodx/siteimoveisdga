@@ -220,7 +220,6 @@ function cabecalho(r, ativo) {
       <ul class="nav__lista">
         <li class="nav__item nav__item--m"><a href="${r}index.html"${a('inicio')}>Início</a></li>
         ${sub('comprar', 'Comprar', n.comprar, `<li class="nav__todos"><a href="${r}imoveis.html?transacao=venda">Todos os imóveis à venda</a></li>`)}
-        ${sub('alugar', 'Alugar', n.alugar, `<li class="nav__todos"><a href="${r}imoveis.html?transacao=locacao">Todos os imóveis para alugar</a></li>`)}
         <li class="nav__item"><a href="${r}imoveis.html"${a('imoveis')}>Imóveis</a></li>
         ${sub('inst', 'Institucional', n.inst)}
         <li class="nav__item"><a href="${r}financiamento.html"${a('financiamento')}>Financiamento</a></li>
@@ -264,7 +263,6 @@ function rodape(r) {
       </div>
     </div>
     ${col('Comprar', n.comprar)}
-    ${col('Alugar', n.alugar)}
     ${col('Institucional', n.inst)}
     <div class="rod__col rod__contato">
       <h2 class="rod__tit">Contato</h2>
@@ -443,7 +441,7 @@ pagina({
     <div class="hero__txt">
       <h1>${esc(S.nome)}</h1>
       <p class="hero__lema">${esc(S.slogan)}</p>
-      <p class="hero__sub">${esc(S.subtitulo)}. Há ${S.quemSomos.anos} anos em compra, venda e aluguel de imóveis urbanos e rurais.</p>
+      <p class="hero__sub">${esc(S.subtitulo)}. Há ${S.quemSomos.anos} anos em compra e venda de imóveis urbanos e rurais.</p>
       <form class="busca" id="busca-home" role="search" aria-label="Buscar imóveis">
         <div class="busca__abas" role="tablist" aria-label="Formas de buscar">
           <button type="button" role="tab" id="aba-campos" data-aba="campos" aria-controls="painel-campos" aria-selected="true">Encontre seu imóvel</button>
@@ -451,10 +449,7 @@ pagina({
           <button type="button" role="tab" id="aba-cod" data-aba="cod" aria-controls="painel-cod" aria-selected="false" tabindex="-1">Busca por código</button>
         </div>
         <div class="busca__painel" id="painel-campos" role="tabpanel" aria-labelledby="aba-campos">
-          <fieldset class="seg seg--radio busca__trans"><legend class="sr">Transação</legend>
-            <label><input type="radio" name="transacao" value="venda" checked><span>Comprar</span></label>
-            <label><input type="radio" name="transacao" value="locacao"><span>Alugar</span></label>
-          </fieldset>
+          <input type="radio" name="transacao" value="venda" checked hidden aria-hidden="true" tabindex="-1">
           <div class="busca__grade">
             <label class="campo"><span>Tipo</span><select name="tipo"><option value="">Todos os tipos</option>${tiposLista.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label>
             <label class="campo"><span>Cidade</span><select name="cidade"><option value="">Todas as cidades</option>${cidadesLista.map((c) => `<option>${esc(c)}</option>`).join('')}</select></label>
@@ -470,7 +465,7 @@ pagina({
             <button type="button" class="chip chip--mini" data-exemplo>casa com 4 quartos e churrasqueira</button>
             <button type="button" class="chip chip--mini" data-exemplo>apartamento em Contagem até 300 mil</button>
             <button type="button" class="chip chip--mini" data-exemplo>aceita financiamento com 2 vagas</button>
-            <button type="button" class="chip chip--mini" data-exemplo>alugar 2 quartos</button>
+            <button type="button" class="chip chip--mini" data-exemplo>área privativa com 2 quartos</button>
           </p>
           <p class="busca__saida" data-busca-saida aria-live="polite"></p>
         </div>
@@ -489,7 +484,6 @@ pagina({
 <section class="intencoes" aria-labelledby="t-intencoes">
   <h2 class="sr" id="t-intencoes">O que você precisa?</h2>
   <div class="wrap intencoes__in">
-    <a class="intencao" href="${r}imoveis.html?transacao=locacao">${icon('key')}<span><strong>Quero alugar um imóvel</strong><small>Veja os imóveis disponíveis para locação</small></span>${icon('chev-right', 'intencao__seta')}</a>
     <a class="intencao" href="${r}imoveis.html?transacao=venda">${icon('home')}<span><strong>Quero comprar um imóvel</strong><small>Apartamentos, casas, lotes e chácaras à venda</small></span>${icon('chev-right', 'intencao__seta')}</a>
     <a class="intencao" href="${r}anuncie.html">${icon('tag')}<span><strong>Quero vender um imóvel</strong><small>Anuncie com quem conhece a região</small></span>${icon('chev-right', 'intencao__seta')}</a>
   </div>
@@ -628,7 +622,6 @@ pagina({
   <aside class="filtros" id="filtros" aria-label="Filtros">
     <div class="filtros__topo"><h2>Filtros</h2><button class="ic-btn" type="button" data-fechar-filtros aria-label="Fechar filtros">${icon('close')}</button></div>
     <div class="filtros__corpo">
-      <div class="fgrupo"><h3 class="fgrupo__t">Transação</h3><div data-grupo="transacao"></div></div>
       <details class="fgrupo" open><summary class="fgrupo__t">Tipo de imóvel <span class="fgrupo__n" data-conta="tipos" hidden></span></summary><div class="cklist" data-grupo="tipos"></div></details>
       <details class="fgrupo" open><summary class="fgrupo__t">Localização <span class="fgrupo__n" data-conta="cidade,bairros,regiao" hidden></span></summary>
         <label class="campo"><span>Cidade</span><select name="cidade"></select></label>
