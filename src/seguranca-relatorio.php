@@ -28,10 +28,19 @@ foreach ($linhas as [$d, $l]) {
 }
 echo "Últimas 24 h: $paginas páginas vistas, " . count($ips) . " IPs, $plat de robôs de busca/IA/prévias, $redir levadas ao Google por bloqueio.\n";
 
+// bloqueios de 7 dias de IPs de datacenter passam a ser para sempre (pedido do cliente em 29/11/2026)
+if (is_file(__DIR__ . '/porteiro-robos.php')) require_once __DIR__ . '/porteiro-robos.php';
 $ativos = [];
 foreach (glob("$PASTA/bloqueados/*.json") ?: [] as $x) {
   $b = json_decode((string) file_get_contents($x), true) ?: [];
-  if (($b['ate'] ?? 0) > $agora) $ativos[] = sprintf('%s até %s (%s) arquivo %s', $b['ip'] ?? '?', date('d/m H:i', (int) $b['ate']), implode(' + ', $b['navegadores'] ?? []), basename($x));
+  if (($b['ate'] ?? 0) <= $agora) continue;
+  $ipB = (string) ($b['ip'] ?? '');
+  if (empty($b['permanente']) && function_exists('ip_de_datacenter') && filter_var($ipB, FILTER_VALIDATE_IP) && ($dc = ip_de_datacenter($ipB)) !== '') {
+    $b['ate'] = BLOQUEIO_PERMANENTE; $b['permanente'] = "datacenter ($dc)";
+    @file_put_contents($x, json_encode($b, JSON_UNESCAPED_UNICODE), LOCK_EX);
+  }
+  $prazo = !empty($b['permanente']) ? 'PARA SEMPRE: ' . $b['permanente'] : 'até ' . date('d/m H:i', (int) $b['ate']);
+  $ativos[] = sprintf('%s %s (%s) arquivo %s', $ipB ?: '?', $prazo, implode(' + ', $b['navegadores'] ?? []), basename($x));
 }
 echo 'Bloqueios ativos: ' . count($ativos) . "\n";
 foreach ($ativos as $a) echo "  $a\n";

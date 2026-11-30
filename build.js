@@ -1362,12 +1362,12 @@ RewriteCond %{REQUEST_URI} !/index\\.html$
 RewriteRule ^ /%1 [R=301,L]
 
 # Arquivos internos: não abrem pelo navegador
-<FilesMatch "^(((seguranca|leads|autorizacoes)-relatorio|autorizacao-comum|garimpo-analise)\\.php|garimpo-(favorito|leitor)\\.js|garimpo-extensao\\.zip)$">
+<FilesMatch "^(((seguranca|leads|autorizacoes)-relatorio|autorizacao-comum|garimpo-analise|porteiro-robos)\\.php|garimpo-(favorito|leitor)\\.js|garimpo-extensao\\.zip)$">
   Require all denied
 </FilesMatch>
 
-# Porteiro: toda página passa pelo porteiro.php, que bloqueia por 7 dias o IP que abrir o site
-# em 3 navegadores diferentes em até 10 segundos (robôs de busca, de IA e prévias de link não contam)
+# Porteiro: toda página passa pelo porteiro.php, que bloqueia o IP que abrir o site em 3 navegadores
+# diferentes em até 10 segundos: 7 dias, ou para sempre se for datacenter ou reincidente (robôs de busca, de IA e prévias não contam)
 # - página inicial e índices das pastas (venda/, aluguel/, guia/)
 RewriteRule ^((?:[A-Za-z0-9_-]+/)*)$ porteiro.php?p=$1index.html [L]
 # - páginas .html que existem (menos a página de erro, que o próprio servidor usa)
@@ -1432,6 +1432,7 @@ if (!S.dominio) {
   const proxies = '[' + SEG.proxies.map((x) => `'${String(x).replace(/[^0-9a-fA-F.:/]/g, '')}'`).join(', ') + ']';
   fs.writeFileSync(path.join(SAIDA, 'porteiro.php'), fs.readFileSync(path.join(RAIZ, 'src/porteiro.php'), 'utf8').replace("'__MODO__'", `'${SEG.modo === 'bloquear' ? 'bloquear' : 'observar'}'`).replace('__PROXIES__', proxies));
   fs.copyFileSync(path.join(RAIZ, 'src/leads-relatorio.php'), path.join(SAIDA, 'leads-relatorio.php'));
+  fs.copyFileSync(path.join(RAIZ, 'src/porteiro-robos.php'), path.join(SAIDA, 'porteiro-robos.php'));
   fs.writeFileSync(path.join(SAIDA, 'seguranca-relatorio.php'), fs.readFileSync(path.join(RAIZ, 'src/seguranca-relatorio.php'), 'utf8').replace('__MODO__', SEG.modo === 'bloquear' ? 'bloquear' : 'observar'));
   fs.writeFileSync(path.join(SAIDA, 'lead.php'), fs.readFileSync(path.join(RAIZ, 'src/lead.php'), 'utf8').replace('__EMAIL_LEADS__', (S.emailLeads || '').replace(/'/g, '')));
   // autorização de cadastro no site com assinatura (páginas privadas, fora do menu e do Google; pedido do cliente em 22/11/2026)

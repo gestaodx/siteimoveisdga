@@ -10,6 +10,20 @@ Se o mesmo endereço IP abrir o site em 3 navegadores diferentes em até 10 segu
 - **O que é "navegador":** Chrome, Edge, Firefox, Safari, Samsung, Opera, navegador do Instagram, do Facebook ou do Google app, curl, python etc., sempre junto com o sistema. "Chrome (Windows)" e "Chrome (Android)" contam como dois.
 - **No IPv6:** a regra é contada por endereço, mas o bloqueio vale para a rede /64 inteira. O aparelho troca de endereço todo dia dentro da mesma rede, e sem isso o bloqueio não duraria os 7 dias.
 
+## Bloqueio permanente (pedido do cliente em 29/11/2026)
+
+Pedido: "Se você identificar este padrão, semelhante a este IP ou outros robôs, você está autorizado a bloqueio permanente e levar sempre ao google.com."
+
+- **Para sempre, sempre para o google.com:**
+  - o padrão dos 3 navegadores vindo de **servidor alugado em datacenter** (Hetzner, Amazon, OVH, DigitalOcean, Vultr, Linode, Contabo, Azure, Oracle e outros), reconhecido pelo nome reverso do IP;
+  - **reincidente:** IP que repete o padrão depois de já ter sido bloqueado (histórico de 180 dias em `seguranca-dga/historico/`);
+  - **programa de robô que se identifica** (curl, python, HeadlessChrome, Scrapy, Selenium, Puppeteer, sqlmap…) vindo de datacenter.
+- **Programa de robô vindo de internet comum** (casa ou celular): cada acesso vai para o google.com, mas o IP não fica marcado.
+- **Primeira vez fora de datacenter:** continua 7 dias. Na internet de celular muitas pessoas dividem o mesmo IP; um bloqueio para sempre poderia barrar clientes de verdade.
+- **Bloqueios antigos de datacenter:** o relatório do agendador (a cada 5 minutos) transforma em permanentes.
+- **Listas:** `src/porteiro-robos.php` (`DATACENTERS`, `AUTOMACAO`), bloqueado no `.htaccess`.
+- **Para liberar um permanente:** o mesmo de sempre — link do dono `?liberar=CÓDIGO`, apagar o arquivo em `seguranca-dga/bloqueados/` ou incluir o IP em `liberados.txt`.
+
 ## O que nunca conta (para não confundir com busca orgânica)
 
 - **Robôs de busca e de IA que se identificam:** Google, Bing, Apple, ChatGPT/OpenAI, Perplexity, Claude, Gemini (Google-Extended) e outros.
