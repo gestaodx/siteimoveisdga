@@ -321,7 +321,7 @@ main { display: block; outline: none; }
 
 /* intenções */
 .intencoes { background: var(--cobalto-900); }
-.intencoes__in { display: grid; grid-template-columns: repeat(3, 1fr); }
+.intencoes__in { display: grid; grid-template-columns: repeat(2, 1fr); }
 .intencao { display: flex; align-items: flex-start; gap: 16px; padding: 26px 24px; color: #fff; text-decoration: none; border-left: 1px solid rgba(255, 255, 255, .12); }
 .intencao:first-child { border-left: 0; padding-left: 0; }
 .intencao > .i:first-child { width: 34px; height: 34px; color: var(--ipe); }
