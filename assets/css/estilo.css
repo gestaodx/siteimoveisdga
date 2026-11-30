@@ -923,3 +923,6 @@ a.cdado:hover { border-color: var(--cobalto); }
 .guia__fontes { color: var(--suave); font-size: .9375rem; }
 .guia__acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .guia-outras { margin: 44px 0 14px; font-size: 1.25rem; }
+
+.rod__perfis { margin: 6px 0 0; font-size: .875rem; }
+.rod__perfis a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
