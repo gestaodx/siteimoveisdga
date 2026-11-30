@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-11-30",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/sinal-na-compra-de-imovel",
+        "palavrasChave": [
+          "sinal na compra de imóvel",
+          "arras na compra de imóvel",
+          "desistir da compra de imóvel sinal",
+          "quanto dar de sinal no imóvel"
+        ],
+        "titulo": "O que é o sinal (arras) na compra de um imóvel? | DGA Imóveis",
+        "descricao": "O sinal, ou arras, é o valor pago na assinatura do contrato para confirmar o negócio. Ele entra como parte do preço e mostra que comprador e vendedor…",
+        "persona": "Rafael e Camila"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 10,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 20,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-29",
     "itens": [
       {
