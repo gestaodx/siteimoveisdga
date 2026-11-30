@@ -2,7 +2,9 @@
 /*
  * DGA Imóveis — porteiro: listas usadas para o bloqueio PERMANENTE (pedido do cliente em 29/11/2026:
  * "Se você identificar este padrão, semelhante a este IP ou outros robôs, você está autorizado a bloqueio permanente
- * e levar sempre ao google.com"). Incluído pelo porteiro.php e pelo seguranca-relatorio.php. Não abre pela internet.
+ * e levar sempre ao google.com" e, em seguida: "O bloqueio deverá ser para este padrão de pesquisa como o porteiro
+ * (robô) fez às 20h24. Não bloqueie clientes"). Só servidor de datacenter; nunca internet de casa ou celular.
+ * Incluído pelo porteiro.php e pelo seguranca-relatorio.php. Não abre pela internet.
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) { http_response_code(404); exit; }
 
