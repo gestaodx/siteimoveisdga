@@ -152,7 +152,7 @@ echo aut_head('Autorização de cadastro no site | DGA Imóveis');
 <button type="submit" class="enviar" id="enviar">Assinar e enviar</button>
 <p class="nota">Ao enviar, ficam registrados a data, a hora e o endereço de internet (IP) da assinatura, como comprovação. Os dados vão apenas para a DGA Imóveis.</p>
 </form>
-<p class="rodape">DGA Imóveis · <?= e(AUT_CRECI) ?> · Rua Nicanor Carvalho, 350, Loja 1, Álvaro Camargos, Belo Horizonte - MG</p>
+<p class="rodape">DGA Imóveis · <?= e(AUT_CRECI) ?> · Rua Nicanor Carvalho, 350, Sala 01, Álvaro Camargos, Belo Horizonte - MG</p>
 </main>
 <script>
 (function () {
