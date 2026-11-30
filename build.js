@@ -257,6 +257,7 @@ function rodape(r) {
       ${logo(r, true)}
       <p>Há ${S.quemSomos.anos} anos em compra, venda, aluguel e regularização de imóveis urbanos e rurais em Minas Gerais.</p>
       <p class="rod__creci">CRECI ${S.creci}</p>
+      ${S.perfis ? `<p class="rod__perfis">${[['instagram', 'Instagram'], ['facebook', 'Facebook'], ['google', 'Google']].filter(([k]) => S.perfis[k]).map(([k, n]) => `<a href="${esc(S.perfis[k])}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}
       <div class="selos">
         <a class="selo" href="https://transparencyreport.google.com/safe-browsing/search?url=${esc(DOMINIO)}/" target="_blank" rel="noopener">${icon('shield')}<span><strong>Google Safe Browsing</strong><small>Site verificado</small></span></a>
         <a class="selo" href="https://www.sslshopper.com/ssl-checker.html#hostname=${esc(DOMINIO.replace(/^https?:\/\//, ''))}" target="_blank" rel="noopener">${icon('lock')}<span><strong>SSL</strong><small>Conexão segura</small></span></a>
@@ -1046,6 +1047,8 @@ pagina({
     <a class="cdado" href="tel:${S.telefoneLink}">${icon('phone')}<span><small>Telefone</small><strong>${S.telefone}</strong></span></a>
     <div class="cdado">${icon('pin')}<span><small>Endereço</small><strong>${esc(S.endereco.logradouro)}</strong>${esc(S.endereco.bairro)}, ${esc(S.endereco.cidade)} - ${S.endereco.uf}</span></div>
     <div class="cdado">${icon('shield')}<span><small>Registro</small><strong>CRECI ${S.creci}</strong>${esc(S.responsavel)}</span></div>
+    ${S.perfis && S.perfis.google ? `<a class="cdado" href="${esc(S.perfis.google)}" target="_blank" rel="noopener">${icon('map')}<span><small>Google</small><strong>Ver a DGA no Google Maps</strong>Endereço, horário e avaliações</span></a>` : ''}
+    ${S.perfis && S.perfis.avaliarGoogle ? `<a class="cdado" href="${esc(S.perfis.avaliarGoogle)}" target="_blank" rel="noopener">${icon('sparkle')}<span><small>Já é cliente?</small><strong>Avalie a DGA no Google</strong>Leva menos de 1 minuto</span></a>` : ''}
     <div class="mapa mapa--contato"><iframe title="Mapa do escritório da DGA Imóveis" src="https://maps.google.com/maps?q=${encodeURIComponent(endereco)}&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
   <div class="contato__forms" data-abas>
