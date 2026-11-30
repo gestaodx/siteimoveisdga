@@ -6,6 +6,12 @@
  *   se o MESMO endereço IP abrir o site em 3 NAVEGADORES DIFERENTES em até 10 segundos, é sinal de robô
  *   ou tentativa de invasão: o IP fica marcado por 7 dias e, nesse tempo, qualquer navegador desse IP
  *   é levado para o google.com. Passou de 10 segundos, nada acontece: o site aparece normalmente.
+ * Bloqueio PERMANENTE (pedido do cliente em 29/11/2026), sempre para o google.com:
+ *   - o mesmo padrão vindo de servidor alugado em datacenter (Hetzner, Amazon, OVH, DigitalOcean...);
+ *   - IP que repete o padrão depois de já ter sido bloqueado (reincidente, histórico de 180 dias);
+ *   - programa de robô que se identifica (curl, python, HeadlessChrome, Scrapy...) vindo de datacenter.
+ *   Programa de robô vindo de internet comum (casa, celular) é levado ao google.com a cada acesso, sem marcar o IP.
+ *   Na internet de celular muitas pessoas dividem o mesmo IP: por isso a 1ª vez fora de datacenter continua 7 dias.
  *
  * Nunca contam (para não confundir com busca orgânica nem com as plataformas):
  *   - robôs de busca e de IA que se identificam (Google, Bing, ChatGPT, Gemini, Perplexity, Claude, Apple...);
@@ -30,6 +36,8 @@ const NAVEGADORES = 3;              // navegadores diferentes no mesmo IP dentro
 const BLOQUEIO = 7 * 86400;         // 7 dias
 const DESTINO = 'https://www.google.com/';
 const DISJUNTOR = 30;               // mais que isso de bloqueios novos em 1 hora: para de bloquear (proteção contra erro)
+const HISTORICO = 180 * 86400;      // por quanto tempo um IP bloqueado conta como reincidente
+require __DIR__ . '/porteiro-robos.php';
 
 // faixas conhecidas do Google, do Bing e da Apple: nunca bloqueadas, mesmo se o DNS reverso falhar
 const FAIXAS_PLATAFORMAS = ['66.249.64.0/19', '64.233.160.0/19', '66.102.0.0/20', '72.14.192.0/18', '74.125.0.0/16', '108.177.0.0/17', '142.250.0.0/15', '172.217.0.0/16', '209.85.128.0/17', '216.239.32.0/19',
@@ -147,6 +155,7 @@ $decisao = 'exibir';
 if (is_dir($PASTA) || @mkdir($PASTA . '/bloqueados', 0750, true)) {
   @mkdir($PASTA . '/recentes', 0750, true);
   @mkdir($PASTA . '/bloqueados', 0750, true);
+  @mkdir($PASTA . '/historico', 0750, true);
   if (!is_file("$PASTA/.htaccess")) @file_put_contents("$PASTA/.htaccess", "Require all denied\n");
   $alvo = alvo_bloqueio($ip);
   $chave = hash('sha256', $alvo);
@@ -178,7 +187,20 @@ if (is_dir($PASTA) || @mkdir($PASTA . '/bloqueados', 0750, true)) {
     else @unlink($arqBloqueio);
   }
 
-  // 2. conta os navegadores diferentes deste IP nos últimos 10 segundos
+  // 2. programa de robô que se identifica (curl, python, HeadlessChrome...): google.com; vindo de datacenter, para sempre
+  if ($decisao === 'exibir' && !$plataforma && !$liberado && preg_match(AUTOMACAO, $ua) && ip_publico($ip) && plataforma_verificada($ip) === '') {
+    $dc = ip_de_datacenter($ip);
+    if (MODO === 'bloquear') {
+      if ($dc !== '') {
+        @file_put_contents($arqBloqueio, json_encode(['ip' => $alvo, 'desde' => date('c', (int) $agora), 'ate' => BLOQUEIO_PERMANENTE, 'permanente' => "programa de robô em datacenter ($dc)", 'navegadores' => [$id]], JSON_UNESCAPED_UNICODE), LOCK_EX);
+        @touch("$PASTA/historico/$chave");
+        registra($PASTA, 'registro.csv', [date('Y-m-d H:i:s', (int) $agora), $alvo, 'bloqueado', "para sempre: programa de robô em datacenter ($dc)", $id, substr($ua, 0, 200), $chave . '.json']);
+        $decisao = 'bloqueado';
+      } else $decisao = 'redirecionado';
+    } else $decisao = 'bloquearia';
+  }
+
+  // 3. conta os navegadores diferentes deste IP nos últimos 10 segundos
   if ($decisao === 'exibir' && !$plataforma && !$prefetch && !$liberado && $arquivo !== '') {
     $f = @fopen("$PASTA/recentes/" . hash('sha256', $ip) . '.json', 'c+');
     if ($f && flock($f, LOCK_EX)) {
@@ -196,14 +218,20 @@ if (is_dir($PASTA) || @mkdir($PASTA . '/bloqueados', 0750, true)) {
           foreach (glob("$PASTA/bloqueados/*.json") ?: [] as $x) if (filemtime($x) > $agora - 3600) $novos++;
           if ($novos >= DISJUNTOR) $motivo = 'disjuntor (muitos bloqueios em 1 hora)';
         }
+        $ate = $agora + BLOQUEIO; $permanente = '';
         if ($motivo === '') {
+          // para sempre: servidor de datacenter ou IP que já foi bloqueado antes (reincidente)
+          if (($dc = ip_de_datacenter($ip)) !== '') $permanente = "datacenter ($dc)";
+          elseif (is_file("$PASTA/historico/$chave") && filemtime("$PASTA/historico/$chave") > $agora - HISTORICO) $permanente = 'reincidente';
+          if ($permanente !== '') $ate = BLOQUEIO_PERMANENTE;
           if (MODO === 'bloquear') {
-            @file_put_contents($arqBloqueio, json_encode(['ip' => $alvo, 'desde' => date('c', (int) $agora), 'ate' => $agora + BLOQUEIO, 'navegadores' => $ids], JSON_UNESCAPED_UNICODE), LOCK_EX);
+            @file_put_contents($arqBloqueio, json_encode(['ip' => $alvo, 'desde' => date('c', (int) $agora), 'ate' => $ate, 'permanente' => $permanente, 'navegadores' => $ids], JSON_UNESCAPED_UNICODE), LOCK_EX);
+            @touch("$PASTA/historico/$chave");
             $decisao = 'bloqueado';
           } else $decisao = 'bloquearia';
         } else $decisao = "nao bloqueado: $motivo";
         $uas = array_values(array_unique(array_column($lista, 2)));
-        registra($PASTA, 'registro.csv', [date('Y-m-d H:i:s', (int) $agora), $alvo, $decisao, MODO === 'bloquear' && $decisao === 'bloqueado' ? date('Y-m-d H:i', (int) ($agora + BLOQUEIO)) : '', implode(' + ', $ids), implode(' || ', $uas), $chave . '.json']);
+        registra($PASTA, 'registro.csv', [date('Y-m-d H:i:s', (int) $agora), $alvo, $decisao, MODO === 'bloquear' && $decisao === 'bloqueado' ? ($permanente !== '' ? "para sempre: $permanente" : date('Y-m-d H:i', (int) $ate)) : '', implode(' + ', $ids), implode(' || ', $uas), $chave . '.json']);
         $lista = [];
       }
       ftruncate($f, 0); rewind($f); fwrite($f, json_encode($lista)); fflush($f); flock($f, LOCK_UN);
@@ -220,6 +248,7 @@ if (is_dir($PASTA) || @mkdir($PASTA . '/bloqueados', 0750, true)) {
     foreach (glob("$PASTA/recentes/*.json") ?: [] as $x) if (filemtime($x) < $agora - 120) @unlink($x);
     foreach (glob("$PASTA/acessos-*.csv") ?: [] as $x) if (filemtime($x) < $agora - BLOQUEIO) @unlink($x);
     foreach (glob("$PASTA/bloqueados/*.json") ?: [] as $x) { $b = json_decode((string) @file_get_contents($x), true) ?: []; if (($b['ate'] ?? 0) < $agora) @unlink($x); }
+    foreach (glob("$PASTA/historico/*") ?: [] as $x) if (filemtime($x) < $agora - HISTORICO) @unlink($x);
   }
 }
 
