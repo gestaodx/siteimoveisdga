@@ -57,6 +57,28 @@ if (($argv[1] ?? '') === 'acessos') {
   foreach (array_slice($linhas, -40) as [$d, $l]) echo "  $l\n";
 }
 
+// robôs de busca e de IA nos últimos 7 dias: quantas páginas cada um abriu e quando foi a última (para conferir indexação no Bing/ChatGPT)
+$robos = ['Googlebot' => '#googlebot#i', 'Bingbot' => '#bingbot#i', 'OAI-SearchBot (ChatGPT)' => '#oai-searchbot#i', 'ChatGPT-User' => '#chatgpt-user#i', 'GPTBot' => '#gptbot#i',
+  'ClaudeBot' => '#claudebot|claude-searchbot|claude-user#i', 'PerplexityBot' => '#perplexity#i', 'Applebot' => '#applebot#i', 'DuckDuckBot' => '#duckduckbot|duckassist#i', 'YandexBot' => '#yandex#i'];
+$cont = []; $ult = []; $nao200 = [];
+foreach (glob("$PASTA/acessos-*.csv") ?: [] as $arq) {
+  if (!preg_match('/acessos-(\d{4}-\d{2}-\d{2})\.csv$/', $arq, $m)) continue;
+  foreach (file($arq, FILE_IGNORE_NEW_LINES) ?: [] as $l) {
+    $c = explode(';', $l);
+    if (count($c) < 10) continue;
+    foreach ($robos as $nome => $re) if (preg_match($re, $c[9])) {
+      $cont[$nome] = ($cont[$nome] ?? 0) + 1;
+      $quando = "{$m[1]} {$c[0]}";
+      if (($ult[$nome] ?? '') < $quando) $ult[$nome] = $quando;
+      if ($c[8] !== 'exibir') $nao200[$nome] = ($nao200[$nome] ?? 0) + 1;
+      break;
+    }
+  }
+}
+echo "\nROBÔS DE BUSCA E IA (7 dias): ";
+if (!$cont) echo "nenhum acesso registrado.\n";
+else { echo "\n"; foreach ($robos as $nome => $re) if (!empty($cont[$nome])) echo "  $nome: {$cont[$nome]} páginas, última em " . date('d/m H:i', strtotime($ult[$nome])) . (!empty($nao200[$nome]) ? " ({$nao200[$nome]} sem a página)" : '') . "\n"; }
+
 // contatos do pop-up (lidos pela verificação diária e copiados para o registro no Claude)
 if (is_file(__DIR__ . '/leads-relatorio.php')) { echo "\n"; $argv = [$argv[0] ?? '', '168']; include __DIR__ . '/leads-relatorio.php'; }
 if (is_file(__DIR__ . '/autorizacoes-relatorio.php')) { echo "\n"; include __DIR__ . '/autorizacoes-relatorio.php'; }
