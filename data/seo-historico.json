@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-01",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/o-que-e-habite-se",
+        "palavrasChave": [
+          "o que é habite-se",
+          "certidão de baixa de construção BH",
+          "imóvel sem habite-se",
+          "averbação da construção"
+        ],
+        "titulo": "O que é habite-se e por que ele importa na compra? | DGA Imóveis",
+        "descricao": "O habite-se é o documento da prefeitura que atesta que a construção foi concluída conforme o projeto aprovado e pode ser ocupada. Em Belo Horizonte, ele é…",
+        "persona": "Marcos"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 9,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 21,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-11-30",
     "itens": [
       {
