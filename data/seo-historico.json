@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-02",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/matricula-do-imovel",
+        "palavrasChave": [
+          "matrícula do imóvel",
+          "certidão de matrícula atualizada",
+          "como consultar matrícula de imóvel",
+          "certidão de ônus reais"
+        ],
+        "titulo": "O que é a matrícula do imóvel e como consultar? | DGA Imóveis",
+        "descricao": "A matrícula é o registro oficial do imóvel no cartório de registro de imóveis. Ela reúne o histórico completo: quem é o dono, as medidas, as construções…",
+        "persona": "Marcos"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 8,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 22,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-01",
     "itens": [
       {

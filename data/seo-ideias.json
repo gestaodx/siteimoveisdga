@@ -180,19 +180,31 @@
   "casa com churrasqueira ate r$ 1 milhao em bh": "2026-12-01",
   "casa a venda em betim": "2026-12-01",
   "casa 3 quartos a venda em contagem": "2026-12-01",
-  "imovel com entrada independente em bh": "2026-12-01"
+  "imovel com entrada independente em bh": "2026-12-01",
+  "apartamento garden 2 quartos com suite em bh": "2026-12-02",
+  "apartamento 3 quartos com 2 vagas no alvaro camargos bh": "2026-12-02",
+  "casa 4 quartos com varanda em bh": "2026-12-02",
+  "cobertura 4 quartos ate r$ 800 mil em bh": "2026-12-02",
+  "casa 2 quartos a venda no eldorado contagem": "2026-12-02",
+  "casa a venda no industrial contagem": "2026-12-02",
+  "imoveis 3 quartos a venda no inconfidentes contagem": "2026-12-02",
+  "apartamento com armarios a venda na grande bh": "2026-12-02",
+  "apartamento que aceita financiamento ate r$ 500 mil em bh": "2026-12-02",
+  "casa 3 quartos a venda em nova lima": "2026-12-02",
+  "apartamento 3 quartos a venda em betim": "2026-12-02",
+  "lote para construir casa na grande bh": "2026-12-02"
  },
  "porCodigo": {
-  "2": 8,
+  "2": 9,
   "4": 1,
   "5": 7,
   "6": 3,
   "7": 2,
   "8": 7,
-  "9": 8,
+  "9": 9,
   "10": 8,
-  "11": 7,
+  "11": 8,
   "12": 2,
-  "001": 7
+  "001": 8
  }
 }
