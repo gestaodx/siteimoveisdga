@@ -146,9 +146,9 @@ module.exports = function criaSEO({ S, SEO, DOMINIO }) {
       identifier: { '@type': 'PropertyValue', name: 'CRECI', value: S.creci },
       contactPoint: { '@type': 'ContactPoint', telephone: S.telefoneLink, contactType: 'sales', availableLanguage: 'Portuguese', areaServed: 'BR' },
       address: { '@type': 'PostalAddress', streetAddress: `${S.endereco.logradouro}, ${S.endereco.bairro}`, addressLocality: S.endereco.cidade, addressRegion: S.endereco.uf, postalCode: S.endereco.cep || undefined, addressCountry: 'BR' },
-      // perfis oficiais (Google e Instagram @dgacomimoveis): ajudam buscadores e IAs a reconhecer que são a mesma empresa
+      // perfis oficiais (Perfil da Empresa no Google: Maps e painel da busca pelo kgmid; Instagram @dgacomimoveis): ajudam buscadores e IAs a reconhecer que são a mesma empresa
       hasMap: (S.perfis && S.perfis.google) || undefined,
-      sameAs: S.perfis ? ['google', 'instagram', 'facebook'].map((k) => S.perfis[k]).filter(Boolean) : undefined };
+      sameAs: S.perfis ? ['google', 'googleBusca', 'instagram', 'facebook'].map((k) => S.perfis[k]).filter(Boolean) : undefined };
   }
 
   function ldImovel(im, fotos) {
