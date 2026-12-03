@@ -63,5 +63,6 @@
 
 ## Perfis oficiais
 
-- Google (Perfil da Empresa): https://maps.google.com/?cid=6423034236479653438
+- Google Maps (Perfil da Empresa no Google): https://maps.google.com/?cid=6423034236479653438
+- Google (painel da empresa na busca): https://www.google.com/search?kgmid=/g/11p2_x5y41
 - Instagram: https://www.instagram.com/dgacomimoveis/
