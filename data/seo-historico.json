@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-03",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/como-escolher-imobiliaria",
+        "palavrasChave": [
+          "como escolher imobiliária",
+          "consultar CRECI do corretor",
+          "imobiliária confiável em BH",
+          "corretor de imóveis de confiança"
+        ],
+        "titulo": "Como escolher uma imobiliária ou um corretor de confiança? | DGA",
+        "descricao": "Confira o registro no CRECI: todo corretor e toda imobiliária precisam ter inscrição ativa no Conselho Regional de Corretores de Imóveis, e a consulta é…",
+        "persona": "Marcos"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 7,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 23,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-02",
     "itens": [
       {
