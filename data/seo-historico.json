@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-04",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/somar-renda-para-financiar",
+        "palavrasChave": [
+          "somar renda para financiar imóvel",
+          "composição de renda no financiamento",
+          "financiar imóvel com outra pessoa",
+          "financiamento com renda do casal"
+        ],
+        "titulo": "Posso somar a minha renda com a de outra pessoa para financiar?",
+        "descricao": "Sim. Os bancos permitem compor a renda com cônjuge ou companheiro e, conforme a instituição, com pais, filhos, irmãos ou outras pessoas. Com as rendas…",
+        "persona": "Rafael"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 6,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 24,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-03",
     "itens": [
       {
