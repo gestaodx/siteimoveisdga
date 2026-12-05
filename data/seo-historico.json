@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-05",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/comprar-agora-ou-esperar-os-juros",
+        "palavrasChave": [
+          "comprar imóvel agora ou esperar",
+          "juros do financiamento imobiliário",
+          "portabilidade de crédito imobiliário",
+          "melhor momento para comprar imóvel"
+        ],
+        "titulo": "Comprar imóvel agora ou esperar os juros caírem? | DGA Imóveis",
+        "descricao": "Não há como prever os juros, então a decisão depende mais da sua situação do que do mercado: estabilidade da renda, tamanho da entrada, urgência da…",
+        "persona": "Marcos"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 5,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 25,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-04",
     "itens": [
       {
