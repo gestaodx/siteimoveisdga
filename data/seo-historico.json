@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-06",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/casa-ou-apartamento",
+        "palavrasChave": [
+          "casa ou apartamento",
+          "comprar casa ou apartamento",
+          "vantagens de morar em casa",
+          "apartamento com área privativa ou casa"
+        ],
+        "titulo": "Casa ou apartamento: o que pesa na decisão? | DGA Imóveis",
+        "descricao": "A casa costuma oferecer mais espaço, quintal e liberdade para reformar, sem taxa de condomínio. O apartamento reúne controle de acesso, portaria e áreas…",
+        "persona": "Rafael e Camila"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 4,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 26,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-05",
     "itens": [
       {

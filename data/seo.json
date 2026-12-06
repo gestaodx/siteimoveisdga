@@ -1,7 +1,7 @@
 {
   "nota": "Banco de SEO/GEO do site. \"publicadoEm\" vazio = na fila; o ferramentas/seo_diario.js libera um pouco por dia: respostas do guia na ordem da fila e páginas de busca só quando há imóveis suficientes (\"minimo\"), até o limite de \"limiteBuscasPorImovel\" páginas por imóvel cadastrado. Regras em ferramentas/SEO-DIARIO.md.",
   "inicio": "2026-11-16",
-  "ultimaExecucao": "2026-12-05",
+  "ultimaExecucao": "2026-12-06",
   "porDia": {
     "paginas": 2,
     "guia": 1
@@ -1959,8 +1959,8 @@
         ]
       ],
       "persona": "Rafael e Camila",
-      "publicadoEm": "",
-      "atualizadoEm": ""
+      "publicadoEm": "2026-12-06",
+      "atualizadoEm": "2026-12-06"
     },
     {
       "slug": "o-que-e-alienacao-fiduciaria",
