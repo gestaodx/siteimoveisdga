@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-07",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/o-que-e-alienacao-fiduciaria",
+        "palavrasChave": [
+          "alienação fiduciária de imóvel",
+          "o que é alienação fiduciária",
+          "imóvel alienado ao banco",
+          "baixa da alienação fiduciária"
+        ],
+        "titulo": "O que é alienação fiduciária no financiamento de imóvel? | DGA",
+        "descricao": "É a garantia usada na maioria dos financiamentos imobiliários no Brasil. Você fica com a posse e o uso do imóvel, e o banco fica com a propriedade em…",
+        "persona": "Rafael e Marcos"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 3,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 27,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-06",
     "itens": [
       {
