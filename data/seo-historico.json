@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-08",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/iptu-na-compra-do-imovel",
+        "palavrasChave": [
+          "IPTU na compra de imóvel",
+          "quem paga o IPTU na venda do imóvel",
+          "IPTU atrasado na compra",
+          "certidão negativa de IPTU"
+        ],
+        "titulo": "Quem paga o IPTU na compra de um imóvel? | DGA Imóveis",
+        "descricao": "O IPTU do ano costuma ser dividido: o vendedor paga até a entrega das chaves ou a escritura, e o comprador assume dali em diante. Essa divisão não é…",
+        "persona": "Rafael e Camila"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 2,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 28,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-07",
     "itens": [
       {
