@@ -1,5 +1,31 @@
 [
   {
+    "data": "2026-12-09",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/como-saber-se-o-preco-do-imovel-esta-justo",
+        "palavrasChave": [
+          "preço justo de imóvel",
+          "como avaliar o preço de um imóvel",
+          "preço do metro quadrado no bairro",
+          "como negociar preço de imóvel"
+        ],
+        "titulo": "Como saber se o preço de um imóvel está justo? | DGA Imóveis",
+        "descricao": "Compare o preço por metro quadrado com o de imóveis parecidos no mesmo bairro: mesmo tipo, idade, estado de conservação e número de vagas. A diferença…",
+        "persona": "Camila"
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 1,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 29,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-08",
     "itens": [
       {
