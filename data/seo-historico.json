@@ -1,5 +1,30 @@
 [
   {
+    "data": "2026-12-10",
+    "itens": [
+      {
+        "tipo": "guia",
+        "endereco": "https://dgaimoveis.com/guia/garantias-para-alugar-imovel",
+        "palavrasChave": [
+          "garantias para alugar imóvel",
+          "alugar sem fiador",
+          "caução de aluguel",
+          "seguro-fiança para aluguel"
+        ],
+        "titulo": "Quais garantias posso usar para alugar um imóvel? | DGA Imóveis",
+        "descricao": "A Lei do Inquilinato prevê quatro garantias: caução, fiador, seguro-fiança e cessão de quotas de fundo de investimento. O contrato só pode exigir uma delas."
+      }
+    ],
+    "fila": {
+      "guiaNaFila": 0,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 30,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-09",
     "itens": [
       {
