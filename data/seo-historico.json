@@ -1,5 +1,17 @@
 [
   {
+    "data": "2026-12-12",
+    "itens": [],
+    "fila": {
+      "guiaNaFila": 0,
+      "buscasProntas": 3,
+      "buscasAguardandoImoveis": 22,
+      "guiaPublicado": 30,
+      "buscasPublicadas": 17,
+      "imoveis": 10
+    }
+  },
+  {
     "data": "2026-12-11",
     "itens": [],
     "fila": {
